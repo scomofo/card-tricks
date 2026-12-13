@@ -1,4 +1,5 @@
-const CACHE = 'sleight-school-v3';
+const CACHE_PREFIX = 'sleight-school-';
+const CACHE = CACHE_PREFIX + 'v3';
 const ASSETS = ['./', './index.html', './styles.css', './anims.js', './app.js', './board-guides.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {
@@ -6,7 +7,11 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const oldCaches = (await caches.keys()).filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE);
+    await Promise.all(oldCaches.map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 // Network-first: a merged update reaches every visitor on their next visit,
