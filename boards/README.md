@@ -6,4 +6,8 @@ Each board is one trick: one panel per step of its animation scene, with the ste
 
 Method: textless photorealistic panel photos generated per step, captioned by typesetting (never in-image text). Boards were audited panel by panel against the catalog on 2026-10-21; the FAIL and MAJOR defects found were regenerated and re-verified before this upload.
 
-Integrated into the app as optional photo-step guides beneath each animation. The existing written learner steps, animated captions, and controls remain unchanged. If an image is missing or fails to load, the guide shows a fallback directing learners to those original materials.
+## Current lesson references
+
+The reader offers 231 boards in **Photos**. Select an image to enlarge it. If loading fails, follow **Method** or replay the animation.
+
+The original PNGs for t2, t3, t4, t5, t10, t11, t12, t13 and t19 document older sequences. Their figures in `index.html` carry `data-reference="frames" hidden`. For those lessons, **Frames** renders a still and caption for each current animation step. Keep these attributes until the replacement photos match the new method and card positions.
