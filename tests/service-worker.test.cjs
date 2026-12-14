@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 test('activation deletes only older Sleight School caches', async () => {
   const handlers = {};
-  const names = new Set(['sleight-school-v2', 'sleight-school-v3', 'another-app-v1']);
+  const names = new Set(['sleight-school-v4', 'sleight-school-v5', 'another-app-v1']);
   const worker = {
     clients: { claim() {} },
     addEventListener(name, handler) { handlers[name] = handler; },
@@ -16,5 +16,5 @@ test('activation deletes only older Sleight School caches', async () => {
   let activation;
   handlers.activate({ waitUntil(promise) { activation = promise; } });
   await activation;
-  assert.deepEqual([...names], ['sleight-school-v3', 'another-app-v1']);
+  assert.deepEqual([...names], ['sleight-school-v5', 'another-app-v1']);
 });

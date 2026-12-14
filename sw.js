@@ -1,38 +1,41 @@
 const CACHE_PREFIX = 'sleight-school-';
-const CACHE = CACHE_PREFIX + 'v3';
-const ASSETS = ['./', './index.html', './styles.css', './anims.js', './app.js', './board-guides.js', './manifest.json'];
+const CACHE = CACHE_PREFIX + 'v5';
+const ASSETS = [
+  './', './index.html', './styles.css', './lessons.css', './anims.js',
+  './checks.js', './app.js', './board-guides.js', './lessons.js', './manifest.json',
+  './assets/back.svg', './assets/grain.svg', './assets/hand.svg', './assets/icon.svg',
+  './assets/Inter.woff2', './assets/Fraunces.woff2', './assets/Caveat.woff2',
+];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (e) => {
+self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const oldCaches = (await caches.keys()).filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE);
-    await Promise.all(oldCaches.map((key) => caches.delete(key)));
+    const oldCaches = (await caches.keys()).filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE);
+    await Promise.all(oldCaches.map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
 
-// Network-first: a merged update reaches every visitor on their next visit,
-// and the cache is only a fallback for offline use. The previous handler was
-// cache-first under a cache name that never changed, so the October 2026
-// animation rollout never reached anyone who had opened the app before it.
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
-        // Keep the offline copy of the app shell current; don't store
-        // anything else (the board images alone are ~400 MB).
-        const shell = ASSETS.some((a) => new URL(a, self.location.href).href === req.url) || req.mode === 'navigate';
-        if (shell && res.status === 200) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(req, { ignoreSearch: true }))
-  );
+// Only the small application shell belongs in Cache Storage. Photo boards use
+// ordinary HTTP caching and have their own missing-image treatment in the reader.
+self.addEventListener('fetch', e => {
+  const request = e.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  if (!ASSETS.some(path => new URL(path, self.location.href).href === url.href)) return;
+
+  const response = fetch(request);
+  e.waitUntil(response.then(async result => {
+    if (result.status === 200) {
+      const copy = result.clone();
+      const cache = await caches.open(CACHE);
+      await cache.put(url.href, copy);
+    }
+  }).catch(() => {}));
+  e.respondWith(response.catch(() => caches.match(url.href, {cacheName: CACHE})));
 });
