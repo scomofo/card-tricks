@@ -103,10 +103,10 @@ test('the duplicate exception applies only to the declared red ace in Chicago Op
   copyFileSync(join(root, 'validate-anims.mjs'), join(dir, 'validate-anims.mjs'));
   writeFileSync(join(dir, 'index.html'), html);
   const source = readFileSync(join(root, 'anims.js'), 'utf8');
-  writeFileSync(join(dir, 'anims.js'), source + '\nANIMS.t241 = ANIMS.t19;');
+  writeFileSync(join(dir, 'anims.js'), source + '\nANIMS.t999 = ANIMS.t19;');
   const output = execFileSync(process.execPath, ['validate-anims.mjs', '--verbose'], { cwd: dir, encoding: 'utf8' });
   assert.doesNotMatch(output, /^t19:\n.*R1/m);
-  assert.match(output, /^t241:\n.*R1 identity A\|♠/m);
+  assert.match(output, /^t999:\n.*R1 identity A\|♠/m);
 });
 
 test('False Cut reverses an uneven cut at the same break', () => {

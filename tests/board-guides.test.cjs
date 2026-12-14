@@ -10,25 +10,30 @@ const html = readFileSync(join(root, 'index.html'), 'utf8');
 const boardFiles = readdirSync(join(root, 'boards')).filter((file) => file.endsWith('-board.png'));
 const articles = [...html.matchAll(/<article class="trick reveal" id="(t\d+)">([\s\S]*?)<\/article>/g)];
 
-test('each of 240 tricks has one locally existing, correctly keyed board after its animation', () => {
-  assert.equal(articles.length, 240);
+test('each lesson has a keyed photo board or a frame reference from the animation', () => {
+  assert.equal(articles.length, 250);
   assert.equal(boardFiles.length, 240);
   const used = new Set();
   for (const [, id, markup] of articles) {
     const sources = [...markup.matchAll(/<img class="board-img" src="([^"]+)"/g)];
+    assert.ok(markup.includes('<ol class="steps">'), id + ' missing written steps');
+    assert.ok(markup.includes('class="animplayer" data-anim="' + id + '"'), id + ' missing animation');
+    if (Number(id.slice(1)) > 240) {
+      assert.match(markup, /class="meta" data-reference="frames"/, id);
+      assert.equal(sources.length, 0, id);
+      continue;
+    }
     assert.equal(sources.length, 1, id + ' board image count');
     const src = sources[0][1];
     assert.match(src, new RegExp('^boards/' + id + '-[a-z0-9-]+-board\\.png$'));
     assert.ok(existsSync(join(root, src)), id + ' missing file ' + src);
     assert.ok(!used.has(src), id + ' duplicate board ' + src);
     used.add(src);
-    assert.ok(markup.includes('<ol class="steps">'), id + ' missing written steps');
-    assert.ok(markup.indexOf('class="animplayer" data-anim="' + id + '"') !== -1, id + ' missing animation');
     assert.ok(markup.indexOf('class="animplayer" data-anim="' + id + '"') < markup.indexOf('class="board-fig"'), id + ' guide placement');
   }
   assert.equal(used.size, 240);
   for (const file of boardFiles) assert.ok(used.has('boards/' + file), 'unreferenced file ' + file);
-  for (let i = 1; i <= 240; i++) assert.ok(articles.some((m) => m[1] === 't' + i), 'missing trick t' + i);
+  for (let i = 1; i <= articles.length; i++) assert.ok(articles.some((m) => m[1] === 't' + i), 'missing trick t' + i);
 });
 
 test('photo-guide script is loaded by the page and cached with the shell, not giant PNGs', () => {

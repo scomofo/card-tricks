@@ -162,6 +162,10 @@ implies it, and only where the grip is part of the lesson.
 - If revised actions no longer match the original board, mark its figure
   `data-reference="frames" hidden` to show a still of each step instead.
   Verify that captions make sense when read alongside those stills.
+- For a new lesson without a photo board, put `data-reference="frames"` on
+  its `.meta` element. The self-working collection also reads `data-cards`
+  for the number of cards needed and `data-preview` for the one-based step
+  to show in the gallery. Pick a step that reads well in Audience view.
 
 ## Authoring rules
 

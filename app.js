@@ -174,6 +174,10 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   getEl('resetFiltersBtn').onclick = () => resetFilters();
   getEl('clearSearchBtn').onclick = () => { searchInput.value = ''; applyFilters(); searchInput.focus(); };
   getEl('categoryLink').onclick = () => {
+    if (getEl('self-workers').contains(getEl(location.hash.slice(1)))) {
+      location.hash = 'self-working';
+      return;
+    }
     resetFilters();
     catFilter.value = getEl('categoryLink').textContent;
     applyFilters();
@@ -355,6 +359,8 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
       currentStudioDeck = articles.filter(function(a){ return learned.indexOf(a.id) < 0; });
     } else if (type === 'bookmarked') {
       currentStudioDeck = articles.filter(function(a){ return bookmarks.indexOf(a.id) >= 0; });
+    } else if (type === 'self-workers') {
+      currentStudioDeck = articles.filter(a => getEl('self-workers').contains(a));
     } else if (type === 'foundations') {
       currentStudioDeck = articles.filter(function(a){ return getTrickCategory(a).toLowerCase().includes('foundation'); });
     } else if (type === 'moves') {
@@ -879,7 +885,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/force|cut-deeper|10–20|10-20|classic force|riffle force|hindu.*force|under-the-spread/.test(title)) tags.push("force");
     if (/control|break|pass|palm|side steal|cull|top change|double lift|glide|peek/.test(title)) tags.push("control");
     if (/shuffle|faro|riffle|overhand|hindu shuffle|wash|bridge/.test(title)) tags.push("shuffle");
-    if (/self-worker|spell|mathematical|si stebbins|key card|21 card|do as i|princess/.test(title) || /self-worker/.test(secText)) tags.push("self-worker");
+    if (/self-worker|spell|mathematical|si stebbins|key card|21 card|do as i|princess/.test(title) || secId === "self-workers" || /self-worker/.test(secText)) tags.push("self-worker");
     if (secId === "cardistry" || /cardistry|fan|spring|waterfall|sybil|flourish|scissor|helicopter|lepaul|biddle grip|mechanic/.test(title) || /flourish/.test(secText)) tags.push("cardistry");
     if (secId === "one-hand-spring" || /^ohs:|one-hand spring|one hand spring/.test(title)) tags.push("ohs");
     if (/beginner|easy/.test((art.querySelector(".badge") || {}).className || "") || art.querySelector(".badge.easy")) tags.push("beginner-path");
