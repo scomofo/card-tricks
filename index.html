@@ -3,156 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sleight School — Learn card magic</title>
+<title>Sleight School — 240 Card Tricks, Zero to Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="lessons.css">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#153f34">
+<meta name="theme-color" content="#d8a93f">
 </head>
 <body>
-<header id="masthead">
-  <div class="shell">
-    <a class="brand" href="#t1" aria-label="Sleight School home">
-      <svg width="43" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <rect x="3" y="10" width="26" height="34" rx="4" transform="rotate(-16 3 10)" fill="#bf4734"/>
-        <g transform="rotate(7 29 24)">
-          <rect x="14" y="4" width="28" height="38" rx="4" fill="#143f35" stroke="var(--bg)" stroke-width="2"/>
-          <path d="M28 13c-2 4-9 7-9 12a5 5 0 0 0 9 3l-3 6h6l-3-6a5 5 0 0 0 9-3c0-5-7-8-9-12" fill="#fff9e9"/>
-        </g>
-      </svg>
-      Sleight School
-    </a>
-    <nav aria-label="School">
-      <a href="#library" id="openLibrary"><i data-icon="book"></i>Lessons</a>
-      <button id="openStudioBtn"><i data-icon="timer"></i>Practice Studio</button>
-      <details id="tools">
-        <summary><i data-icon="tools"></i>Tools<i data-icon="down"></i></summary>
-        <div>
-          <button id="openMirrorBtn">Angle mirror</button>
-          <button id="openActBuilderBtn">Act builder</button>
-          <a href="#start-here-path">Beginner path</a>
-          <a href="#self-working">Ten self-working tricks</a>
-          <a href="#practice-tracker">Practice tracker</a>
-          <a href="#five-minute-set">Five-minute set</a>
-          <a href="#glossary">Glossary</a>
-          <a href="#cheatsheets">Cheat sheets</a>
-          <button id="printBtn">Print cheat sheet</button>
-          <button id="exportProgressBtn">Export progress</button>
-        </div>
-      </details>
-    </nav>
-    <a class="progress-link" href="#practice-tracker">
-      <span class="pbar"><span id="pfill"></span></span><span id="ptext">0 of 250 learned</span>
-    </a>
-    <button id="openSearch" aria-label="Search lessons" title="Search lessons"><i data-icon="search"></i></button>
+<div id="progress"></div>
+<div class="wrap">
+
+<header class="hero">
+  <div class="float-card c1">A♠</div>
+  <div class="float-card c2">K♥</div>
+  <div class="float-card c3">Q♣</div>
+  <div class="float-card c4">J♦</div>
+  <p class="kicker">A 240-trick syllabus</p>
+  <h1>Sleight <em>School</em></h1>
+  <p class="sub">Learn them in order — each trick builds on the ones before it. One deck of cards, fifteen minutes a day.</p>
+  
+  <div class="herobtns">
+
+    <div class="myprogress"><div class="pbar"><div class="pfill" id="pfill"></div></div><span class="ptext" id="ptext">0 of 240 learned</span></div>
+
+    <div class="hbtnrow">
+
+      <a class="hbtn" href="#five-minute-set">Jordan&rsquo;s 5-Min Set</a>
+
+      <button class="hbtn" id="openStudioBtn" type="button">⚡ Practice Studio</button>
+
+      <button class="hbtn ghost" id="openActBuilderBtn" type="button">🎭 Act Builder</button>
+
+      <button class="hbtn ghost" id="openMirrorBtn" type="button">📹 Angle Mirror</button>
+
+      <button class="hbtn ghost" id="surpriseBtn" type="button">Surprise Me</button>
+
+      <button class="hbtn ghost" id="printBtn" type="button">Print Cheat Sheet</button>
+
+    </div>
+
   </div>
+  <p class="scrollhint">↓ begin</p>
 </header>
 
-<main id="reader" class="shell" hidden>
-  <div class="breadcrumbs">
-    <a href="#library"><i data-icon="grid"></i>All lessons</a><i data-icon="next"></i>
-    <button id="categoryLink"></button><i data-icon="next"></i><span id="lessonNumber"></span>
-  </div>
-  <div class="lesson-heading">
-    <div>
-      <h1 id="lessonTitle" tabindex="-1"></h1>
-      <span id="level"><i data-icon="level"></i><span></span></span>
-      <p id="objective"></p>
-    </div>
-    <div class="lesson-actions">
-      <button id="saveLesson" aria-label="Bookmark lesson" title="Bookmark lesson"><i data-icon="bookmark"></i></button>
-      <button id="completeLesson"><i data-icon="check"></i><span>Mark as learned</span></button>
-    </div>
-  </div>
 
-  <div class="lesson-grid">
-    <div class="demo">
-      <div class="theater" id="theater">
-        <div class="felt">
-          <div class="angle-switch" role="group" aria-label="View">
-            <button id="exposed" aria-pressed="true" title="Show the hidden handling"><i data-icon="eye"></i>Exposed</button>
-            <button id="audience" aria-pressed="false" title="Hide secrets on the table">Audience</button>
-          </div>
-          <button id="expand" aria-label="Full screen" title="Full screen"><i data-icon="expand"></i></button>
-          <div id="projection"></div>
-        </div>
-        <div class="transport">
-          <button id="play" aria-label="Play"><i data-icon="play"></i></button>
-          <button id="back" aria-label="Previous step" title="Previous step"><i data-icon="prevBar"></i></button>
-          <button id="forward" aria-label="Next step" title="Next step"><i data-icon="nextBar"></i></button>
-          <div id="timeline" role="group" aria-label="Jump to step"></div>
-          <span id="stepCount"></span>
-          <label class="speed" title="Playback speed">
-            <select id="speed" aria-label="Playback speed">
-              <option value="0.5">0.5×</option><option value="1" selected>1×</option>
-              <option value="1.5">1.5×</option><option value="2">2×</option>
-            </select><i data-icon="down"></i>
-          </label>
-          <button id="loop" aria-pressed="false" aria-label="Loop current step" title="Loop current step"><i data-icon="loop"></i></button>
-        </div>
-        <div id="screenCaption" aria-live="polite"></div>
-      </div>
-      <div class="demo-links">
-        <button id="restart"><i data-icon="restart"></i>Restart</button>
-        <button id="slow"><i data-icon="slow"></i>Replay step at ¼ speed</button>
-      </div>
-    </div>
-    <div class="study">
-      <div class="study-nav" role="group" aria-label="Lesson material">
-        <button data-pane="sequence"><i data-icon="list"></i>Steps</button>
-        <button data-pane="method"><i data-icon="book"></i>Method</button>
-        <button data-pane="photos"><i data-icon="photo"></i><span>Photos</span></button>
-        <button data-pane="notes"><i data-icon="notes"></i>Notes</button>
-      </div>
-      <div id="sequence">
-        <ol id="stepList"></ol>
-        <div class="tip"><i data-icon="bulb"></i><div><strong>Practice tip</strong><div id="tip"></div></div></div>
-      </div>
-      <div id="method" hidden></div>
-      <div id="photos" hidden></div>
-      <div id="notes" hidden></div>
-    </div>
-  </div>
-  <section id="practiceCheck" aria-labelledby="checkTitle">
-    <div class="check-heading"><i data-icon="target"></i><h2 id="checkTitle">Quick check</h2></div>
-    <div id="prompt"></div><div id="answers"></div><div id="explanation" role="status"></div>
-  </section>
-  <nav class="lesson-travel" aria-label="More lessons">
-    <a id="prevLesson"><i data-icon="prev"></i><span></span></a>
-    <a id="nextLesson"><span></span><i data-icon="next"></i></a>
-  </nav>
-</main>
-
-<dialog id="boardZoom" aria-label="Enlarged photo guide">
-  <button type="button" aria-label="Close photo guide">×</button>
-  <img alt="">
-</dialog>
-
-<div class="wrap shell">
-<section id="trickSet" hidden aria-labelledby="setHeading">
-  <a href="#library" class="all-lessons">All lessons</a>
-  <h1 id="setHeading">Ten self-working tricks</h1>
-  <p>Start with an ordinary deck. Pick a trick by the number of cards you have handy.</p>
-  <ol id="setList"></ol>
-</section>
-<section id="library" hidden>
-  <div class="library-heading">
-    <div><a class="return" href="#t1">Back to lesson</a><h1>Lesson library</h1></div>
-    <div class="tools-row">
-      <a class="set-link" href="#self-working">Ten self-working tricks</a>
-      <button id="dailyDrill">Today's 5</button>
-      <button id="surpriseBtn">Surprise me</button>
-      <a href="#start-here-path">Beginner path</a>
-      <a href="#challenges">Challenge decks</a>
-    </div>
-  </div>
-<div class="filter-bar" id="filterBar">
+<div class="filter-bar reveal" id="filterBar">
   <div class="filter-row">
     <div class="search-box">
-      <i data-icon="search"></i>
+      <span class="search-icon">🔍</span>
       <input type="text" id="searchInput" placeholder="Search tricks, sleights, key terms..." aria-label="Search tricks">
-      <button id="clearSearchBtn" aria-label="Clear search" type="button" class="clear-btn">&times;</button>
+      <button id="clearSearchBtn" type="button" class="clear-btn">&times;</button>
     </div>
     <div class="select-group">
       <select id="diffFilter" aria-label="Filter by difficulty">
@@ -163,6 +65,11 @@
       </select>
       <select id="catFilter" aria-label="Filter by category">
         <option value="all">All Categories</option>
+        <option value="Foundations">Foundations</option>
+        <option value="The Moves">The Moves</option>
+        <option value="Routines">Routines</option>
+        <option value="Systems & Self-Workers">Systems & Self-Workers</option>
+        <option value="Flourishes">Flourishes</option>
       </select>
       <select id="statusFilter" aria-label="Filter by status">
         <option value="all">All Statuses</option>
@@ -179,17 +86,13 @@
     </div>
   </div>
   <div class="filter-stats">
-    <span id="filterCount" role="status">Showing 250 of 250 lessons</span>
+    <span id="filterCount">Showing 240 of 240 tricks</span>
     <button id="resetFiltersBtn" class="reset-link" type="button">Reset Filters</button>
   </div>
 </div>
 
-<nav class="toc" aria-label="Lessons">
-  <ol></ol>
-</nav>
-</section>
-<section id="resources" hidden>
-  <a class="return" href="#t1">Back to lesson</a>
+<nav class="toc reveal">
+  
 <section class="onboard" id="start-here-path">
   <h2>Start here if you&rsquo;re brand new</h2>
   <p>A ten-card path from first principles to a workable self-worker. Check them off as you go.</p>
@@ -211,12 +114,12 @@
   <h2 class="sec">Challenge decks<span class="n">Filtered study sets — click to focus the list.</span></h2>
   <div class="rule"></div>
   <div class="challenges">
-    <button type="button" class="challenge-card" data-challenge="beginner-path"><h3>Week 1 foundations</h3><p>Beginner-path grips, shuffles, key card, and a simple force.</p></button>
-    <button type="button" class="challenge-card" data-challenge="self-worker"><h3>Self-workers only</h3><p>Method-first tricks with minimal sleight load.</p></button>
-    <button type="button" class="challenge-card" data-challenge="cardistry-foundations"><h3>Cardistry foundations</h3><p>Grips, fans, waterfall, scissor — no OHS deep-dive.</p></button>
-    <button type="button" class="challenge-card" data-challenge="ohs"><h3>One-hand spring lab</h3><p>Full OHS mechanics path from grip map to performance.</p></button>
-    <button type="button" class="challenge-card" data-challenge="force"><h3>Forces lab</h3><p>Every tagged force in the syllabus.</p></button>
-    <button type="button" class="challenge-card" data-challenge="shuffle"><h3>Shuffle lab</h3><p>True and false shuffles tagged in the deck.</p></button>
+    <div class="challenge-card" data-challenge="beginner-path"><h3>Week 1 foundations</h3><p>Beginner-path grips, shuffles, key card, and a simple force.</p></div>
+    <div class="challenge-card" data-challenge="self-worker"><h3>Self-workers only</h3><p>Method-first tricks with minimal sleight load.</p></div>
+    <div class="challenge-card" data-challenge="cardistry-foundations"><h3>Cardistry foundations</h3><p>Grips, fans, waterfall, scissor — no OHS deep-dive.</p></div>
+    <div class="challenge-card" data-challenge="ohs"><h3>One-hand spring lab</h3><p>Full OHS mechanics path from grip map to performance.</p></div>
+    <div class="challenge-card" data-challenge="force"><h3>Forces lab</h3><p>Every tagged force in the syllabus.</p></div>
+    <div class="challenge-card" data-challenge="shuffle"><h3>Shuffle lab</h3><p>True and false shuffles tagged in the deck.</p></div>
   </div>
 </section>
 
@@ -257,13 +160,256 @@
   <p class="guides" style="margin-top:12px">Use your browser Print on this section for a paper copy.</p>
 </section>
 
-
+<h2>The syllabus</h2>
+  <ol>
+    <li><a href="#t1">Key Card Principle</a></li>
+    <li><a href="#t2">Overhand Shuffle Control</a></li>
+    <li><a href="#t3">Hindu Shuffle & Force</a></li>
+    <li><a href="#t4">Double Lift</a></li>
+    <li><a href="#t5">False Cut</a></li>
+    <li><a href="#t6">The Glide</a></li>
+    <li><a href="#t7">Riffle Force</a></li>
+    <li><a href="#t8">Elmsley Count</a></li>
+    <li><a href="#t9">Snap Change</a></li>
+    <li><a href="#t10">21-Card Trick</a></li>
+    <li><a href="#t11">Two-Card Monte</a></li>
+    <li><a href="#t12">Ambitious Card</a></li>
+    <li><a href="#t13">Triumph</a></li>
+    <li><a href="#t14">Classic Force</a></li>
+    <li><a href="#t15">The Palm</a></li>
+    <li><a href="#t16">Top Change</a></li>
+    <li><a href="#t17">Oil and Water</a></li>
+    <li><a href="#t18">Twisting the Aces</a></li>
+    <li><a href="#t19">Chicago Opener</a></li>
+    <li><a href="#t20">The Peek</a></li>
+    <li><a href="#t21">Charlier Cut</a></li>
+    <li><a href="#t22">The Pass</a></li>
+    <li><a href="#t23">Biddle Trick</a></li>
+    <li><a href="#t24">Do As I Do</a></li>
+    <li><a href="#t25">Card to Pocket</a></li>
+    <li><a href="#t26">Si Stebbins Stack</a></li>
+    <li><a href="#t27">Out of This World</a></li>
+    <li><a href="#t28">Fitch Cheney's Five-Card Trick</a></li>
+    <li><a href="#t29">Ten-Card Poker Deal</a></li>
+    <li><a href="#t30">The Clock Trick</a></li>
+    <li><a href="#t31">Miraskill</a></li>
+    <li><a href="#t32">Cross Cut Force</a></li>
+    <li><a href="#t33">Slip Force</a></li>
+    <li><a href="#t34">Thumb Fan</a></li>
+    <li><a href="#t35">The Dribble</a></li>
+    <li><a href="#t36">The Spring</a></li>
+    <li><a href="#t37">Sybil Cut</a></li>
+    <li><a href="#t38">Spelling Bee</a></li>
+    <li><a href="#t39">Lazy Magician</a></li>
+    <li><a href="#t40">Poker Player's Picnic</a></li>
+    <li><a href="#t41">Gemini Twins</a></li>
+    <li><a href="#t42">Impromptu Invisible Deck</a></li>
+    <li><a href="#t43">Three-Card Monte</a></li>
+    <li><a href="#t44">Card to Ceiling</a></li>
+    <li><a href="#t45">McDonald's Aces</a></li>
+    <li><a href="#t46">Double Undercut</a></li>
+    <li><a href="#t47">Mexican Turnover</a></li>
+    <li><a href="#t48">Princess Card Trick</a></li>
+    <li><a href="#t49">Ribbon Spread</a></li>
+    <li><a href="#t50">Erdnase Color Change</a></li>
+    <li><a href="#t51">The Tilt</a></li>
+    <li><a href="#t52">Magician's Choice</a></li>
+    <li><a href="#t53">Pressure Fan</a></li>
+    <li><a href="#t54">The Spread Cull</a></li>
+    <li><a href="#t55">The Side Steal</a></li>
+    <li><a href="#t56">Cannibal Cards</a></li>
+    <li><a href="#t57">The Gathering of the Clan</a></li>
+    <li><a href="#t58">Paul Harris' Reset</a></li>
+    <li><a href="#t59">Further Than That</a></li>
+    <li><a href="#t60">Play It Straight Triumph</a></li>
+    <li><a href="#t61">Kruskal Count</a></li>
+    <li><a href="#t62">8-Card Brainwave</a></li>
+    <li><a href="#t63">The Cascade Shuffle</a></li>
+    <li><a href="#t64">One-Handed Fan</a></li>
+    <li><a href="#t65">The Pinky Break</a></li>
+    <li><a href="#t66">Swing Cut</a></li>
+    <li><a href="#t67">Jordan Count</a></li>
+    <li><a href="#t68">Second Deal</a></li>
+    <li><a href="#t69">Ascanio Spread</a></li>
+    <li><a href="#t70">Dr. Daley's Last Trick</a></li>
+    <li><a href="#t71">Homing Card</a></li>
+    <li><a href="#t72">Card Warp</a></li>
+    <li><a href="#t73">Between Your Palms</a></li>
+    <li><a href="#t74">Spectator Cuts to the Aces</a></li>
+    <li><a href="#t75">Bottom Deal</a></li>
+    <li><a href="#t76">Triple Lift</a></li>
+    <li><a href="#t77">Hamman Count</a></li>
+    <li><a href="#t78">Piano Card Trick</a></li>
+    <li><a href="#t79">Invisible Palm</a></li>
+    <li><a href="#t80">Hot Shot Cut</a></li>
+    <li><a href="#t81">Bottom Palm</a></li>
+    <li><a href="#t82">Breather Crimp</a></li>
+    <li><a href="#t83">Injog Shuffle Control</a></li>
+    <li><a href="#t84">Flick Change</a></li>
+    <li><a href="#t85">Everywhere and Nowhere</a></li>
+    <li><a href="#t86">Elevator Cards</a></li>
+    <li><a href="#t87">Color-Changing Deck</a></li>
+    <li><a href="#t88">Any Card at Any Number</a></li>
+    <li><a href="#t89">One-Hand Top Palm</a></li>
+    <li><a href="#t90">Mercury Card Fold</a></li>
+    <li><a href="#t91">False Riffle Shuffle</a></li>
+    <li><a href="#t92">Card to Wallet</a></li>
+    <li><a href="#t93">Card Under Glass</a></li>
+    <li><a href="#t94">Open Prediction</a></li>
+    <li><a href="#t95">Full-Deck Brainwave</a></li>
+    <li><a href="#t96">Vanishing Deck</a></li>
+    <li><a href="#t97">Center Deal</a></li>
+    <li><a href="#t98">Greek Deal</a></li>
+    <li><a href="#t99">Overhand Stack</a></li>
+    <li><a href="#t100">The Hop</a></li>
+    <li><a href="#t101">The Cooler</a></li>
+    <li><a href="#t102">Tossed-Out Deck</a></li>
+    <li><a href="#t103">Think of a Card</a></li>
+    <li><a href="#t104">Psychic Poker</a></li>
+    <li><a href="#t105">Mental Epic (Cards)</a></li>
+    <li><a href="#t106">Dead Man's Hand</a></li>
+    <li><a href="#t107">Herrmann Pass</a></li>
+    <li><a href="#t108">Half Pass</a></li>
+    <li><a href="#t109">Braue Reversal</a></li>
+    <li><a href="#t110">Bottom Change</a></li>
+    <li><a href="#t111">Flushtration Count</a></li>
+    <li><a href="#t112">Gambler's Cop</a></li>
+    <li><a href="#t113">Tenkai Palm</a></li>
+    <li><a href="#t114">Through-the-Fist Change</a></li>
+    <li><a href="#t115">Spread Pass</a></li>
+    <li><a href="#t116">Diagonal Palm Shift</a></li>
+    <li><a href="#t117">Midnight Shift</a></li>
+    <li><a href="#t118">Cover Pass</a></li>
+    <li><a href="#t119">Multiple Shift</a></li>
+    <li><a href="#t120">Buckle Count</a></li>
+    <li><a href="#t121">Pinky Count</a></li>
+    <li><a href="#t122">Lateral Palm</a></li>
+    <li><a href="#t123">Downs Change</a></li>
+    <li><a href="#t124">Paintbrush Change</a></li>
+    <li><a href="#t125">Vernon Color Change</a></li>
+    <li><a href="#t126">Double Cut</a></li>
+    <li><a href="#t127">Slip Cut</a></li>
+    <li><a href="#t128">HaLo Cut</a></li>
+    <li><a href="#t129">Up-the-Ladder Cut</a></li>
+    <li><a href="#t130">Revolution Cut</a></li>
+    <li><a href="#t131">Back Palm</a></li>
+    <li><a href="#t132">Palm-to-Palm Transfer</a></li>
+    <li><a href="#t133">Braue Add-On</a></li>
+    <li><a href="#t134">Side Steal Color Change</a></li>
+    <li><a href="#t135">Snap Deal</a></li>
+    <li><a href="#t136">Optical False Cut</a></li>
+    <li><a href="#t137">Riffle Pass</a></li>
+    <li><a href="#t138">Table Pass</a></li>
+    <li><a href="#t139">False Swing Cut</a></li>
+    <li><a href="#t140">Flip-Flop Cut</a></li>
+    <li><a href="#t141">ATFUS</a></li>
+    <li><a href="#t142">Block Push-Off</a></li>
+    <li><a href="#t143">Strike Second Deal</a></li>
+    <li><a href="#t144">Cardini Change</a></li>
+    <li><a href="#t145">Shapeshifter Change</a></li>
+    <li><a href="#t146">Kiss Change</a></li>
+    <li><a href="#t147">Classic Pass</a></li>
+    <li><a href="#t148">Bluff Pass</a></li>
+    <li><a href="#t149">S.W.E. Shift</a></li>
+    <li><a href="#t150">Erdnase Bottom Palm</a></li>
+    <li><a href="#t151">One-Handed Bottom Deal</a></li>
+    <li><a href="#t152">Stud Bottom Deal</a></li>
+    <li><a href="#t153">Vernon Transfer</a></li>
+    <li><a href="#t154">Rear Palm</a></li>
+    <li><a href="#t155">Deep Palm</a></li>
+    <li><a href="#t156">Edge Grip</a></li>
+    <li><a href="#t157">Cards Across</a></li>
+    <li><a href="#t158">Six-Card Repeat</a></li>
+    <li><a href="#t159">Follow the Leader</a></li>
+    <li><a href="#t160">Cut-Deeper Force</a></li>
+    <li><a href="#t161">Collectors</a></li>
+    <li><a href="#t162">Card on Ceiling</a></li>
+    <li><a href="#t163">Reset</a></li>
+    <li><a href="#t164">Twisted Sisters</a></li>
+    <li><a href="#t165">Cut-Deeper Presentation</a></li>
+    <li><a href="#t166">Three Card Monte</a></li>
+    <li><a href="#t167">Spell to Selection</a></li>
+    <li><a href="#t168">Lie Detector</a></li>
+    <li><a href="#t169">Cutting the Aces</a></li>
+    <li><a href="#t170">Lazy Man's Card Trick</a></li>
+    <li><a href="#t171">Card in Lemon</a></li>
+    <li><a href="#t172">Business-Card Prophecy</a></li>
+    <li><a href="#t173">Matching the Cards</a></li>
+    <li><a href="#t174">Card Through Table</a></li>
+    <li><a href="#t175">Ambitious Classic Phase</a></li>
+    <li><a href="#t176">Numeric Force</a></li>
+    <li><a href="#t177">Packet Vanish</a></li>
+    <li><a href="#t178">Spectator as Magician</a></li>
+    <li><a href="#t179">Acrobatic Card</a></li>
+    <li><a href="#t180">Card Under Box</a></li>
+    <li><a href="#t181">Four Ace Production</a></li>
+    <li><a href="#t182">Triumphant Cut</a></li>
+    <li><a href="#t183">Prediction Card</a></li>
+    <li><a href="#t184">Back-to-Back</a></li>
+    <li><a href="#t185">Stop Trick</a></li>
+    <li><a href="#t186">Color-Changing Aces</a></li>
+    <li><a href="#t187">Card Under Box</a></li>
+    <li><a href="#t188">Ace Assembly</a></li>
+    <li><a href="#t189">Invisible Deck (Impromptu)</a></li>
+    <li><a href="#t190">Ambitious Pop-Up</a></li>
+    <li><a href="#t191">False Overhand Shuffle</a></li>
+    <li><a href="#t192">Card to Envelope</a></li>
+    <li><a href="#t193">Multiple Selection Routine</a></li>
+    <li><a href="#t194">Prediction Sandwich</a></li>
+    <li><a href="#t195">Overhand Shuffle (Basic)</a></li>
+    <li><a href="#t196">Riffle Shuffle (Table)</a></li>
+    <li><a href="#t197">Hindu Shuffle (Basic Mix)</a></li>
+    <li><a href="#t198">Wash Shuffle</a></li>
+    <li><a href="#t199">Riffle Shuffle with Bridge</a></li>
+    <li><a href="#t200">Running Cut</a></li>
+    <li><a href="#t201">10–20 Force</a></li>
+    <li><a href="#t202">Swivel Cut</a></li>
+    <li><a href="#t203">Simple Key-Card Location</a></li>
+    <li><a href="#t204">Under-the-Spread Force</a></li>
+    <li><a href="#t205">False Table Cut</a></li>
+    <li><a href="#t206">Mechanic's Grip</a></li>
+    <li><a href="#t207">Biddle Grip</a></li>
+    <li><a href="#t208">Waterfall</a></li>
+    <li><a href="#t209">Scissor Cut</a></li>
+    <li><a href="#t210">LePaul Spread</a></li>
+    <li><a href="#t211">Helicopter Cut</a></li>
+    <li><a href="#t212">Index Fan</a></li>
+    <li><a href="#t213">Cardistry Frame & Posture</a></li>
+    <li><a href="#t214">Two-Handed Spring</a></li>
+    <li><a href="#t215">Cardistry Practice Loop</a></li>
+    <li><a href="#t216">One-Hand Spring</a></li>
+    <li><a href="#t217">Sybil Cut (Advanced Timing)</a></li>
+    <li><a href="#t218">Revolution Cut (Flourish Rate)</a></li>
+    <li><a href="#t219">Hot Shot Cut</a></li>
+    <li><a href="#t220">Pad Spin</a></li>
+    <li><a href="#t221">Two-Hand Sybil Intro</a></li>
+    <li><a href="#t222">Deck Squeeze Display</a></li>
+    <li><a href="#t223">L-Cut</a></li>
+    <li><a href="#t224">Flourish Combo Builder</a></li>
+    <li><a href="#t225">Advanced Flourish Practice</a></li>
+    <li><a href="#t226">OHS: Grip Map</a></li>
+    <li><a href="#t227">OHS: The Bow</a></li>
+    <li><a href="#t228">OHS: The Release</a></li>
+    <li><a href="#t229">OHS: Arc Geometry</a></li>
+    <li><a href="#t230">OHS: The Catch</a></li>
+    <li><a href="#t231">OHS: Stream Quality</a></li>
+    <li><a href="#t232">OHS: Troubleshooting</a></li>
+    <li><a href="#t233">OHS: Deck Condition</a></li>
+    <li><a href="#t234">OHS: Progression Ladder</a></li>
+    <li><a href="#t235">OHS: Performance Spring</a></li>
+    <li><a href="#t236">OHS: Thumb Bias</a></li>
+    <li><a href="#t237">OHS: Left-Hand Spring</a></li>
+    <li><a href="#t238">OHS: Continuous Spring</a></li>
+    <li><a href="#t239">OHS: Spring into Fan</a></li>
+    <li><a href="#t240">OHS: Pressure Curve</a></li>
+  </ol>
+</nav>
 
 <div class="practice reveal">
   <h2>How to practice</h2>
   <ul>
     <li>Get a deck that handles well. Bicycle Rider Backs, broken in for a day or two. It's the standard for a reason.</li>
-    <li>Learn the moves before the routine. Try the double lift and Hindu force separately before combining them in Chicago Opener.</li>
+    <li>Go in order. Triumph at the end leans on the overhand control and the false cut from the start.</li>
     <li>Film yourself. A mirror is kind; your phone isn't. You'll catch every flash you'd never feel.</li>
     <li>Fifteen focused minutes beats two hours of fiddling while the TV's on.</li>
     <li>When the secret happens, look at the person, not your hands. Eyes tell the audience where the trick lives.</li>
@@ -312,7 +458,7 @@
     <li>
       <label>
         <input type="checkbox" id="phase1-shuffles">
-        <span><strong><a href="#t2">Overhand Shuffles</a>.</strong> Move the top card to the bottom 20 times. Turn the deck over to check each attempt.</span>
+        <span><strong><a href="#t2">Overhand Shuffles</a>:</strong> Perform 20 clean overhand shuffles keeping the top and bottom stock exactly where intended.</span>
       </label>
       <span class="reps" data-for="phase1-shuffles" data-target="20"><button type="button" class="rep-btn" data-delta="-1" aria-label="Remove a rep">&minus;</button><span class="rep-count">0 / 20</span><button type="button" class="rep-btn" data-delta="1" aria-label="Add a rep">+</button></span>
     </li>
@@ -418,116 +564,35 @@
 
 </section>
 
-<section class="block" id="glossary">
+<div class="starthere reveal">
 
-<h2 class="sec reveal">Glossary<span class="n">Fifteen words that do a lot of heavy lifting above.</span></h2>
+  <h2>Start here</h2>
 
-<div class="rule"></div>
+  <p class="pathsub">Seventy-four tricks is a lot. This is the order that builds — each one hands you something the next one needs. After No. 14, the rest of the page is yours.</p>
 
-<dl class="glossary reveal">
+  <ol class="path">
 
-    <div class="gterm"><dt>Break</dt><dd>A small gap held in the deck — usually with a fingertip — marking a position you need to find later.</dd></div>
-    <div class="gterm"><dt>Control</dt><dd>Keeping a chosen card exactly where you want it while shuffles and cuts look honest.</dd></div>
-    <div class="gterm"><dt>Cut</dt><dd>Dividing the deck and restacking the halves in reverse order. Half of magic is cuts that aren't.</dd></div>
-    <div class="gterm"><dt>Fan</dt><dd>Spreading the deck into a semicircle for display, pivoting the cards around one anchored finger.</dd></div>
-    <div class="gterm"><dt>Flourish</dt><dd>A display of card handling with no trick inside it. Style as substance.</dd></div>
-    <div class="gterm"><dt>Force</dt><dd>Steering a spectator to a predetermined card while the choice feels completely free.</dd></div>
-    <div class="gterm"><dt>Injog</dt><dd>A card or packet left protruding slightly toward you — a hidden bookmark in the deck.</dd></div>
-    <div class="gterm"><dt>Key card</dt><dd>A card whose identity you know, used to locate the card sitting next to it.</dd></div>
-    <div class="gterm"><dt>Misdirection</dt><dd>Managing what the audience pays attention to, and when. It's directing, not distracting.</dd></div>
-    <div class="gterm"><dt>Packet</dt><dd>A small portion of the deck handled as a single unit.</dd></div>
-    <div class="gterm"><dt>Palm</dt><dd>Holding a card secretly in the hand while the hand looks empty and natural.</dd></div>
-    <div class="gterm"><dt>Patter</dt><dd>The talking that accompanies a trick — the story wrapped around the secret.</dd></div>
-    <div class="gterm"><dt>Sleight</dt><dd>A secret move of the hands. The plural does most of the work on this page.</dd></div>
-    <div class="gterm"><dt>Spread</dt><dd>Laying the cards in an overlapping row — usually face-up — for display or selection.</dd></div>
-    <div class="gterm"><dt>Stack</dt><dd>A deck, or part of one, arranged in a secret predetermined order.</dd></div>
+      <li><a href="#t1">Key Card Principle</a><span>The core idea: secret knowledge beats secret moves.</span></li>
+      <li><a href="#t20">The Peek</a><span>Your first secret glimpse. Nobody knows you looked.</span></li>
+      <li><a href="#t2">Overhand Shuffle Control</a><span>Keep a card where you want it through honest-looking shuffles.</span></li>
+      <li><a href="#t10">21-Card Trick</a><span>Your first performance piece. Zero sleight of hand, and it floors people.</span></li>
+      <li><a href="#t3">Hindu Shuffle & Force</a><span>A shuffle with a force hiding inside it.</span></li>
+      <li><a href="#t32">Cross Cut Force</a><span>Their cut, your card.</span></li>
+      <li><a href="#t4">Double Lift</a><span>Two cards handled as one — the engine inside half of card magic.</span></li>
+      <li><a href="#t12">Ambitious Card</a><span>Put the double lift to work in the classic routine.</span></li>
+      <li><a href="#t5">False Cut</a><span>Look scrupulously fair while changing nothing.</span></li>
+      <li><a href="#t14">Classic Force</a><span>Timing and nerve. The boldest force in the book.</span></li>
+      <li><a href="#t27">Out of This World</a><span>A reputation-maker, and your hands never touch the deck.</span></li>
+      <li><a href="#t15">The Palm</a><span>Your first real vanish.</span></li>
+      <li><a href="#t25">Card to Pocket</a><span>The palm's graduation ceremony.</span></li>
+      <li><a href="#t8">Elmsley Count</a><span>Count four cards while one of them hides.</span></li>
 
-</dl>
-
-</section>
-
-
-<footer class="reveal">
-  <div class="books">
-    <h2>The textbook</h2>
-    <p>For further reading, try <strong><em>The Royal Road to Card Magic</em></strong> by Hugard &amp; Braue. Written as lessons, drawn all the way through, and it covers everything here in more depth. <a href="https://archive.org/details/theroyalroadtocardmagic">Free PDF</a>. After that, Roberto Giobbi's <em>Card College</em>.</p>
-  </div>
-  <p style="text-align:center">Video links belong to their creators, written guides to theirs.<br>Now go fool someone you like.</p>
-  <div class="signoff">♠ ♥ ♣ ♦</div>
-</footer>
-</section>
-<div class="cheatsheet">
-  <h2>Sleight School — Cheat Sheet</h2>
-  <p class="cs-sub">Sixty-four tricks, one line each. <span class="cs-url">scomofo.github.io/card-tricks</span></p>
-  <ol>
-    <li><b>1. Key Card Principle</b> — The most useful secret in card magic: knowing a card nobody told you.</li>
-    <li><b>2. Overhand Shuffle Control</b> — Keep a card exactly where you want it while the shuffle looks honest.</li>
-    <li><b>3. Hindu Shuffle & Force</b> — A shuffle that looks like chaos and a force hiding inside it.</li>
-    <li><b>4. Double Lift</b> — Two cards handled as one. This is the engine inside half of card magic.</li>
-    <li><b>5. False Cut</b> — Look scrupulously fair while changing nothing at all.</li>
-    <li><b>14. Classic Force</b> — The boldest force in the book. No shuffle, no setup — just timing and nerve.</li>
-    <li><b>15. The Palm</b> — The first real vanish. A card leaves the deck, and your hand is empty — except it isn't.</li>
-    <li><b>20. The Peek</b> — Learn a card without anyone knowing you looked. The quietest skill in magic.</li>
-    <li><b>21. Charlier Cut</b> — Cut the deck with one hand. Pure flourish — no secret, all style.</li>
-    <li><b>6. The Glide</b> — Steal the bottom card while everyone is looking right at the bottom of the deck.</li>
-    <li><b>7. Riffle Force</b> — Force a card with psychology — and one small secret slip.</li>
-    <li><b>8. Elmsley Count</b> — Count four cards fairly while one of them never shows its face.</li>
-    <li><b>9. Snap Change</b> — One card visibly becomes another, in a snap.</li>
-    <li><b>16. Top Change</b> — One card becomes another in the half-second between your hands. The cleanest switch in magic.</li>
-    <li><b>22. The Pass</b> — The invisible cut. Two halves transpose inside your hands and nobody sees a thing.</li>
-    <li><b>32. Cross Cut Force</b> — They cut wherever they want. They still end up with the card you picked.</li>
-    <li><b>33. Slip Force</b> — Deal a pile, let them stop you anywhere — the stopped-at card is always the one you planted.</li>
-    <li><b>10. 21-Card Trick</b> — No sleight of hand at all. The math does the trick, and it still floors people.</li>
-    <li><b>11. Two-Card Monte</b> — Follow an ace through a turnover and a toss.</li>
-    <li><b>12. Ambitious Card</b> — Bring a signed card to the top twice with one cut and a double lift.</li>
-    <li><b>13. Triumph</b> — The deck gets shuffled face-up into face-down, an unsalvageable mess — and then it isn't. Except for their card.</li>
-    <li><b>17. Oil and Water</b> — Reds and blacks, mixed together — then they separate themselves. Your Elmsley count's favorite routine.</li>
-    <li><b>18. Twisting the Aces</b> — Four aces, face down. Each twist of the packet turns one face-up. Vernon's masterpiece in miniature.</li>
-    <li><b>19. Chicago Opener</b> — Their card changes the color of its back — then becomes someone else's card entirely. The classic opener.</li>
-    <li><b>23. Biddle Trick</b> — Their card vanishes from among five cards and turns up somewhere impossible. Elmer Biddle's classic.</li>
-    <li><b>24. Do As I Do</b> — You both do exactly the same thing with your own halves — and find the same card. A duet.</li>
-    <li><b>25. Card to Pocket</b> — Their signed card leaves the deck and lands in your pocket. The palm's graduation ceremony.</li>
-    <li><b>41. Gemini Twins</b> — Two predictions set aside in advance — each one matches the card they freely stopped at.</li>
-    <li><b>42. Impromptu Invisible Deck</b> — They name any card, genuinely free — and it's the only face-up card in the deck.</li>
-    <li><b>43. Three-Card Monte</b> — They follow the money card by its bent corner — you moved the bend to a loser.</li>
-    <li><b>44. Card to Ceiling</b> — Throw their signed card at the ceiling. It sticks.</li>
-    <li><b>45. McDonald's Aces</b> — Four aces vanish from under cover cards one by one — and gather in the spectator's hands.</li>
-    <li><b>26. Si Stebbins Stack</b> — A secret number system hiding in plain sight — cut all you want, the order never breaks.</li>
-    <li><b>27. Out of This World</b> — They sort the reds from the blacks without looking — and you're not allowed to touch the deck.</li>
-    <li><b>28. Fitch Cheney's Five-Card Trick</b> — Your partner leaves the room. Five random cards later, they name the hidden one.</li>
-    <li><b>29. Ten-Card Poker Deal</b> — They deal. They turn over four kings. You still win.</li>
-    <li><b>30. The Clock Trick</b> — Name any hour. The clock already knows.</li>
-    <li><b>31. Miraskill</b> — They shuffle, they deal, you never touch the cards — and your prediction is right twice.</li>
-    <li><b>38. Spelling Bee</b> — Spell each card's name, one card per letter — every card turns up on its last letter.</li>
-    <li><b>39. Lazy Magician</b> — They shuffle, peek, and count — and find their own card. You never touch the deck.</li>
-    <li><b>40. Poker Player's Picnic</b> — They cut four piles themselves. An ace sits on top of every one.</li>
-    <li><b>34. Thumb Fan</b> — The classic display — a perfect semicircle of cards from one sweep of the thumb.</li>
-    <li><b>35. The Dribble</b> — Cards cascading hand to hand in a waterfall — the foundation flourish.</li>
-    <li><b>36. The Spring</b> — Bend the deck, let go — a stream of cards flying hand to hand.</li>
-    <li><b>37. Sybil Cut</b> — Packets dancing between your fingers — and the deck never actually mixes.</li>
-    <li><b>46. Double Undercut</b> — Two cuts, and their card is back on top. The control you reach for after the injog.</li>
-    <li><b>47. Mexican Turnover</b> — Turn a tabled card over and switch it for the one in your hand.</li>
-    <li><b>48. Princess Card Trick</b> — They think of a card. You take one away. Theirs is the one that's gone.</li>
-    <li><b>49. Ribbon Spread</b> — A long even ribbon of cards, then the whole ribbon turns over in one stroke.</li>
-    <li><b>50. Erdnase Color Change</b> — Cover the face of the deck, and the card staring at them is a different one.</li>
-    <li><b>51. The Tilt</b> — Their card goes into the middle. It is second from the top.</li>
-    <li><b>52. Magician's Choice</b> — Every choice is theirs. The ending was yours before they started.</li>
-    <li><b>53. Pressure Fan</b> — A wider fan than the thumb can make, bent into a circle by pressure.</li>
-    <li><b>54. The Spread Cull</b> — Spread the deck face-up for everyone — the card you need slides underneath it to the top.</li>
-    <li><b>55. The Side Steal</b> — Their card is buried in the middle. You square the deck — and it's in your palm.</li>
-    <li><b>56. Cannibal Cards</b> — Four kings, three chosen cards. The kings eat — and the missing turn up inside them.</li>
-    <li><b>57. The Gathering of the Clan</b> — Four aces buried in four separate packets — then found all together in the last one.</li>
-    <li><b>58. Paul Harris' Reset</b> — Four aces turn into kings one by one — then, in a blink, both packets are back where they started.</li>
-    <li><b>59. Further Than That</b> — They name a number, you spell a name — the stack deals up the Ace of Spades, then the other aces, then a royal flush.</li>
-    <li><b>60. Play It Straight Triumph</b> — Triumph with no sleights at all — the honest procedure rights the deck into one suit, Ace to King, minus their card.</li>
-    <li><b>61. Kruskal Count</b> — They hop through the cards by the numbers, free as they like — every path lands on the card you predicted.</li>
-    <li><b>62. 8-Card Brainwave</b> — They think of a number and name a suit — in an eight-card packet, their card is the only one facing the wrong way.</li>
-    <li><b>63. The Cascade Shuffle</b> — Weave two halves corner to corner and let go — the cards rain down in a waterfall.</li>
-    <li><b>64. One-Handed Fan</b> — The whole deck blooms into a fan in one hand — nothing but thumb traction holding it there.</li>
   </ol>
+
 </div>
-</div>
-<div id="articles">
+
+
+
 <section class="block">
 <h2 class="sec reveal">Foundations<span class="n">Core techniques. Everything else on this page is built from them.</span></h2>
 <div class="rule"></div>
@@ -535,14 +600,14 @@
 <article class="trick reveal" id="t1">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 1"><div class="flip-inner"><div class="flip-face flip-front">1</div><div class="flip-face flip-back black">♠</div></div></div><h3>Key Card Principle</h3><label class="learned"><input type="checkbox" data-trick="t1"><span>Learned</span><button class="bm-btn" data-trick="t1" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t1" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge easy">Easy</span></div>
-  <p class="lede">Find a spectator’s card by remembering just one card of your own.</p>
+  <p class="lede">The most useful secret in card magic: knowing a card nobody told you.</p>
   <ol class="steps">
-    <li>Ask someone to take a card. As they show it around, square the rest of the deck and tip the bottom briefly toward you. Remember its rank and suit. This is your <strong>key card</strong>.</li>
-    <li>Hold the deck face down and ask them to return their card face down on top. You now know the bottom card, even though you don’t know their card.</li>
-    <li>Place the top half on the table, then put the remaining half on it. The old bottom meets the old top. Your key sits <strong>immediately above</strong> their card. Keep the deck in order from here.</li>
-    <li>Deal face up from the top. When your key appears, pause and set the very next card aside face down. Ask them to name their card, then turn it over.</li>
+    <li>While you're chatting or squaring the deck, glimpse the <strong>bottom card</strong> and memorize it. That's your key. Know it cold enough to recognize it without thinking.</li>
+    <li>Someone picks a card, shows it around, and puts it back on <strong>top</strong> of the deck.</li>
+    <li>Cut the deck once, genuinely, somewhere near the middle. Their card is now sitting <strong>directly underneath your key card</strong>.</li>
+    <li>Spread the deck face up, find your key, and name the card below it. Or deal cards over one by one — the one after your key is theirs.</li>
   </ol>
-  <p class="aside">Start with ten cards. Say the key to yourself as you cut, then deal slowly to check the order.</p>
+  <p class="aside">You'll use this inside half the tricks here. Learn it well enough that you can do it while talking.</p>
   <div class="animplayer" data-anim="t1"></div>
   <figure class="board-fig"><img class="board-img" src="boards/t1-key-card-principle-board.png" alt="Key Card Principle — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=vk7ES7k-GIc">Watch the tutorial &rarr;</a></p>
@@ -559,17 +624,15 @@
 <article class="trick reveal" id="t2">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 2"><div class="flip-inner"><div class="flip-face flip-front">2</div><div class="flip-face flip-back red">♥</div></div></div><h3>Overhand Shuffle Control</h3><label class="learned"><input type="checkbox" data-trick="t2"><span>Learned</span><button class="bm-btn" data-trick="t2" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t2" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge easy">Easy</span></div>
-  <p class="lede">Move the top card to the bottom in one overhand shuffle. The first peel does all the work.</p>
+  <p class="lede">Keep a card exactly where you want it while the shuffle looks honest.</p>
   <ol class="steps">
-    <li><strong>Start with an empty hand.</strong> Put the 7♣ on top. Hold the whole deck by its short ends in your right hand.</li>
-    <li><strong>Peel one card.</strong> Draw just the top card into your empty left palm with your left thumb.</li>
-    <li><strong>Cover the seven.</strong> Peel a small packet onto the single card. Keep the seven against your palm.</li>
-    <li><strong>Finish the shuffle.</strong> Keep peeling packets on top, then drop the last few cards onto the pile and square it.</li>
-    <li><strong>Check the bottom.</strong> Turn the whole deck face up. The 7♣ should be looking at you.</li>
+    <li><strong>To the bottom.</strong> Their card starts on top. Deck in your left hand, lift the top half with your right. Left thumb peels small packets off the top of the right-hand packet into your left hand, until the right hand is empty. The first card peeled was theirs, so it lands on the <strong>bottom</strong> of the reassembled deck.</li>
+    <li><strong>Keeping it there.</strong> On later shuffles, always leave the bottom ten or so cards sitting in your left hand. Lift packets only from the top, peel, drop them back on top. The bottom stock never moves, and neither does their card.</li>
+    <li><strong>The injog.</strong> When you want to bookmark a spot, let the last packet land sticking out about a centimeter toward you instead of squared. That little protruding step is a marker — later you can cut to it exactly.</li>
   </ol>
-  <p class="aside"><b>Try it again.</b> If the seven is second from the bottom, you peeled two cards together. Slow down just the first pull.</p>
+  <p class="aside"><b>The thing to feel in your hands:</b> one honest overhand shuffle moves the top card to the bottom. Once that's muscle memory, you own the most-used control in magic.</p>
   <div class="animplayer" data-anim="t2"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t2-overhand-shuffle-control-board.png" alt="Overhand Shuffle Control — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t2-overhand-shuffle-control-board.png" alt="Overhand Shuffle Control — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=VjvNSPMdOTo">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <a href="https://www.thesprucecrafts.com/sleight-of-hand-card-magic-tricks-2266267">The Overhand Shuffle</a> (The Spruce Crafts) has photos of the grip and the packet work. For the injog: <a href="https://www.youtube.com/watch?v=9-LZ8tfpRzU">this short video tutorial</a> walks through it.</p>
   <div class="trick-notes-panel" id="notespanel-t2" style="display:none;">
@@ -584,17 +647,17 @@
 <article class="trick reveal" id="t3">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 3"><div class="flip-inner"><div class="flip-face flip-front">3</div><div class="flip-face flip-back black">♣</div></div></div><h3>Hindu Shuffle &amp; Force</h3><label class="learned"><input type="checkbox" data-trick="t3"><span>Learned</span><button class="bm-btn" data-trick="t3" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t3" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge easy">Easy</span></div>
-  <p class="lede">Let someone call “stop” during a shuffle. You already know which card they’ll see.</p>
+  <p class="lede">A shuffle that looks like chaos and a force hiding inside it.</p>
   <ol class="steps">
-    <li><strong>Set the bottom card.</strong> Put the Q♥ underneath. Pinch the face-down deck by its long edges near the inner end with your right hand.</li>
-    <li><strong>Strip from the top.</strong> Use your left thumb and middle finger to pull a few top cards forward into your left palm.</li>
-    <li><strong>Invite a stop.</strong> Say “Call stop.” Keep stripping small packets onto the left pile. Leave a few cards in your right hand.</li>
-    <li><strong>Show the underside.</strong> On “stop,” tilt the right packet toward them. They see the Q♥ on its bottom.</li>
-    <li><strong>Mark the return.</strong> Lower that packet face down onto the left pile. Keep a tiny gap below the queen with your left pinky.</li>
+    <li>Your force card goes on <strong>top</strong> of the deck. That's its whole job in the setup: the right hand's pinch in the next step takes the top portion off, and your card rides as the <strong>bottom card of the right-hand packet</strong> — the one card the strip never touches.</li>
+    <li>Deck face down in your left hand, thumb along the left edge. Right hand comes over the top, thumb at the inner end, fingers at the outer, and pinches off the top portion, pulling it right.</li>
+    <li>Left thumb strips small packets off the <strong>top</strong> of the right-hand packet back into your left hand. That stripping rhythm is the whole shuffle. Your right hand keeps hold of the bottom stub the entire time.</li>
+    <li>Here's the force: the bottom card of the right-hand packet <strong>never changes</strong> through the shuffle. It's always your force card. Have them say stop whenever they want, then tilt the packet to show its bottom card. Free choice, apparently.</li>
+    <li>Drop the stub on top to finish, and as you square up, keep a left pinky break right where the stub landed. Your card is sitting at that break — cut to it whenever the reveal calls for it.</li>
   </ol>
-  <p class="aside"><b>Check your grip.</b> Try an early stop and a late stop. Lift the cards above the gap each time. The queen should still be underneath them.</p>
+  <p class="aside">They watched cards flying everywhere and they're sure the stop chose something random. The stop chose nothing. That's the entire trick.</p>
   <div class="animplayer" data-anim="t3"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t3-hindu-shuffle-and-force-board.png" alt="Hindu Shuffle & Force — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t3-hindu-shuffle-and-force-board.png" alt="Hindu Shuffle & Force — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=P92EqykBAAg">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 Step-by-step grip photos in <a href="https://www.scribd.com/document/244141068/Unc-Shuffle">"Unshuffled Card Trick Techniques"</a> <span class="cav">(Scribd — it may ask you to log in; the video link above stands on its own if so).</span></p>
   <div class="trick-notes-panel" id="notespanel-t3" style="display:none;">
@@ -609,18 +672,17 @@
 <article class="trick reveal" id="t4">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 4"><div class="flip-inner"><div class="flip-face flip-front">4</div><div class="flip-face flip-back red">♦</div></div></div><h3>Double Lift</h3><label class="learned"><input type="checkbox" data-trick="t4"><span>Learned</span><button class="bm-btn" data-trick="t4" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t4" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge med">Easy–Medium</span></div>
-  <p class="lede">Show the second card as the top card, then deal the original top card face down.</p>
+  <p class="lede">Two cards handled as one. This is the engine inside half of card magic.</p>
   <ol class="steps">
-    <li><strong>Find the pair.</strong> Put the 7♣ over the K♦. Lift two inner corners and hold a tiny gap underneath with your left pinky.</li>
-    <li><strong>Lift by the ends.</strong> Grip both cards together with your right thumb at the near end and fingers at the far end.</li>
-    <li><strong>Check the edges.</strong> Keep the corners aligned so the pair looks like a single card from the front.</li>
-    <li><strong>Show the king.</strong> Turn both cards over together like a page. The K♦ faces the audience and hides the seven.</li>
-    <li><strong>Turn both back.</strong> Return the pair face down to the deck. The seven is back on top.</li>
-    <li><strong>Deal one card.</strong> Slide just the top card onto the table face down. Turn it up to check your work.</li>
+    <li>As you square the deck, let your left pinky hold a tiny break under the top <strong>two</strong> cards.</li>
+    <li>Right hand takes the double from above by the ends — thumb inner end, fingers outer — lifting both as a single card.</li>
+    <li>Keep them perfectly squared. A split edge is the only tell there is. If you can see daylight between them, so can everyone.</li>
+    <li>Turn it over like a book page to show the face, then turn it back the same way.</li>
+    <li>The top card of the deck is now secretly the <em>second</em> card. Deal it, or leave it there for whatever comes next.</li>
   </ol>
-  <p class="aside">Alternate single and double turnovers in a mirror. Compare the speed, grip and shape of the visible edge.</p>
+  <p class="aside"><b>Drill:</b> push the top two off as one with your left thumb, again and again, until a double feels exactly like a single. Then practice the turnover in a mirror.</p>
   <div class="animplayer" data-anim="t4"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t4-double-lift-board.png" alt="Double Lift — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t4-double-lift-board.png" alt="Double Lift — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=Gjd4EDm3EWU">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 Two photographed methods in <a href="https://www.scribd.com/document/244141068/Unc-Shuffle">"Unshuffled Card Trick Techniques"</a> <span class="cav">(Scribd — login may be required).</span> When it's smooth, watch <a href="https://www.youtube.com/watch?v=1-6Niz-VxUY">Alex Pandrea's "The BEST Double Lifts in Magic"</a> for the graduate course.</p>
   <div class="trick-notes-panel" id="notespanel-t4" style="display:none;">
@@ -635,16 +697,16 @@
 <article class="trick reveal" id="t5">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 5"><div class="flip-inner"><div class="flip-face flip-front">5</div><div class="flip-face flip-back black">♠</div></div></div><h3>False Cut</h3><label class="learned"><input type="checkbox" data-trick="t5"><span>Learned</span><button class="bm-btn" data-trick="t5" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t5" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge easy">Easy</span></div>
-  <p class="lede">Make two cuts that restore every card to its original position, even when the packets are uneven.</p>
+  <p class="lede">Look scrupulously fair while changing nothing at all.</p>
   <ol class="steps">
-    <li><strong>Split the deck.</strong> Hold the deck face down in your right hand. Take a top packet into your left hand.</li>
-    <li><strong>Keep the seam.</strong> Place the right packet on top. Keep a tiny gap at the inner edge with your left pinky.</li>
-    <li><strong>Cut at the break.</strong> Lift everything above your pinky. Move that packet underneath the cards in your left hand.</li>
-    <li><strong>Square and check.</strong> Close the gap. Check that both the original top and bottom cards are back in place.</li>
+    <li>Deck in your right hand. Left hand swing-cuts the top half off.</li>
+    <li>Finish the cut: set the right-hand half on top of the left-hand half. One genuine cut — the halves have swapped.</li>
+    <li>Now do the exact same thing again. Two identical half-cuts put everything back where it started.</li>
+    <li>Do it mid-sentence, the way you'd cut before any trick. Two cuts somehow looks <em>more</em> honest than one, which is the whole joke.</li>
   </ol>
-  <p class="aside">Practise with a suit in order. Vary the size of the first cut, then check every card after the second.</p>
+  <p class="aside">Use it after any control or force on this page. It "proves" the deck is mixed while your setup sits there untouched.</p>
   <div class="animplayer" data-anim="t5"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t5-false-cut-board.png" alt="False Cut — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t5-false-cut-board.png" alt="False Cut — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=LQJn40df7p8">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <a href="https://img1.wsimg.com/blobby/go/af23e0a7-b2bc-4f1e-9298-99b6f6d32c18/downloads/False_Shuffles_Cut_Forces.pdf?ver=1781631767798">False Shuffles, Cuts &amp; Forces (illustrated PDF)</a> — arrowed diagrams for several false cuts including the Charlier.</p>
   <div class="trick-notes-panel" id="notespanel-t5" style="display:none;">
@@ -1305,19 +1367,18 @@
 <article class="trick reveal" id="t10">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 10"><div class="flip-inner"><div class="flip-face flip-front">10</div><div class="flip-face flip-back red">♥</div></div></div><h3>21-Card Trick</h3><label class="learned"><input type="checkbox" data-trick="t10"><span>Learned</span><button class="bm-btn" data-trick="t10" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t10" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Locate a thought-of card by asking just one question in each of three rounds.</p>
+  <p class="lede">No sleight of hand at all. The math does the trick, and it still floors people.</p>
   <ol class="steps">
-    <li><strong>Deal across.</strong> Deal 21 cards face up, left to right in seven rows. Ask them to remember a card and name its column.</li>
-    <li><strong>Gather the columns.</strong> Slide the top card of each column onto the next, working down. Turn each pile face down. Stack their pile between the other two.</li>
-    <li><strong>Deal again.</strong> Deal across in the same direction. Ask which column now holds their card.</li>
-    <li><strong>Keep their pile central.</strong> Gather as before, placing their new column between the other two piles.</li>
-    <li><strong>Deal a third time.</strong> Ask for the column one last time. Their card will be in its fourth row.</li>
-    <li><strong>Make the last stack.</strong> Put their column in the middle. The seven cards above their pile plus three within it put ten cards above theirs.</li>
-    <li><strong>Reveal the eleventh card.</strong> Deal ten cards face down. Let them name their card, then turn up the next one.</li>
+    <li>Deal 21 cards face up into <strong>3 columns of 7</strong>, dealing across row by row.</li>
+    <li>They memorize a card and tell you <strong>which column</strong> it's in.</li>
+    <li>Gather the columns so <strong>theirs lands in the middle</strong> of the packet: pick up one of the other columns, then theirs, then the last.</li>
+    <li>Deal three columns again, ask again, sandwich theirs in the middle again.</li>
+    <li>Once more. Three rounds total.</li>
+    <li>Their card is now exactly the <strong>11th from the top</strong>. Deal, count, and turn it over — or let them name it first for maximum drama.</li>
   </ol>
-  <p class="aside">Practise with one card in mind. Check its position after each gather. It narrows from positions 8–14 to 10–12, then to 11.</p>
+  <p class="aside">Each round shrinks where the card can be. Three rounds and there's exactly one place left: the middle. A good first trick to perform — it can't go wrong.</p>
   <div class="animplayer" data-anim="t10"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t10-21-card-trick-board.png" alt="21-Card Trick — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t10-21-card-trick-board.png" alt="21-Card Trick — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=h8vKGSBMSdo">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <a href="https://cse.msu.edu/~cse291/ctl/Spring2020/Meeting10/21CardTrickDescription.pdf">"21-Card Magic Trick" (free PDF)</a> — short, with diagrams of the dealing layout and the pickup order.</p>
   <div class="trick-notes-panel" id="notespanel-t10" style="display:none;">
@@ -1339,17 +1400,17 @@
 <article class="trick reveal" id="t11">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 11"><div class="flip-inner"><div class="flip-face flip-front">11</div><div class="flip-face flip-back black">♣</div></div></div><h3>Two-Card Monte</h3><label class="learned"><input type="checkbox" data-trick="t11"><span>Learned</span><button class="bm-btn" data-trick="t11" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t11" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge med">Easy–Medium</span></div>
-  <p class="lede">Track an ace through a turnover and a toss. Only one of those moves changes which card is on top.</p>
+  <p class="lede">Two cards, one impossible game. Fits in a pocket, plays huge.</p>
   <ol class="steps">
-    <li><strong>Show both faces.</strong> Hold the A♠ and K♥ face up. Ask your partner to follow the ace.</li>
-    <li><strong>Stack the pair.</strong> Place the ace face up on the face-up king. Square their edges.</li>
-    <li><strong>Turn both over.</strong> Turn the packet face down as one block. The ace now lies underneath the king.</li>
-    <li><strong>Toss without turning.</strong> Pass the pair flat to your other hand. Ask which card is on top.</li>
-    <li><strong>Check the prediction.</strong> Slide the top card to the right. Turn each card face up separately and compare.</li>
+    <li>Ace of Spades, King of Hearts. Show both faces: "Watch the Ace."</li>
+    <li>Turn the two-card packet face down <strong>as one block</strong>, just like the double lift. Nothing changed order. That's the whole method.</li>
+    <li>Now the "throw" — toss the packet between your hands with a little flourish. It looks like a switch. It isn't.</li>
+    <li>"Top or bottom — where's the Ace?" They're wrong. Whatever they said.</li>
+    <li>Go again. The bit is that they cannot win, so play it like a game they're losing.</li>
   </ol>
-  <p class="aside">This is a tracking drill. A careful observer can win. Switch the starting order and predict the result before you move.</p>
+  <p class="aside">Nothing sneaky happened and they're <em>certain</em> something did. That's the lesson here: conviction outperforms complexity. (This is Blaine's handling — the one that fooled a president on live TV.)</p>
   <div class="animplayer" data-anim="t11"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t11-two-card-monte-board.png" alt="Two-Card Monte — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t11-two-card-monte-board.png" alt="Two-Card Monte — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=Mm0EcpCkCi8">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <span class="cav">Skip the written guides for this one — it lives or dies on timing, and the video is the teacher.</span></p>
   <div class="trick-notes-panel" id="notespanel-t11" style="display:none;">
@@ -1371,20 +1432,17 @@
 <article class="trick reveal" id="t12">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 12"><div class="flip-inner"><div class="flip-face flip-front">12</div><div class="flip-face flip-back red">♦</div></div></div><h3>Ambitious Card</h3><label class="learned"><input type="checkbox" data-trick="t12"><span>Learned</span><button class="bm-btn" data-trick="t12" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t12" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge med">Medium</span></div>
-  <p class="lede">Make a signed card rise twice. A cut brings it to second place, then a double lift sets up the second rise.</p>
+  <p class="lede">Their signed card keeps rising to the top no matter what you do to it. The classic.</p>
   <ol class="steps">
-    <li><strong>Get a signature.</strong> Have them sign the A♠. In this example, the 7♣ will cover their card.</li>
-    <li><strong>Return the ace.</strong> Lift the top half. Have them lay the ace face down on the lower half.</li>
-    <li><strong>Add one cover card.</strong> As you replace the upper half, release its bottom card onto the ace. Hold a pinky break above it.</li>
-    <li><strong>Cut at the break.</strong> Move everything above the gap underneath. The cover card now sits on top of the signed ace.</li>
-    <li><strong>Show the first rise.</strong> Use the <a href="#t4">double lift</a> to turn both cards face up together. Show the signature.</li>
-    <li><strong>Return both cards.</strong> Turn the pair face down as one. The cover card is back on top.</li>
-    <li><strong>Bury the cover.</strong> Slide only the top card face down into the middle. The ace stays on top.</li>
-    <li><strong>Show the second rise.</strong> Invite a tap on the deck. Turn over just the top card and let them verify the signature.</li>
+    <li>Card selected, <strong>signed</strong>, controlled to the top.</li>
+    <li>Push it face up into the middle. Snap your fingers. It's back on top.</li>
+    <li>Now the double lift turnover: show their card with a double lift, turn the double face down, then take the <em>top</em> card — secretly some other card — and push <em>that</em> into the middle. They watched their card go in. It never left the top.</li>
+    <li>Lose it in the middle for real this time, put the deck in the card box. It still comes back.</li>
+    <li>Finale, when you're ready: it rises with the deck in your pocket, or under a handkerchief.</li>
   </ol>
-  <p class="aside">For a three-rise routine, open with a simpler phase. Hold the break directly above the returned ace, cut there and show one card. Then do the two rises above.</p>
+  <p class="aside">Two clean phases beat four shaky ones. The routine is built to grow — add a phase each week and it'll be a different trick by spring.</p>
   <div class="animplayer" data-anim="t12"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t12-ambitious-card-board.png" alt="Ambitious Card — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t12-ambitious-card-board.png" alt="Ambitious Card — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.thecardtrickteacher.com/card-trick-video.php?v=28117">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <span class="cav">No free illustrated version worth your time — the choreography across phases is a video lesson.</span></p>
   <div class="trick-notes-panel" id="notespanel-t12" style="display:none;">
@@ -1399,20 +1457,16 @@
 <article class="trick reveal" id="t13">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 13"><div class="flip-inner"><div class="flip-face flip-front">13</div><div class="flip-face flip-back black">♠</div></div></div><h3>Triumph</h3><label class="learned"><input type="checkbox" data-trick="t13"><span>Learned</span><button class="bm-btn" data-trick="t13" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t13" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge med">Medium</span></div>
-  <p class="lede">The cards look hopelessly mixed, face up and face down. One last cut leaves only the signed card face up.</p>
+  <p class="lede">The deck gets shuffled face-up into face-down, an unsalvageable mess — and then it isn't. Except for their card.</p>
   <ol class="steps">
-    <li><strong>Set the choice aside.</strong> Have someone sign a card. Leave it face up beside the face-down deck.</li>
-    <li><strong>Take a packet.</strong> Hold the deck in your left hand. Take about a quarter from the top with your right.</li>
-    <li><strong>Turn and cover.</strong> Turn the right packet face up. Slide a second face-down packet on top. Keep a thumb break between them.</li>
-    <li><strong>Turn both together.</strong> Flip the pair as one, keeping the gap. Add the remaining cards face down on top.</li>
-    <li><strong>Return the signed card.</strong> Place it face up on top. Square the edges while keeping the break.</li>
-    <li><strong>Cut at the break.</strong> Lift off everything above the gap. The lower packet should be face up.</li>
-    <li><strong>Turn the lower packet.</strong> Flip only that lower packet face down and drop it onto the signed card.</li>
-    <li><strong>Spread the deck.</strong> Ribbon-spread the cards across the table. Let the spectator point out the single face-up card.</li>
+    <li>Their signed card, controlled to the top, placed <strong>face-up</strong> on the face-down deck. Out in the open: "so we remember it."</li>
+    <li>Keep it there with the top-stock control from No. 2 — shuffle everything <em>below</em> it.</li>
+    <li>Now the theater. Do two or three sequences that <strong>look</strong> like you're mixing face-up cards into the deck — overhand shuffles that keep the top stock, false cuts from No. 5 — turning a few packets face-up as you go. Their card's little packet stays intact through all of it. The mixing is the illusion; the one card whose orientation you protect is the trick.</li>
+    <li>Square the deck slowly. Spread it. Every card face-down — except theirs, face-up.</li>
   </ol>
-  <p class="aside"><b>Practice the turn.</b> In this slop shuffle variation, two groups meet face to face. Pause at the break. If you see a back underneath, check which packet you turned.</p>
+  <p class="aside">They watched the mess happen, which is why the cleanup lands so hard. Vernon's original uses a slip-shuffle for the mixing; the video teaches that handling, and the version above gets you there with moves you already own.</p>
   <div class="animplayer" data-anim="t13"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t13-triumph-board.png" alt="Triumph — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t13-triumph-board.png" alt="Triumph — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=jKmDOThx6kQ">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <a href="https://geniimagazine.com/wiki/index.php?title=Triumph">Magicpedia's Triumph page</a> for the history and credits of Dai Vernon's classic.</p>
   <div class="trick-notes-panel" id="notespanel-t13" style="display:none;">
@@ -1475,22 +1529,19 @@
 <article class="trick reveal" id="t19">
   <div class="thead"><div class="flip" role="img" aria-label="Trick 19"><div class="flip-inner"><div class="flip-face flip-front">19</div><div class="flip-face flip-back black">♣</div></div></div><h3>Chicago Opener</h3><label class="learned"><input type="checkbox" data-trick="t19"><span>Learned</span><button class="bm-btn" data-trick="t19" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t19" type="button" title="Practice notes">📝 Notes</button></label></div>
   <div class="meta"><span class="badge med">Medium</span></div>
-  <p class="lede">One red back appears in a blue deck. It seems to belong to two different people’s choices.</p>
-  <p class="aside"><b>Before you begin.</b> Get a red-backed A♠ to match the blue one. Practice the <a href="#t4">double lift</a> and <a href="#t3">Hindu force</a> separately.</p>
+  <p class="lede">Their card changes the color of its back — then becomes someone else's card entirely. The classic opener.</p>
+  <p class="aside" style="border-color:var(--red)"><b style="color:#d4695a">You need one extra:</b> a duplicate of a card with a different-colored back. Blue deck? Find a red-backed mate.</p>
   <ol class="steps">
-    <li><strong>Pair the aces.</strong> Put the red-backed A♠ on the bottom of the face-down deck, with the blue A♠ immediately above it.</li>
-    <li><strong>Offer a free choice.</strong> Spread the upper cards for a selection. Keep the bottom pair together and hidden.</li>
-    <li><strong>Take the card back.</strong> Lift off a top packet. Have them return their card face down onto it.</li>
-    <li><strong>Cover the selection.</strong> Drop the rest on top. The red-backed ace lands directly above their card.</li>
-    <li><strong>Cut to the red back.</strong> Spread face down. Move every card above the red back to the bottom as one packet.</li>
-    <li><strong>Show the first choice.</strong> Turn over the top two as one. They see their selection and assume it has the red back.</li>
-    <li><strong>Table the red card.</strong> Turn both cards back together. Deal only the top card face down to the table.</li>
-    <li><strong>Force the blue ace.</strong> Hindu shuffle for a second person. On “stop,” show the bottom of the right packet. Ask them to name it.</li>
-    <li><strong>Reveal the match.</strong> Have them turn over the tabled red card. It matches their A♠.</li>
+    <li>Setup: the red-backed duplicate on top of the blue deck. Force its blue-backed mate — the Hindu force (No. 3) is perfect here.</li>
+    <li>They look at their card; it goes back in the middle. Control it to the top.</li>
+    <li>Double lift: turn over "their card" — its back is red. It changed color inside the deck.</li>
+    <li>Turn the double back over and deal the top card — the red-backed one — face-down to the table. Their blue-backed card is secretly back on top of the deck.</li>
+    <li>A second card is selected — any card — and lost in the deck. Control it to the top.</li>
+    <li>Pick up the tabled red-backed card, place it on the deck, and in the same motion switch it for the top card — your top change (No. 16) earns its keep here. Turn it over: the red-backed card is now their second selection.</li>
   </ol>
-  <p class="aside"><b>Check the cut.</b> Before the double lift, you should have the red ace on top, the first choice second and the blue ace on the bottom.</p>
+  <p class="aside">Two miracles, one odd-backed card. The first phase makes them gasp; the second makes them suspicious of everything — which is exactly what an opener should do.</p>
   <div class="animplayer" data-anim="t19"></div>
-  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t19-chicago-opener-board.png" alt="Chicago Opener — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig"><img class="board-img" src="boards/t19-chicago-opener-board.png" alt="Chicago Opener — step board" loading="lazy" decoding="async"></figure>
   <p class="vsrc">Prefer video? <a href="https://www.youtube.com/watch?v=QWH2fUwen2U">Watch the tutorial &rarr;</a></p>
   <p class="guides">📖 <span class="cav">Video-first for this one — the timing of the two switches is the whole lesson.</span></p>
   <div class="trick-notes-panel" id="notespanel-t19" style="display:none;">
@@ -2476,6 +2527,119 @@
 
 
 </section>
+
+
+
+<section class="block">
+
+<h2 class="sec reveal">Glossary<span class="n">Fifteen words that do a lot of heavy lifting above.</span></h2>
+
+<div class="rule"></div>
+
+<dl class="glossary reveal">
+
+    <div class="gterm"><dt>Break</dt><dd>A small gap held in the deck — usually with a fingertip — marking a position you need to find later.</dd></div>
+    <div class="gterm"><dt>Control</dt><dd>Keeping a chosen card exactly where you want it while shuffles and cuts look honest.</dd></div>
+    <div class="gterm"><dt>Cut</dt><dd>Dividing the deck and restacking the halves in reverse order. Half of magic is cuts that aren't.</dd></div>
+    <div class="gterm"><dt>Fan</dt><dd>Spreading the deck into a semicircle for display, pivoting the cards around one anchored finger.</dd></div>
+    <div class="gterm"><dt>Flourish</dt><dd>A display of card handling with no trick inside it. Style as substance.</dd></div>
+    <div class="gterm"><dt>Force</dt><dd>Steering a spectator to a predetermined card while the choice feels completely free.</dd></div>
+    <div class="gterm"><dt>Injog</dt><dd>A card or packet left protruding slightly toward you — a hidden bookmark in the deck.</dd></div>
+    <div class="gterm"><dt>Key card</dt><dd>A card whose identity you know, used to locate the card sitting next to it.</dd></div>
+    <div class="gterm"><dt>Misdirection</dt><dd>Managing what the audience pays attention to, and when. It's directing, not distracting.</dd></div>
+    <div class="gterm"><dt>Packet</dt><dd>A small portion of the deck handled as a single unit.</dd></div>
+    <div class="gterm"><dt>Palm</dt><dd>Holding a card secretly in the hand while the hand looks empty and natural.</dd></div>
+    <div class="gterm"><dt>Patter</dt><dd>The talking that accompanies a trick — the story wrapped around the secret.</dd></div>
+    <div class="gterm"><dt>Sleight</dt><dd>A secret move of the hands. The plural does most of the work on this page.</dd></div>
+    <div class="gterm"><dt>Spread</dt><dd>Laying the cards in an overlapping row — usually face-up — for display or selection.</dd></div>
+    <div class="gterm"><dt>Stack</dt><dd>A deck, or part of one, arranged in a secret predetermined order.</dd></div>
+
+</dl>
+
+</section>
+
+
+<div class="cheatsheet">
+  <h2>Sleight School — Cheat Sheet</h2>
+  <p class="cs-sub">Seventy-four tricks, one line each. <span class="cs-url">scomofo.github.io/card-tricks</span></p>
+  <ol>
+    <li><b>1. Key Card Principle</b> — The most useful secret in card magic: knowing a card nobody told you.</li>
+    <li><b>2. Overhand Shuffle Control</b> — Keep a card exactly where you want it while the shuffle looks honest.</li>
+    <li><b>3. Hindu Shuffle & Force</b> — A shuffle that looks like chaos and a force hiding inside it.</li>
+    <li><b>4. Double Lift</b> — Two cards handled as one. This is the engine inside half of card magic.</li>
+    <li><b>5. False Cut</b> — Look scrupulously fair while changing nothing at all.</li>
+    <li><b>14. Classic Force</b> — The boldest force in the book. No shuffle, no setup — just timing and nerve.</li>
+    <li><b>15. The Palm</b> — The first real vanish. A card leaves the deck, and your hand is empty — except it isn't.</li>
+    <li><b>20. The Peek</b> — Learn a card without anyone knowing you looked. The quietest skill in magic.</li>
+    <li><b>21. Charlier Cut</b> — Cut the deck with one hand. Pure flourish — no secret, all style.</li>
+    <li><b>6. The Glide</b> — Steal the bottom card while everyone is looking right at the bottom of the deck.</li>
+    <li><b>7. Riffle Force</b> — Force a card with psychology — and one small secret slip.</li>
+    <li><b>8. Elmsley Count</b> — Count four cards fairly while one of them never shows its face.</li>
+    <li><b>9. Snap Change</b> — One card visibly becomes another, in a snap.</li>
+    <li><b>16. Top Change</b> — One card becomes another in the half-second between your hands. The cleanest switch in magic.</li>
+    <li><b>22. The Pass</b> — The invisible cut. Two halves transpose inside your hands and nobody sees a thing.</li>
+    <li><b>32. Cross Cut Force</b> — They cut wherever they want. They still end up with the card you picked.</li>
+    <li><b>33. Slip Force</b> — Deal a pile, let them stop you anywhere — the stopped-at card is always the one you planted.</li>
+    <li><b>10. 21-Card Trick</b> — No sleight of hand at all. The math does the trick, and it still floors people.</li>
+    <li><b>11. Two-Card Monte</b> — Two cards, one impossible game. Fits in a pocket, plays huge.</li>
+    <li><b>12. Ambitious Card</b> — Their signed card keeps rising to the top no matter what you do to it. The classic.</li>
+    <li><b>13. Triumph</b> — The deck gets shuffled face-up into face-down, an unsalvageable mess — and then it isn't. Except for their card.</li>
+    <li><b>17. Oil and Water</b> — Reds and blacks, mixed together — then they separate themselves. Your Elmsley count's favorite routine.</li>
+    <li><b>18. Twisting the Aces</b> — Four aces, face down. Each twist of the packet turns one face-up. Vernon's masterpiece in miniature.</li>
+    <li><b>19. Chicago Opener</b> — Their card changes the color of its back — then becomes someone else's card entirely. The classic opener.</li>
+    <li><b>23. Biddle Trick</b> — Their card vanishes from among five cards and turns up somewhere impossible. Elmer Biddle's classic.</li>
+    <li><b>24. Do As I Do</b> — You both do exactly the same thing with your own halves — and find the same card. A duet.</li>
+    <li><b>25. Card to Pocket</b> — Their signed card leaves the deck and lands in your pocket. The palm's graduation ceremony.</li>
+    <li><b>41. Gemini Twins</b> — Two predictions set aside in advance — each one matches the card they freely stopped at.</li>
+    <li><b>42. Impromptu Invisible Deck</b> — They name any card, genuinely free — and it's the only face-up card in the deck.</li>
+    <li><b>43. Three-Card Monte</b> — They follow the money card by its bent corner — you moved the bend to a loser.</li>
+    <li><b>44. Card to Ceiling</b> — Throw their signed card at the ceiling. It sticks.</li>
+    <li><b>45. McDonald's Aces</b> — Four aces vanish from under cover cards one by one — and gather in the spectator's hands.</li>
+    <li><b>26. Si Stebbins Stack</b> — A secret number system hiding in plain sight — cut all you want, the order never breaks.</li>
+    <li><b>27. Out of This World</b> — They sort the reds from the blacks without looking — and you're not allowed to touch the deck.</li>
+    <li><b>28. Fitch Cheney's Five-Card Trick</b> — Your partner leaves the room. Five random cards later, they name the hidden one.</li>
+    <li><b>29. Ten-Card Poker Deal</b> — They deal. They turn over four kings. You still win.</li>
+    <li><b>30. The Clock Trick</b> — Name any hour. The clock already knows.</li>
+    <li><b>31. Miraskill</b> — They shuffle, they deal, you never touch the cards — and your prediction is right twice.</li>
+    <li><b>38. Spelling Bee</b> — Spell each card's name, one card per letter — every card turns up on its last letter.</li>
+    <li><b>39. Lazy Magician</b> — They shuffle, peek, and count — and find their own card. You never touch the deck.</li>
+    <li><b>40. Poker Player's Picnic</b> — They cut four piles themselves. An ace sits on top of every one.</li>
+    <li><b>34. Thumb Fan</b> — The classic display — a perfect semicircle of cards from one sweep of the thumb.</li>
+    <li><b>35. The Dribble</b> — Cards cascading hand to hand in a waterfall — the foundation flourish.</li>
+    <li><b>36. The Spring</b> — Bend the deck, let go — a stream of cards flying hand to hand.</li>
+    <li><b>37. Sybil Cut</b> — Packets dancing between your fingers — and the deck never actually mixes.</li>
+    <li><b>46. Double Undercut</b> — Two cuts, and their card is back on top. The control you reach for after the injog.</li>
+    <li><b>47. Mexican Turnover</b> — Turn a tabled card over and switch it for the one in your hand.</li>
+    <li><b>48. Princess Card Trick</b> — They think of a card. You take one away. Theirs is the one that's gone.</li>
+    <li><b>49. Ribbon Spread</b> — A long even ribbon of cards, then the whole ribbon turns over in one stroke.</li>
+    <li><b>50. Erdnase Color Change</b> — Cover the face of the deck, and the card staring at them is a different one.</li>
+    <li><b>51. The Tilt</b> — Their card goes into the middle. It is second from the top.</li>
+    <li><b>52. Magician's Choice</b> — Every choice is theirs. The ending was yours before they started.</li>
+    <li><b>53. Pressure Fan</b> — A wider fan than the thumb can make, bent into a circle by pressure.</li>
+    <li><b>54. The Spread Cull</b> — Spread the deck face-up for everyone — the card you need slides underneath it to the top.</li>
+    <li><b>55. The Side Steal</b> — Their card is buried in the middle. You square the deck — and it's in your palm.</li>
+    <li><b>56. Cannibal Cards</b> — Four kings, three chosen cards. The kings eat — and the missing turn up inside them.</li>
+    <li><b>57. The Gathering of the Clan</b> — Four aces buried in four separate packets — then found all together in the last one.</li>
+    <li><b>58. Paul Harris' Reset</b> — Four aces turn into kings one by one — then, in a blink, both packets are back where they started.</li>
+    <li><b>59. Further Than That</b> — They name a number, you spell a name — the stack deals up the Ace of Spades, then the other aces, then a royal flush.</li>
+    <li><b>60. Play It Straight Triumph</b> — Triumph with no sleights at all — the honest procedure rights the deck into one suit, Ace to King, minus their card.</li>
+    <li><b>61. Kruskal Count</b> — They hop through the cards by the numbers, free as they like — every path lands on the card you predicted.</li>
+    <li><b>62. 8-Card Brainwave</b> — They think of a number and name a suit — in an eight-card packet, their card is the only one facing the wrong way.</li>
+    <li><b>63. The Cascade Shuffle</b> — Weave two halves corner to corner and let go — the cards rain down in a waterfall.</li>
+    <li><b>64. One-Handed Fan</b> — The whole deck blooms into a fan in one hand — nothing but thumb traction holding it there.</li>
+  </ol>
+</div>
+<footer class="reveal">
+  <div class="books">
+    <h2>The textbook</h2>
+    <p>If these 200 give you the bug, there's one book: <strong><em>The Royal Road to Card Magic</em></strong> by Hugard &amp; Braue. Written as lessons, drawn all the way through, and it covers everything here in more depth. <a href="https://archive.org/details/theroyalroadtocardmagic">Free PDF</a>. After that, Roberto Giobbi's <em>Card College</em>.</p>
+  </div>
+  <p style="text-align:center">Video links belong to their creators, written guides to theirs.<br>Now go fool someone you like.</p>
+  <div class="signoff">♠ ♥ ♣ ♦</div>
+</footer>
+
+</div>
+
 
 
 
@@ -5917,6 +6081,9 @@
   </div>
 </article>
 
+</section>
+
+
 <article class="trick reveal" id="t160">
   <div class="thead">
     <div class="flip"><div class="flip-inner">
@@ -6128,7 +6295,6 @@
 
 
 
-</section>
 <section class="block" id="cardistry">
 <h2 class="sec reveal">Cardistry Study<span class="n">Grips, displays, and practice — beauty and control without a trick plot.</span></h2>
 <div class="rule"></div>
@@ -6150,13 +6316,13 @@
   <div class="animplayer" data-anim="t206"></div>
   <figure class="board-fig"><img class="board-img" src="boards/t206-mechanics-grip-board.png" alt="Mechanic's Grip — step board" loading="lazy" decoding="async"></figure>
   <ol class="steps">
-    <li><strong>Index.</strong> Set the deck face down in your left palm. Rest the index finger at the outer-left corner on the far short edge.</li>
+    <li><strong>Palm.</strong> Deck face-down in the left palm, squared.</li>
+    <li><strong>Index.</strong> At the outer-left corner (far short edge).</li>
     <li><strong>Middle & ring.</strong> Along the right long edge.</li>
     <li><strong>Pinky.</strong> At the inner short edge — can hold a break later.</li>
-    <li><strong>Thumb.</strong> Keep it relaxed along the left long edge.</li>
-    <li><strong>Push off.</strong> Lower the middle and ring fingertips a little. Slide the top card to the right with your thumb, then square it and repeat.</li>
+    <li><strong>Thumb.</strong> Along the left long edge, ready to push cards off.</li>
   </ol>
-  <div class="aside"><b>Tip.</b> If the edges flare out, relax your fingers. You should be able to push off one card without moving the rest.</div>
+  <div class="aside"><b>Tip.</b> If the deck screams or edges flare, the grip is too tight.</div>
   <div class="aside" style="margin-top:0.75rem">
     <b>Study focus</b>
     <ul style="margin:0.4rem 0 0;padding-left:1.2rem"><li>Push off single cards cleanly</li><li>Square without looking</li><li>Hold a pinky break without a visible gap</li></ul>
@@ -7202,202 +7368,35 @@
 
 </section>
 
-<section class="block" id="self-workers">
-<h2 class="sec reveal">Self-working tricks<span class="n">Predictions, matches and mysteries with an ordinary deck.</span></h2>
-<div class="rule"></div>
 
-<article class="trick reveal" id="t241">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 241"><div class="flip-inner"><div class="flip-face flip-front">241</div><div class="flip-face flip-back red">♥</div></div></div><h3>Gilbreath Color Pairs</h3><label class="learned"><input type="checkbox" data-trick="t241"><span>Learned</span><button class="bm-btn" data-trick="t241" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t241" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="8" data-preview="6"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Hand over the shuffle. Then predict the color of every second card before anyone turns it over.</p>
-  <ol class="steps">
-    <li><strong>Alternate the colors.</strong> Before the show, arrange eight cards face down, alternating red and black from the top.</li>
-    <li><strong>Reverse the first four.</strong> Deal four cards one at a time into a face-down pile. Leave the other four in order.</li>
-    <li><strong>Invite one shuffle.</strong> Let someone riffle the piles together once. They can drop clumps, as long as each pile keeps its order.</li>
-    <li><strong>Make a prediction.</strong> Take the top two. Turn over the first and predict the opposite color for its partner.</li>
-    <li><strong>Test the prediction.</strong> Show the second card. Keep these two together on the table and take the next pair.</li>
-    <li><strong>Finish in pairs.</strong> Repeat with each pair. Pause after the first card so everyone hears your prediction before the reveal.</li>
-  </ol>
-  <p class="aside">Try dropping two cards from one pile, then one from each. Taking two leaves the starting colors unchanged. Taking one from each flips both. Either way, any two remaining piles still start with opposite colors.</p>
-  <div class="animplayer" data-anim="t241"></div>
-</article>
 
-<article class="trick reveal" id="t242">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 242"><div class="flip-inner"><div class="flip-face flip-front">242</div><div class="flip-face flip-back black">♠</div></div></div><h3>Down Under Deal</h3><label class="learned"><input type="checkbox" data-trick="t242"><span>Learned</span><button class="bm-btn" data-trick="t242" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t242" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="8" data-preview="6"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">A spectator deals away seven cards. The one they picked survives in their hand.</p>
-  <ol class="steps">
-    <li><strong>Put the choice last.</strong> Let someone choose any one of eight cards. Have them slide it face down under the other seven.</li>
-    <li><strong>Deal down.</strong> Ask them to deal the top card face up onto the table. Leave it out of play.</li>
-    <li><strong>Slide under.</strong> Ask them to slide the next top card face down under the packet still in their hand.</li>
-    <li><strong>Set the rhythm.</strong> Call “down, under” again. Start a row with the discards so no one mixes the piles.</li>
-    <li><strong>Let them take over.</strong> Have them say the two words as they deal the next card and tuck its neighbor underneath.</li>
-    <li><strong>Reach four cards.</strong> Repeat once more. Check that four cards are on the table and four remain in hand.</li>
-    <li><strong>Continue with four.</strong> Keep the same rhythm. Deal one down and move the next under the other two.</li>
-    <li><strong>Reach the final pair.</strong> Deal another card to the table and slip the next beneath the remaining card.</li>
-    <li><strong>Stop at one.</strong> Deal the top card away. Tell them to hold the last card face down.</li>
-    <li><strong>Reveal the survivor.</strong> Ask them to name their choice, then turn over the last card themselves.</li>
-  </ol>
-  <p class="aside">Practise with eight cards in order. After each trip through the packet, the last card stays last as eight become four, then two, then one. Starting with “under” changes the survivor.</p>
-  <div class="animplayer" data-anim="t242"></div>
-</article>
-
-<article class="trick reveal" id="t243">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 243"><div class="flip-inner"><div class="flip-face flip-front">243</div><div class="flip-face flip-back black">♣</div></div></div><h3>Piles of 13</h3><label class="learned"><input type="checkbox" data-trick="t243"><span>Learned</span><button class="bm-btn" data-trick="t243" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t243" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="52" data-preview="5"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Turn your back while a spectator builds three piles. Two visible cards tell you the rank of the third.</p>
-  <ol class="steps">
-    <li><strong>Set the values.</strong> Give them 52 shuffled cards without jokers. Turn away. They deal one card face up. An ace counts as 1, a jack 11, a queen 12 and a king 13.</li>
-    <li><strong>Count up to thirteen.</strong> Start at the first card’s value. Deal one card face up on top for each higher number through 13. A six takes seven more cards. Ignore their faces.</li>
-    <li><strong>Turn the pile over.</strong> Square the pile and flip it face down as a unit. The first card is now on top. A king makes a one-card pile.</li>
-    <li><strong>Make two more piles.</strong> Repeat with two fresh starters. Leave all three piles face down and keep every unused card together.</li>
-    <li><strong>Turn back around.</strong> Ask them to turn up just the top card of any two piles. Here they show a six and a jack.</li>
-    <li><strong>Count off the known values.</strong> Take the unused cards. Set aside ten, then one for each point on the visible cards. Here that takes 10 + 6 + 11 = 27 cards.</li>
-    <li><strong>Name the hidden rank.</strong> Count what remains in your hand. Eight cards means an eight. Say the rank, then let them turn up the last starter.</li>
-  </ol>
-  <p class="aside">Each pile uses 14 minus its starting value. Three piles leave 52 − 42 = 10 extra cards plus all three values. Try a king and an ace to check both extremes.</p>
-  <div class="animplayer" data-anim="t243"></div>
-</article>
-
-<article class="trick reveal" id="t244">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 244"><div class="flip-inner"><div class="flip-face flip-front">244</div><div class="flip-face flip-back red">♥</div></div></div><h3>The Nine-Card Spelling Trick</h3><label class="learned"><input type="checkbox" data-trick="t244"><span>Learned</span><button class="bm-btn" data-trick="t244" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t244" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="9" data-preview="7"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Let a spectator spell the name of their card. It turns up on the last letter of MAGIC.</p>
-  <ol class="steps">
-    <li><strong>Make three piles.</strong> Deal nine ordinary cards face down into three piles of three. Ask them to look at the bottom card of any pile without changing its order.</li>
-    <li><strong>Put their pile on top.</strong> Stack the other two piles and set their pile face down on top. Their card is third from the top. Ask them to name it.</li>
-    <li><strong>Spell the rank.</strong> Use its English name. For the seven of hearts, deal one card per letter of S-E-V-E-N, face down onto one pile.</li>
-    <li><strong>Drop the rest on top.</strong> Place all the cards still in your hand onto the dealt pile as one block. Pick up all nine. Their card is seventh.</li>
-    <li><strong>Spell OF.</strong> Deal two cards onto a fresh pile. Drop the rest on top and pick up all nine again. Their card is fifth.</li>
-    <li><strong>Spell the suit.</strong> Use the plural English name. Deal for H-E-A-R-T-S, then drop the remaining cards on top as one block. Their card stays fifth.</li>
-    <li><strong>Spell MAGIC.</strong> Pick up the packet. Deal four cards face down for M-A-G-I. Turn the fifth card face up on C.</li>
-  </ol>
-  <p class="aside">Each rank has at least three letters, so the third card becomes third from the bottom. OF moves it to fifth. Every plural suit has at least five letters, keeping the middle card in the middle. Try ACE and DIAMONDS.</p>
-  <div class="animplayer" data-anim="t244"></div>
-</article>
-
-<article class="trick reveal" id="t245">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 245"><div class="flip-inner"><div class="flip-face flip-front">245</div><div class="flip-face flip-back black">♣</div></div></div><h3>Blindfold Balance</h3><label class="learned"><input type="checkbox" data-trick="t245"><span>Learned</span><button class="bm-btn" data-trick="t245" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t245" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="12" data-preview="3"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">With your eyes closed, divide a mixed packet into two piles with exactly the same number of face-up cards.</p>
-  <ol class="steps">
-    <li><strong>Start face down.</strong> Give a spectator any twelve shuffled cards, all face down. Close your eyes and keep them closed until the final count.</li>
-    <li><strong>Ask for a number.</strong> Have them turn any one to eleven cards face up and tell you only how many. Here they choose four.</li>
-    <li><strong>Mix without turning.</strong> Ask them to slide the cards around on the table without flipping any, then square all twelve into one stack.</li>
-    <li><strong>Match their number.</strong> Count off as many cards as they turned up. Slide each one straight across without turning it. Here you separate four and leave eight.</li>
-    <li><strong>Turn your packet over.</strong> Flip the entire packet you counted off as one block. Leave the other pile untouched.</li>
-    <li><strong>Compare the piles.</strong> Open your eyes and spread both piles without turning them over. Count the face-up cards together.</li>
-  </ol>
-  <p class="aside">Try it with four face up. If you take one face up, three remain in the other pile. Your other three cards are face down, so turning your four over makes the counts match.</p>
-  <div class="animplayer" data-anim="t245"></div>
-</article>
-
-<article class="trick reveal" id="t246">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 246"><div class="flip-inner"><div class="flip-face flip-front">246</div><div class="flip-face flip-back red">♦</div></div></div><h3>Magic Square of Cards</h3><label class="learned"><input type="checkbox" data-trick="t246"><span>Learned</span><button class="bm-btn" data-trick="t246" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t246" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="16" data-preview="2"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Name a card someone has hidden, then show how the square predicts the same total in every direction.</p>
-  <ol class="steps">
-    <li><strong>Pull sixteen cards.</strong> Take the ace, two, three and four of every suit. Count each ace as one.</li>
-    <li><strong>Build the square.</strong> Lay these rows face up, reading left to right from the top.<br>A♠ · 2♥ · 3♣ · 4♦<br>4♣ · 3♦ · 2♠ · A♥<br>2♦ · A♣ · 4♥ · 3♠<br>3♥ · 4♠ · A♦ · 2♣</li>
-    <li><strong>Hide one card.</strong> Look away. Ask a spectator to cover any card by turning it face down in place. Look back when they are ready.</li>
-    <li><strong>Read the row.</strong> Add the three visible values in that row. Subtract the sum from ten to find the rank. The missing suit completes the identity.</li>
-    <li><strong>Name the card.</strong> Announce the rank and suit before they turn the card up. In row two the other cards total seven, and only diamonds are missing.</li>
-    <li><strong>Show the pattern.</strong> Ask them to total any row, column or long diagonal. Each makes ten. Finish by adding just the four corners.</li>
-  </ol>
-  <p class="aside">Cover a different card each time you practise. Check your answer against the column before you speak. For a bonus, let them total any two-by-two block.</p>
-  <div class="animplayer" data-anim="t246"></div>
-</article>
-
-<article class="trick reveal" id="t247">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 247"><div class="flip-inner"><div class="flip-face flip-front">247</div><div class="flip-face flip-back black">♣</div></div></div><h3>Five Perfect Pairs</h3><label class="learned"><input type="checkbox" data-trick="t247"><span>Learned</span><button class="bm-btn" data-trick="t247" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t247" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="10" data-preview="3"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Let someone choose how to move the cards. Every time you turn over the two top cards, their ranks match.</p>
-  <ol class="steps">
-    <li><strong>Mirror the piles.</strong> Take the ace through five of clubs and the same ranks in hearts. Before anyone watches, stack the clubs face down with the ace on top and five on the bottom. Stack the hearts face down in reverse, five on top and ace on the bottom.</li>
-    <li><strong>Share four moves.</strong> Ask your partner to divide four moves between the piles any way they like. One move takes the top card of one pile and slides it underneath that same pile. Here they choose two moves on each.</li>
-    <li><strong>Turn over the tops.</strong> Slide off the top card of each pile and turn both face up. Here the two threes meet. Set them aside. Leave the remaining cards in place.</li>
-    <li><strong>Count three.</strong> With four cards per pile, ask for a fresh split of three moves. Try one on the clubs and two on the hearts.</li>
-    <li><strong>Show the second pair.</strong> Turn up the two top cards again. This time both are fives. Remove them together.</li>
-    <li><strong>Count two.</strong> Three cards remain in each pile. Invite your partner to split two moves. Here both moves go to the left pile.</li>
-    <li><strong>Show the third pair.</strong> Turn up the two fours and set them aside. Two cards remain in each pile.</li>
-    <li><strong>Make one last move.</strong> Let your partner choose which pile gets the single remaining move. Here they move the top heart to the bottom.</li>
-    <li><strong>Leave the last pair alone.</strong> Reveal the matching aces. Ask your partner to turn over the last two cards without moving either one. The twos finish the run.</li>
-  </ol>
-  <p class="aside">Practise face up. With five cards in each row, the first club matches the fifth heart, the second matches the fourth, and so on. Four moves always reach one of those pairs. Removing it leaves two shorter rows in reverse order. Count one fewer move than the number of cards in one pile.</p>
-  <div class="animplayer" data-anim="t247"></div>
-</article>
-
-<article class="trick reveal" id="t248">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 248"><div class="flip-inner"><div class="flip-face flip-front">248</div><div class="flip-face flip-back red">♦</div></div></div><h3>The Four Questions</h3><label class="learned"><input type="checkbox" data-trick="t248"><span>Learned</span><button class="bm-btn" data-trick="t248" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t248" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="25" data-preview="3"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">A spectator thinks of a rank. Four yes or no answers tell you exactly which one.</p>
-  <ol class="steps">
-    <li><strong>Build four packets.</strong> Use one deck. Take the ranks listed below in each suit, 25 cards in all. Keep each suit in its own face-down packet with the lowest rank on top. Ask someone to think of any rank from ace through king, ignoring suits. Count the ace as 1, jack as 11, queen as 12 and king as 13.</li>
-    <li><strong>Ask about clubs.</strong> Show A, 3, 5, 7, 9, J and K of clubs face up in a row. Ask whether their rank appears. For a yes, silently add 1 to your running total. Gather the cards face down. In this example they chose a jack, so you start at 1.</li>
-    <li><strong>Ask about hearts.</strong> Show 2, 3, 6, 7, 10 and J of hearts. Add 2 for a yes. Leave the total alone for a no. The jack appears again, bringing the total to 3.</li>
-    <li><strong>Ask about spades.</strong> Show 4, 5, 6, 7, Q and K of spades. Add 4 only for a yes. The jack is absent, so set these cards aside and keep the total at 3.</li>
-    <li><strong>Ask about diamonds.</strong> Show 8, 9, 10, J, Q and K of diamonds. Add 8 for a yes. The final total is 3 + 8 = 11.</li>
-    <li><strong>Name the rank.</strong> Translate the total into a rank. Say “You’re thinking of a jack” before touching any card. Let them confirm, then slide the jack of diamonds forward. If the sum is zero, 14 or 15, ask them to check the packets again.</li>
-  </ol>
-  <p class="aside">Write the four packet lists on a practice sheet. Try every rank once. Each rank has a unique sum of 1, 2, 4 and 8, so the same four questions work every time.</p>
-  <div class="animplayer" data-anim="t248"></div>
-</article>
-
-<article class="trick reveal" id="t249">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 249"><div class="flip-inner"><div class="flip-face flip-front">249</div><div class="flip-face flip-back black">♠</div></div></div><h3>The Missing Rank</h3><label class="learned"><input type="checkbox" data-trick="t249"><span>Learned</span><button class="bm-btn" data-trick="t249" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t249" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="9" data-preview="3"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Someone shuffles nine hearts and hides one under their hand. One look at the other eight tells you exactly which card they have.</p>
-  <ol class="steps">
-    <li><strong>Show nine hearts.</strong> Take the ace through nine of hearts. Lay them face up so everyone sees one of each rank. The ace counts as one.</li>
-    <li><strong>Hand them the shuffle.</strong> Turn away. Invite someone to shuffle all nine face down and spread them in a row. They can mix as long as they like.</li>
-    <li><strong>Hide one card.</strong> Ask them to peek at any card, cover it face down with a hand and turn the other eight face up. Turn back only when they say they’re ready.</li>
-    <li><strong>Find the tens.</strong> Without touching the cards, imagine pairing the ace with nine, two with eight, three with seven and four with six. Ignore the five. Here the ace and nine, two and eight, and four and six cancel.</li>
-    <li><strong>Read the gap.</strong> Subtract the unmatched rank from ten. Here a three needs a seven. If all four pairs are complete, the card under their hand must be the five.</li>
-    <li><strong>Name their card.</strong> Look up and say, “Keep your hand still. I think I can feel a heartbeat. Seven of hearts.” Let them turn the card over.</li>
-  </ol>
-  <p class="aside">Practise with a different card missing each time. Try the five first, then the ace. Keep your eyes moving across the row so the spectator never sees you pairing cards.</p>
-  <div class="animplayer" data-anim="t249"></div>
-</article>
-<article class="trick reveal" id="t250">
-  <div class="thead"><div class="flip" role="img" aria-label="Trick 250"><div class="flip-inner"><div class="flip-face flip-front">250</div><div class="flip-face flip-back black">♠</div></div></div><h3>The Royal Reunion</h3><label class="learned"><input type="checkbox" data-trick="t250"><span>Learned</span><button class="bm-btn" data-trick="t250" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t250" type="button" title="Practice notes">📝 Notes</button></label></div>
-  <div class="meta" data-reference="frames" data-cards="16" data-preview="1"><span class="badge easy">Easy · self-working</span></div>
-  <p class="lede">Four kingdoms send their royal families to a banquet. A guest cuts the cards and deals the seats. Who ends up at the same table?</p>
-  <ol class="steps">
-    <li><strong>Meet the four kingdoms.</strong> Take the aces, kings, queens and jacks. Lay out one face-up column per suit. In each column put the ace at the head, then the king, queen and jack. “Four kingdoms have come to dinner.”</li>
-    <li><strong>Pack for the journey.</strong> Square each column with the jack on top and the ace underneath. Turn each group face down as a unit. The ace now sits on top of each family.</li>
-    <li><strong>Join the procession.</strong> Stack the four packets face down without changing their internal order. Here spades sit on hearts, then clubs, then diamonds. You have the same four ranks repeating four times.</li>
-    <li><strong>Let them cut.</strong> Invite a guest to lift any number of cards from the top and put them underneath. They may repeat that complete cut as often as they like. Keep the cards face down and skip shuffling. “You decide who arrives first.”</li>
-    <li><strong>Seat the first four.</strong> Have your guest deal four cards face down in a row, one card per table, from left to right. “Everyone gets a seat, starting over here.”</li>
-    <li><strong>Finish the seating.</strong> Deal three more rounds in the same direction, starting at the left every time. Each table gets every fourth card, so all four guests there share a rank.</li>
-    <li><strong>Open three tables.</strong> Spread three piles and turn their cards face up. In this deal the queens are together, the jacks are together and the aces are together. “Looks like they’ve all found friends.”</li>
-    <li><strong>Raise a toast.</strong> Ask, “Who’s missing?” Let your guest name the last rank and turn up that pile. Here it’s the kings. “Four kingdoms, one table. Let’s see who picks up the bill.”</li>
-  </ol>
-  <p class="aside">Practise cutting after one, six and eleven cards. Each cut changes the seating plan. Let your guest choose which table to open last and give that group the final line.</p>
-  <div class="animplayer" data-anim="t250"></div>
-</article>
-</section>
-
+<!-- Floating Action Bar -->
+<div class="fab-bar">
+  <button class="fab-btn primary" id="fabStudioBtn" type="button" title="Launch Practice Studio">⚡ Studio</button>
+  <button class="fab-btn" id="fabMirrorBtn" type="button" title="Angle Mirror">📹 Mirror</button>
+  <button class="fab-btn" id="fabActBtn" type="button" title="Act Builder">🎭 Acts</button>
+  <button class="fab-btn" id="fabTopBtn" type="button" title="Back to Top">↑ Top</button>
 </div>
+
 <!-- Practice Studio Modal -->
 <div class="modal-overlay" id="practiceStudioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
   <div class="modal-container">
     <button class="modal-close" id="closeStudioBtn" type="button" aria-label="Close Practice Studio">&times;</button>
-    <h2 class="modal-title" id="studioTitle">Practice Studio</h2>
+    <h2 class="modal-title" id="studioTitle">⚡ Practice Studio &amp; Drill Room</h2>
     <p class="modal-sub">Master your sleights step-by-step with interactive drill cards, rhythm metronome, and practice timer.</p>
 
     <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">
       <label style="font-weight:600; font-size:14px; color:var(--gold);">Practice Deck:</label>
       <select id="studioDeckSelect" style="background:var(--bg); border:1px solid var(--line); color:var(--cream); padding:6px 12px; border-radius:999px; outline:none; font-family:inherit;">
-        <option value="all">All 250 lessons</option>
+        <option value="all">All 240 Syllabus Tricks</option>
         <option value="unlearned">Unlearned Tricks Only</option>
         <option value="bookmarked">Bookmarked Tricks Only</option>
-        <option value="self-workers">Ten self-working tricks</option>
         <option value="foundations">Foundations Only</option>
         <option value="moves">Moves Only</option>
         <option value="routines">Routines Only</option>
       </select>
       <button class="hbtn ghost" id="studioShuffleBtn" type="button" style="padding:4px 14px; font-size:13px;">🔀 Random Drill</button>
-      <span id="studioProgressText" style="margin-left:auto; font-size:13px; color:var(--muted);">Trick 1 of 250</span>
+      <span id="studioProgressText" style="margin-left:auto; font-size:13px; color:var(--muted);">Trick 1 of 53</span>
     </div>
 
     <div class="studio-grid">
@@ -7461,7 +7460,7 @@
 <div class="modal-overlay" id="webcamMirrorModal" role="dialog" aria-modal="true" aria-labelledby="mirrorTitle">
   <div class="modal-container" style="width:min(680px, 95vw);">
     <button class="modal-close" id="closeMirrorBtn" type="button" aria-label="Close Mirror">&times;</button>
-    <h2 class="modal-title" id="mirrorTitle">Angle mirror</h2>
+    <h2 class="modal-title" id="mirrorTitle">📹 Live Webcam Angle Mirror</h2>
     <p class="modal-sub">Practice facing yourself to eliminate bad angles, flashes, and tells in real time.</p>
 
     <div class="webcam-box" id="webcamBox">
@@ -7483,7 +7482,7 @@
 <div class="modal-overlay" id="actBuilderModal" role="dialog" aria-modal="true" aria-labelledby="actTitle">
   <div class="modal-container" style="width:min(720px, 95vw);">
     <button class="modal-close" id="closeActBtn" type="button" aria-label="Close Act Builder">&times;</button>
-    <h2 class="modal-title" id="actTitle">Act builder</h2>
+    <h2 class="modal-title" id="actTitle">🎭 Custom Act &amp; Setlist Builder</h2>
     <p class="modal-sub">Assemble custom 3-5 trick performance sets for casual tables, formal parlor, or street magic.</p>
 
     <div style="display:flex; gap:10px; margin-bottom:16px;">
@@ -7515,10 +7514,8 @@
 
 
 <script src="anims.js"></script>
-<script src="checks.js"></script>
 <script src="app.js"></script>
 <script src="board-guides.js"></script>
-<script src="lessons.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
@@ -7529,3 +7526,266 @@ if ('serviceWorker' in navigator) {
 
 </body>
 </html>
+
+<section class="block" id="expanded">
+<h2 class="sec reveal">Expanded Library<span class="n">Additional moves, routines, and self-workers beyond the original sixty-four.</span></h2>
+<div class="rule"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- expanded tricks -->
+
+
+

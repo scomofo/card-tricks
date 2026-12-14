@@ -9,11 +9,31 @@
   body{margin:0;background:var(--bg);color:var(--cream);
     font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.7;
     -webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(1000px 600px at 50% -8%, rgba(216,169,63,.07), transparent 60%)}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:50;
+    background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
   .wrap{max-width:860px;margin:0 auto;padding:0 22px 90px;position:relative;z-index:1}
 
+  /* ---------- hero ---------- */
+  header.hero{position:relative;text-align:center;padding:110px 16px 70px;overflow:hidden}
+  .float-card{position:absolute;font-family:'Fraunces',serif;color:var(--gold);
+    opacity:.14;user-select:none;pointer-events:none;animation:drift 9s ease-in-out infinite}
+  .float-card.c1{font-size:120px;top:6%;left:6%;transform:rotate(-14deg)}
+  .float-card.c2{font-size:90px;top:52%;right:8%;transform:rotate(11deg);animation-delay:-3s;color:var(--red)}
+  .float-card.c3{font-size:70px;top:12%;right:16%;transform:rotate(-6deg);animation-delay:-6s}
+  .float-card.c4{font-size:100px;bottom:4%;left:12%;transform:rotate(8deg);animation-delay:-4.5s;color:var(--red)}
+  @keyframes drift{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -18px;rotate:2deg}}
+  .kicker{font-family:'Fraunces',serif;font-size:14px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
   h1,h2.sec,article.trick h3,nav.toc h2,.practice h2,footer .books h2{letter-spacing:.045em}
   h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,7vw,76px);
     margin:0 0 14px;line-height:1.05;color:var(--cream)}
+  h1 em{color:var(--gold);font-style:normal}
+  .sub{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto}
+  .scrollhint{margin-top:44px;color:var(--faint);font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    animation:hint 2.4s ease-in-out infinite}
+  @keyframes hint{0%,100%{opacity:.45}50%{opacity:1}}
+
   /* ---------- toc ---------- */
   nav.toc{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;
     padding:24px 28px;margin:10px 0 8px}
@@ -97,10 +117,17 @@
       radial-gradient(140% 100% at 50% -10%, rgba(40,55,30,.35) 0%, transparent 55%),
       radial-gradient(100% 80% at 50% 100%, rgba(0,0,0,.55) 0%, transparent 50%),
       linear-gradient(165deg, #141a12 0%, #0a0c08 50%, #060504 100%)}
+  .animplayer .caption{padding:12px 18px;min-height:66px;font-size:15px;line-height:1.55;color:var(--cream);border-top:1px solid var(--line)}
+  .animplayer .caption b{color:var(--gold)}
+  .animplayer .controls{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
   .cbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-soft);background:transparent;color:var(--gold);
     font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s;padding:0}
   .cbtn:hover{background:rgba(216,169,63,.12)}
   .cbtn:active{transform:scale(.92)}
+  .cbtn.play{width:44px;height:44px;font-size:17px;border-color:var(--gold)}
+  .cbtn.loop-btn.active{background:rgba(216,169,63,.18);border-color:var(--gold)}
+  .steppos{margin-left:auto;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .spd-group{display:flex;gap:3px;margin-left:6px}
   .sbtn{font-size:11px;padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
   .sbtn:hover{border-color:var(--gold-soft);color:var(--cream)}
   .sbtn.active{background:rgba(216,169,63,.15);border-color:var(--gold-soft);color:var(--gold)}
@@ -226,6 +253,10 @@
       transform .7s cubic-bezier(.22,.75,.25,1),
       width .55s cubic-bezier(.22,.75,.25,1)}
 
+  .animplayer .beats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .animplayer .beat{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-soft);
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:rgba(0,0,0,.25)}
+
   .vsrc{margin:8px 0 0;font-size:14px;color:var(--faint)}
   .vsrc a{color:var(--gold-soft)}
   .noanim .pinner,.noanim .pcard,.noanim .pdeck,.noanim .ppacket,.noanim .plabel,.noanim .pnote,.noanim .phand{transition:none !important}
@@ -276,6 +307,14 @@
   .pgrip:empty{display:none}
   .phand.right .pgrip{transform:translateX(-50%) scaleX(-1)}
 
+  /* climax (reveal) step caption */
+  .animplayer .caption.is-climax{background:rgba(216,169,63,.07);
+    box-shadow:inset 0 0 0 1px rgba(216,169,63,.45)}
+
+  /* quarter-speed step replay: stretch every stage transition ~4x */
+  .animplayer.slowmo .stage *,
+  .animplayer.slowmo .stage{transition-duration:2.6s !important}
+
   /* ---------- checklist + progress ---------- */
 
   .thead{position:relative}
@@ -296,6 +335,10 @@
 
   .learned input:checked + span{color:var(--gold)}
 
+  .herobtns{margin:26px 0 8px;display:flex;flex-direction:column;gap:14px;align-items:center}
+
+  .myprogress{display:flex;align-items:center;gap:12px}
+
   .pbar{width:min(280px,60vw);height:6px;border:1px solid var(--gold-soft);border-radius:3px;overflow:hidden;background:rgba(0,0,0,.35)}
 
   .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .5s ease,background .4s ease}
@@ -303,6 +346,8 @@
   .ptext.complete{color:#3ecf6a}
 
   .ptext{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft)}
+
+  .hbtnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 
   .hbtn{font-family:'Fraunces',serif;font-size:18px;font-weight:700;letter-spacing:1px;
 
@@ -378,19 +423,30 @@
     body{background:#fff}
 
   }
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
+    .scrollhint{display:none}
   }
   @media(max-width:640px){
     nav.toc ol{columns:1}
     article.trick{padding:24px 20px}
+    header.hero{padding:72px 12px 52px}
+    .kicker{letter-spacing:3px}
+    .float-card.c1{font-size:64px}
+    .float-card.c2{font-size:52px}
+    .float-card.c3{font-size:44px}
+    .float-card.c4{font-size:56px}
     .starthere{padding:24px 20px}
     ol.steps li{padding-left:46px}
     ol.path li{flex-wrap:wrap;gap:6px 14px}
     ol.path a{white-space:normal}
     .glossary{grid-template-columns:1fr}
+    .animplayer .caption{font-size:14px;min-height:0}
     .plabel{font-size:11px}
   }
 
@@ -459,6 +515,8 @@
   .reset-link { background: transparent; border: none; color: var(--gold); cursor: pointer; text-decoration: underline; font-size: 12px; padding: 0; }
   .reset-link:hover { color: var(--cream); }
 
+  /* Player controls additions */
+  .spd-group { display: flex; gap: 4px; align-items: center; margin-left: auto; }
   .sbtn {
     background: transparent; border: 1px solid var(--line); color: var(--muted);
     border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
@@ -466,6 +524,24 @@
   }
   .sbtn:hover { border-color: var(--gold-soft); color: var(--cream); }
   .sbtn.active { background: var(--gold); color: #1a1206; border-color: var(--gold); font-weight: 700; }
+  .loop-btn { width: 32px; height: 32px; font-size: 13px; }
+  .loop-btn.active { background: rgba(216,169,63,.25); border-color: var(--gold); color: var(--gold); }
+
+  /* Floating Action Bar */
+  .fab-bar {
+    position: fixed; bottom: 20px; right: 20px; z-index: 90; display: flex; gap: 10px;
+    background: rgba(21,17,12,.92); border: 1px solid var(--gold-soft); border-radius: 999px;
+    padding: 8px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.6); backdrop-filter: blur(12px);
+  }
+  .fab-btn {
+    background: transparent; border: none; color: var(--cream); font-size: 13.5px; font-weight: 600;
+    font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  .fab-btn:hover { background: rgba(216,169,63,.15); color: var(--gold); }
+  .fab-btn.primary { background: linear-gradient(160deg,#e8c86a,#c9962e); color: #1a1206; font-weight: 700; }
+  .fab-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(216,169,63,.4); }
+
   /* Modals */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 1000;
@@ -564,11 +640,16 @@
 /* --- Mobile layout pass --- */
 @media (max-width: 640px) {
   .wrap { padding: 0 14px 60px; }
+  header.hero { padding: 70px 10px 40px; }
   h1 { font-size: clamp(32px, 10vw, 48px); }
   .animplayer, .player-stage { min-height: 200px; }
   ol.steps li { padding-left: 44px; }
   .thead { flex-wrap: wrap; }
   .filter-bar, .filters { flex-direction: column; align-items: stretch; }
+  .myprogress { width: 100%; }
+  .pbar { width: 100%; max-width: none; }
+  .float-card { display: none; }
+  .hbtnrow { flex-wrap: wrap; gap: 8px; }
 }
 
 /* --- Tags --- */
@@ -629,6 +710,13 @@
 @media (max-width: 640px) { .cheatsheet { columns: 1; } }
 .cheatsheet h4 { color: var(--gold); break-after: avoid; margin: 12px 0 6px; }
 .cheatsheet ul { margin: 0 0 10px; padding-left: 18px; break-inside: avoid; }
+
+/* Lazy player placeholder */
+.animplayer[data-lazy="1"]:not(.mounted) {
+  min-height: 180px; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--line); border-radius: 12px; color: var(--faint); font-size: 13px;
+}
+.animplayer[data-lazy="1"]:not(.mounted)::after { content: "Animation loads when visible"; }
 
 /* Step boards (wired in 2026-10-21): one board image under each trick's player. */
 .board-fig { margin: 14px 0 4px; }

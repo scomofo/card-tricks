@@ -4,7 +4,7 @@ Track your progress across the syllabus. Check off items as you hit the mileston
 
 ## Phase 1: Foundation Building (Weeks 1–3)
 * [ ] **Key Card & Peeks:** Execute a bottom peek and key card tracking 10 times in casual conversation without looking down at your hands.
-* [ ] **Overhand Shuffles.** Move the top card to the bottom 20 times. Turn the deck over to check each attempt.
+* [ ] **Overhand Shuffles:** Perform 20 clean overhand shuffles keeping the top and bottom stock exactly where intended.
 * [ ] **Hindu Shuffle Force:** Practice the force until the stop-action and display flow without a pause or hesitation.
 * [ ] **Self-Workers (21-Card / Clock Trick):** Run through these smoothly while maintaining natural patter.
 

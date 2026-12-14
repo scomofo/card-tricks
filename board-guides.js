@@ -40,7 +40,7 @@
       summary.textContent = 'Photo step guide (all steps)';
       var fallback = doc.createElement('p');
       fallback.className = 'board-guide-fallback';
-      fallback.textContent = 'Step photos are unavailable. Use the animation and written steps in the Steps and Method tabs.';
+      fallback.textContent = 'Step photos are unavailable. Continue with the animation and written steps above.';
       fallback.hidden = true;
       fallback.setAttribute('role', 'status');
 
