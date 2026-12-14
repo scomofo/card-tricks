@@ -1,6 +1,8 @@
 # Sleight School
 
-A static card-magic and cardistry school with **240 lessons**. Study a move on the table, try it with a deck, then check what you remember. The site uses plain HTML, CSS and JavaScript and needs no build step.
+A static card-magic and cardistry school with **250 lessons**. Study a move on the table, try it with a deck, then check what you remember. The site uses plain HTML, CSS and JavaScript and needs no build step.
+
+[Try ten self-working tricks](https://scomofo.github.io/card-tricks/#self-working). Start with eight cards for Down Under Deal, then let a spectator cut and deal in The Royal Reunion. Choose **Ten self-working tricks** in Practice Studio to rehearse the set.
 
 ## Run it
 
@@ -10,15 +12,15 @@ Use HTTPS or run a local server from the repository root to enable the offline c
 python3 -m http.server 8000
 ```
 
-Start at [Key Card Principle](http://localhost:8000/#t1), try [Mechanic’s Grip](http://localhost:8000/#t206) or [browse the library](http://localhost:8000/#library). Lesson links use stable hashes from `#t1` to `#t240`.
+Start at [Key Card Principle](http://localhost:8000/#t1), try [Mechanic’s Grip](http://localhost:8000/#t206) or [browse the library](http://localhost:8000/#library). Lesson links use stable hashes from `#t1` to `#t250`.
 
 ## Practise a lesson
 
 1. Read the goal. Press **Play** or select a numbered step to see that move. Use the arrow keys to step through the handling. Space plays or pauses when focus is on the page.
 2. Slow down a difficult transition. The speed selector runs from 0.5× to 2×. **Loop** repeats just the current step. **Replay step at ¼ speed** shows it once. The player respects the device’s reduced motion setting.
 3. Where available, switch from **Exposed** to **Audience** to hide teaching overlays on the table. Expand the table to leave the written explanation out of view. Escape returns to the lesson.
-4. Use **Method** for the full instructions. One written instruction can span multiple animation steps. **Photos** opens an expandable board on 231 lessons. Nine revised lessons use **Frames** drawn from the current animation.
-5. Answer the question below the demo. The 25 multiple-choice checks include the entire beginner path. The other lessons ask you to predict the next move, reveal the answer and replay it.
+4. Use **Method** for the full instructions. One written instruction can span multiple animation steps. **Photos** opens an expandable board on 231 lessons. Nine revised lessons and the ten new self-working tricks use **Frames** drawn from the current animation.
+5. Answer the question below the demo. The 35 multiple-choice checks include the entire beginner path. The other lessons ask you to predict the next move, reveal the answer and replay it.
 6. Record one thing to try next in **Notes**. Save a bookmark to revisit the lesson in **Practice Studio**, or mark it learned when you can perform and explain it.
 
 **Lessons** includes search, filters, Today’s 5 and challenge decks. **Tools** includes the ten-lesson beginner path, angle mirror, act builder, practice tracker and cheat sheets. See [the curriculum](CURRICULUM.md) and [practice milestones](PRACTICE.md).

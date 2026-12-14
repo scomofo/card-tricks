@@ -1,6 +1,6 @@
 # Sleight School Curriculum
 
-**240 lessons** — foundations, forces, sleights, self-workers, cardistry, and one-hand spring mechanics.
+**250 lessons** — foundations, forces, sleights, self-workers, cardistry, and one-hand spring mechanics.
 
 ## How to use this syllabus
 
@@ -25,6 +25,14 @@
 - **Key Card Principle** — Use ten cards. After the cut, deal from the top. The spectator’s card should come immediately after your key. If it does not, check which packet went on top.
 - **False Cut** — Put a suit in order. Cut it into two uneven packets, keep the break and cut back at the break. Check all thirteen cards in sequence.
 - **21-Card Trick** — Track one card as you put its column between the others after each deal. Its position should narrow to 8–14, then 10–12, then exactly 11.
+
+## Self-working tricks
+
+[Open the ten lessons](https://scomofo.github.io/card-tricks/#self-working) and try these three in order.
+
+1. **Down Under Deal** (8 cards) — Keep the chosen card at the bottom. Pause each time the packet halves and predict which card will survive.
+2. **Magic Square of Cards** (16 cards) — Switch to Audience view at step three. Name the face-down card using its row, then check the column.
+3. **The Royal Reunion** (16 cards) — Have someone cut the packet several times. Predict which rank will sit at the first table after you see the first card. Rehearse the story while your guest deals.
 
 ## Practice rules
 

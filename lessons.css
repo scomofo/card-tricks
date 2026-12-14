@@ -50,7 +50,7 @@ button{border:0;background:none;color:inherit;padding:0}
 .breadcrumbs a .icon{width:16px}
 .breadcrumbs span{color:#737971}
 .lesson-heading{justify-content:space-between;gap:22px;margin-bottom:30px}
-#reader h1,#library h1{display:inline;color:var(--ink);font:550 clamp(35px,4.3vw,56px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.045em;vertical-align:middle}
+#reader h1,#library h1,#setHeading{display:inline;color:var(--ink);font:550 clamp(35px,4.3vw,56px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.045em;vertical-align:middle}
 #level{display:inline-flex;gap:6px;vertical-align:middle;margin:6px 0 0 16px;background:var(--mint);color:var(--green);font-size:12px;font-weight:600;padding:5px 11px;border-radius:6px}
 #level svg{width:15px;height:15px;fill:currentColor;stroke-width:1}
 #level[data-level="Advanced"]{color:#9f3f29;background:#f8e8e2}
@@ -173,6 +173,10 @@ button{border:0;background:none;color:inherit;padding:0}
 .spotted .st,.spotted .rk{display:none}
 .pip{position:absolute;translate:-50% -50%;font:normal 29cqi/1 'DejaVu Sans',serif}
 .ace .pip{font-size:69cqi}
+/* A single large index keeps the magic square readable on small screens. */
+[data-anim="t246"] .pfront :is(.rk,.st){display:block;font-size:54cqi;line-height:1}
+[data-anim="t246"] .pfront :is(.pip),[data-anim="t246"] .pfront:before,[data-anim="t246"] .pfront:after{display:none}
+[data-anim="t250"] .pfront:before{font-size:23cqi;top:4cqi;left:4cqi}
 .pback,.pdeck,.ppacket:not(.has-cards),.pmini-back{background:#fffdf4 url(assets/back.svg) center/100% 100% no-repeat;border:0}
 .pback:after{display:none}
 .animplayer[data-anim="t19"] :is(.pcard:not([data-object="odd"]) .pback,.pmini-back,.pdeck,.ppacket:not(.has-cards)){filter:hue-rotate(218deg)}
@@ -421,3 +425,22 @@ body:has(dialog[open],.modal-overlay.open){overflow:hidden}
 @media(max-width:930px){
   .theater.show-cue:not(.expanded) #screenCaption{display:block;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
 }
+
+/* A compact catalog of tricks with playable illustrated references. */
+.tools-row .set-link{background:var(--green);color:white;border-color:var(--green)}
+#trickSet{padding:34px 0 60px}
+.all-lessons{display:block;margin-bottom:18px;font-size:14px;font-weight:550}
+.all-lessons:before{content:'← ';margin-right:5px}
+#trickSet>p{margin:9px 0 26px;color:var(--muted)}
+#setList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px;list-style:none;margin:0;padding:0}
+#setList a{display:block;height:100%;background:var(--panel);border-radius:15px;border:1px solid var(--line);overflow:hidden;padding-bottom:18px}
+#setList a:hover{border-color:#6b9584;box-shadow:0 4px 16px #15251a12}
+#setList .animplayer{margin:0;min-height:0;border:none;border-radius:0}
+#setList .stage{container-type:inline-size;isolation:isolate;aspect-ratio:1.9;background:url(assets/grain.svg),radial-gradient(ellipse at 48% 40%,#23674e,#0b382e);background-blend-mode:soft-light}
+#setList .stage :is(.pnote,.plabel,.n,.phand){display:none}
+#setList [data-anim="t246"] .pcard{margin-left:9%}
+#setList small{display:block;margin:17px 20px 8px;font-weight:550;font-size:13px}
+#setList .done small:after{content:'  ✓ Learned';float:right}
+#setList h2{margin:0 20px;color:var(--ink);font:550 24px/1.2 Fraunces,serif;letter-spacing:-.025em}
+#setList p{margin:8px 20px 0;color:var(--muted);font-size:15px}
+@media print{#trickSet{display:none!important}}

@@ -11926,6 +11926,1193 @@ ANIMS.t172 = { steps: [
 ;
 ;
 
+// Self-working tricks · lessons 241–250
+ANIMS.t241 = {
+  steps: [
+    { title: "Alternate the colors",
+      caption: "Read from the top at left. Start with <b>alternating colors</b> and keep the faces hidden.",
+      actions: [
+        {t:"card",id:"c2",rank:"2",suit:"♥",x:8,y:47,w:10,z:1,face:"down",secret:{rank:"2",suit:"♥"}},
+        {t:"card",id:"c3",rank:"3",suit:"♣",x:20,y:47,w:10,z:2,face:"down",secret:{rank:"3",suit:"♣"}},
+        {t:"card",id:"c4",rank:"4",suit:"♦",x:32,y:47,w:10,z:3,face:"down",secret:{rank:"4",suit:"♦"}},
+        {t:"card",id:"c5",rank:"5",suit:"♠",x:44,y:47,w:10,z:4,face:"down",secret:{rank:"5",suit:"♠"}},
+        {t:"card",id:"c6",rank:"6",suit:"♥",x:56,y:47,w:10,z:5,face:"down",secret:{rank:"6",suit:"♥"}},
+        {t:"card",id:"c7",rank:"7",suit:"♣",x:68,y:47,w:10,z:6,face:"down",secret:{rank:"7",suit:"♣"}},
+        {t:"card",id:"c8",rank:"8",suit:"♦",x:80,y:47,w:10,z:7,face:"down",secret:{rank:"8",suit:"♦"}},
+        {t:"card",id:"c9",rank:"9",suit:"♠",x:92,y:47,w:10,z:8,face:"down",secret:{rank:"9",suit:"♠"}},
+        {t:"label",id:"cue",text:"Read from left to right",x:50,y:88}
+      ]},
+    { title: "Reverse the first four",
+      caption: "Dealing reverses the first four. The piles now start with <b>opposite colors</b>.",
+      actions: [
+        {t:"move",id:"c2",x:41,y:60,z:9},
+        {t:"move",id:"c6",x:59,y:46},
+        {t:"move",id:"c7",x:70,y:46},
+        {t:"move",id:"c8",x:81,y:46},
+        {t:"move",id:"c9",x:92,y:46},
+        {t:"move",id:"c2",x:41,y:46},
+        {t:"move",id:"c3",x:30,y:60,z:10},
+        {t:"move",id:"c3",x:30,y:46},
+        {t:"move",id:"c4",x:19,y:60,z:11},
+        {t:"move",id:"c4",x:19,y:46},
+        {t:"move",id:"c5",x:8,y:46,z:12},
+        {t:"label",id:"cue",text:"Black starts left · red starts right",x:50,y:88}
+      ]},
+    { title: "Invite one shuffle",
+      caption: "One <b>uneven riffle</b> is fine. Watch two reds land side by side in the middle.",
+      actions: [
+        {t:"move",id:"c5",x:8,y:34},
+        {t:"move",id:"c4",x:32,y:34},
+        {t:"move",id:"c3",x:44,y:34},
+        {t:"move",id:"c2",x:92,y:34},
+        {t:"move",id:"c6",x:20,y:62},
+        {t:"move",id:"c7",x:56,y:62},
+        {t:"move",id:"c8",x:68,y:62},
+        {t:"move",id:"c9",x:80,y:62},
+        {t:"move",id:"c5",x:8,y:47},
+        {t:"move",id:"c6",x:20,y:47},
+        {t:"move",id:"c4",x:32,y:47},
+        {t:"move",id:"c3",x:44,y:47},
+        {t:"move",id:"c7",x:56,y:47},
+        {t:"move",id:"c8",x:68,y:47},
+        {t:"move",id:"c9",x:80,y:47},
+        {t:"move",id:"c2",x:92,y:47},
+        {t:"label",id:"cue",text:"Interlace once · keep each order",x:50,y:88}
+      ]},
+    { title: "Make a prediction",
+      caption: "The first card is black. Before touching the second, say <b>“Red.”</b>",
+      actions: [
+        {t:"move",id:"c5",x:10,y:42,w:9.4},
+        {t:"move",id:"c6",x:20,y:42,w:9.4},
+        {t:"move",id:"c4",x:33,y:52,w:9.4},
+        {t:"move",id:"c3",x:43,y:52,w:9.4},
+        {t:"move",id:"c7",x:57,y:52,w:9.4},
+        {t:"move",id:"c8",x:67,y:52,w:9.4},
+        {t:"move",id:"c9",x:80,y:52,w:9.4},
+        {t:"move",id:"c2",x:90,y:52,w:9.4},
+        {t:"flip",id:"c5",to:"up"},
+        {t:"hi",id:"c5",on:true},
+        {t:"label",id:"cue",text:"Black first. What comes next?",x:50,y:88}
+      ]},
+    { title: "Test the prediction",
+      caption: "The 6♥ confirms it. These two came from <b>different piles</b>, so both piles changed their starting color.",
+      actions: [
+        {t:"hi",id:"c5",on:false},
+        {t:"flip",id:"c6",to:"up"},
+        {t:"hi",id:"c6",on:true},
+        {t:"move",id:"c4",x:33,y:42},
+        {t:"move",id:"c3",x:43,y:42},
+        {t:"label",id:"cue",text:"Red completes the first pair",x:50,y:88}
+      ]},
+    { title: "Finish in pairs",
+      caption: "Even two from the <b>same pile</b> give you one of each color. Every pair works.",
+      climax: true,
+      actions: [
+        {t:"hi",id:"c6",on:false},
+        {t:"flip",id:"c4",to:"up"},
+        {t:"flip",id:"c3",to:"up"},
+        {t:"move",id:"c5",x:10,y:42},
+        {t:"move",id:"c7",x:57,y:42},
+        {t:"move",id:"c8",x:67,y:42},
+        {t:"move",id:"c7",x:57,y:44},
+        {t:"flip",id:"c7",to:"up"},
+        {t:"flip",id:"c8",to:"up"},
+        {t:"move",id:"c9",x:80,y:42},
+        {t:"move",id:"c2",x:90,y:42},
+        {t:"move",id:"c7",x:57,y:42},
+        {t:"flip",id:"c9",to:"up"},
+        {t:"flip",id:"c2",to:"up"},
+        {t:"label",id:"cue",text:"Four pairs · one of each color",x:50,y:88}
+      ]}
+  ],
+  check: {
+    question: "Two reds land next to each other in the shuffle. When can the trick still work?",
+    choices: ["They fall across a pair boundary.","They form the first pair.","They form the last pair."],
+    why: "Count in pairs from the top. Cards two and three can both be red because each belongs to a different pair."
+  }
+};
+
+ANIMS.t242 = {
+  steps: [
+    { title: "Put the choice last",
+      caption: "Their choice goes <b>eighth from the top</b>. Hand them the packet without shuffling.",
+      actions: [
+        {t:"card",id:"c2",rank:"2",suit:"♥",x:8,y:40,w:10,z:1,face:"down",secret:{rank:"2",suit:"♥"}},
+        {t:"card",id:"c3",rank:"3",suit:"♣",x:20,y:40,w:10,z:2,face:"down",secret:{rank:"3",suit:"♣"}},
+        {t:"card",id:"c4",rank:"4",suit:"♦",x:32,y:40,w:10,z:3,face:"down",secret:{rank:"4",suit:"♦"}},
+        {t:"card",id:"c5",rank:"5",suit:"♠",x:44,y:40,w:10,z:4,face:"down",secret:{rank:"5",suit:"♠"}},
+        {t:"card",id:"c6",rank:"6",suit:"♥",x:56,y:40,w:10,z:5,face:"down",secret:{rank:"6",suit:"♥"}},
+        {t:"card",id:"c7",rank:"7",suit:"♣",x:68,y:40,w:10,z:6,face:"down",secret:{rank:"7",suit:"♣"}},
+        {t:"card",id:"c8",rank:"8",suit:"♦",x:80,y:40,w:10,z:7,face:"down",secret:{rank:"8",suit:"♦"}},
+        {t:"card",id:"choice",rank:"Q",suit:"♠",x:86,y:61,w:13,z:9,face:"up",secret:{rank:"Q",suit:"♠"}},
+        {t:"move",id:"choice",x:92,y:40,z:9,w:10},
+        {t:"flip",id:"choice",to:"down"},
+        {t:"label",id:"cue",text:"Their card goes at the bottom",x:50,y:88}
+      ]},
+    { title: "Deal down",
+      caption: "Say <b>“Down.”</b> The first card goes on the table and stays there.",
+      actions: [
+        {t:"move",id:"c2",x:14,y:65,z:12,w:8.6},
+        {t:"flip",id:"c2",to:"up"},
+        {t:"move",id:"c3",x:14,y:35},
+        {t:"move",id:"c4",x:26,y:35},
+        {t:"move",id:"c5",x:38,y:35},
+        {t:"move",id:"c6",x:50,y:35},
+        {t:"move",id:"c7",x:62,y:35},
+        {t:"move",id:"c8",x:74,y:35},
+        {t:"move",id:"choice",x:86,y:35},
+        {t:"label",id:"cue",text:"Down → table",x:50,y:88}
+      ]},
+    { title: "Slide under",
+      caption: "Say <b>“Under.”</b> The next card goes behind the other six in their hand.",
+      actions: [
+        {t:"move",id:"c3",x:46,y:51,z:22},
+        {t:"move",id:"c4",x:14,y:35},
+        {t:"move",id:"c5",x:26,y:35},
+        {t:"move",id:"c6",x:38,y:35},
+        {t:"move",id:"c7",x:50,y:35},
+        {t:"move",id:"c8",x:62,y:35},
+        {t:"move",id:"choice",x:74,y:35},
+        {t:"move",id:"c3",x:86,y:35,z:6},
+        {t:"label",id:"cue",text:"Under → back of the line",x:50,y:88}
+      ]},
+    { title: "Set the rhythm",
+      caption: "Deal one out, then tuck one underneath. <b>Six cards</b> remain in play.",
+      actions: [
+        {t:"move",id:"c4",x:26,y:65,z:13,w:8.6},
+        {t:"flip",id:"c4",to:"up"},
+        {t:"move",id:"c5",x:20,y:35},
+        {t:"move",id:"c6",x:32,y:35},
+        {t:"move",id:"c7",x:44,y:35},
+        {t:"move",id:"c8",x:56,y:35},
+        {t:"move",id:"choice",x:68,y:35},
+        {t:"move",id:"c3",x:80,y:35},
+        {t:"move",id:"c5",x:46,y:51,z:22},
+        {t:"move",id:"c6",x:20,y:35},
+        {t:"move",id:"c7",x:32,y:35},
+        {t:"move",id:"c8",x:44,y:35},
+        {t:"move",id:"choice",x:56,y:35},
+        {t:"move",id:"c3",x:68,y:35},
+        {t:"move",id:"c5",x:80,y:35,z:6},
+        {t:"label",id:"cue",text:"Six left in hand",x:50,y:88}
+      ]},
+    { title: "Let them take over",
+      caption: "They call the rhythm now. Watch the <b>front of the line</b> advance by two places.",
+      actions: [
+        {t:"move",id:"c6",x:38,y:65,z:14,w:8.6},
+        {t:"flip",id:"c6",to:"up"},
+        {t:"move",id:"c7",x:26,y:35},
+        {t:"move",id:"c8",x:38,y:35},
+        {t:"move",id:"choice",x:50,y:35},
+        {t:"move",id:"c3",x:62,y:35},
+        {t:"move",id:"c5",x:74,y:35},
+        {t:"move",id:"c7",x:46,y:51,z:22},
+        {t:"move",id:"c8",x:26,y:35},
+        {t:"move",id:"choice",x:38,y:35},
+        {t:"move",id:"c3",x:50,y:35},
+        {t:"move",id:"c5",x:62,y:35},
+        {t:"move",id:"c7",x:74,y:35,z:6},
+        {t:"label",id:"cue",text:"Five left in hand",x:50,y:88}
+      ]},
+    { title: "Reach four cards",
+      caption: "Their choice goes underneath again. The <b>last of eight</b> has become the last of four.",
+      actions: [
+        {t:"move",id:"c8",x:50,y:65,z:15,w:8.6},
+        {t:"flip",id:"c8",to:"up"},
+        {t:"move",id:"choice",x:32,y:35},
+        {t:"move",id:"c3",x:44,y:35},
+        {t:"move",id:"c5",x:56,y:35},
+        {t:"move",id:"c7",x:68,y:35},
+        {t:"move",id:"choice",x:46,y:51,z:22},
+        {t:"move",id:"c3",x:32,y:35},
+        {t:"move",id:"c5",x:44,y:35},
+        {t:"move",id:"c7",x:56,y:35},
+        {t:"move",id:"choice",x:68,y:35,z:6},
+        {t:"label",id:"cue",text:"Four left · choice last",x:50,y:88}
+      ]},
+    { title: "Continue with four",
+      caption: "Down, then under. The <b>same rule</b> still applies as the packet shrinks.",
+      actions: [
+        {t:"move",id:"c3",x:62,y:65,z:16,w:8.6},
+        {t:"flip",id:"c3",to:"up"},
+        {t:"move",id:"c5",x:38,y:35},
+        {t:"move",id:"c7",x:50,y:35},
+        {t:"move",id:"choice",x:62,y:35},
+        {t:"move",id:"c5",x:46,y:51,z:22},
+        {t:"move",id:"c7",x:38,y:35},
+        {t:"move",id:"choice",x:50,y:35},
+        {t:"move",id:"c5",x:62,y:35,z:6},
+        {t:"label",id:"cue",text:"Three left in hand",x:50,y:88}
+      ]},
+    { title: "Reach the final pair",
+      caption: "The choice returns to the bottom. <b>Two cards</b> remain.",
+      actions: [
+        {t:"move",id:"c7",x:74,y:65,z:17,w:8.6},
+        {t:"flip",id:"c7",to:"up"},
+        {t:"move",id:"choice",x:44,y:35},
+        {t:"move",id:"c5",x:56,y:35},
+        {t:"move",id:"choice",x:46,y:51,z:22},
+        {t:"move",id:"c5",x:44,y:35},
+        {t:"move",id:"choice",x:56,y:35,z:6},
+        {t:"label",id:"cue",text:"Two left · choice last",x:50,y:88}
+      ]},
+    { title: "Stop at one",
+      caption: "One last <b>“Down.”</b> Stop as soon as a single card remains.",
+      actions: [
+        {t:"move",id:"c5",x:86,y:65,z:18,w:8.6},
+        {t:"flip",id:"c5",to:"up"},
+        {t:"move",id:"choice",x:50,y:35},
+        {t:"label",id:"cue",text:"Stop dealing",x:50,y:88}
+      ]},
+    { title: "Reveal the survivor",
+      caption: "Their <b>Q♠</b> survived. They did the dealing and they get the reveal.",
+      climax: true,
+      actions: [
+        {t:"move",id:"choice",x:50,y:34,z:24,w:13},
+        {t:"flip",id:"choice",to:"up"},
+        {t:"hi",id:"choice",on:true},
+        {t:"label",id:"cue",text:"Their card survives",x:50,y:88}
+      ]}
+  ],
+  check: {
+    question: "After the first four “down, under” rounds, where should the chosen card be?",
+    choices: ["On the bottom of the remaining four","On the top of the remaining four","Face up on the table"],
+    why: "The first pass discards positions one, three, five and seven. The cards from positions two, four, six and eight stay in that order."
+  }
+};
+
+ANIMS.t243 = {
+  steps: [
+    { title: "Set the values", caption: "Give them <b>52 shuffled cards</b> and turn away. They start face up. Ace = 1, jack = 11, queen = 12, king = 13.",
+      actions: [
+        {t:'packet', id:'rest', x:76, y:46, w:15, cards:[{bulk:40},{rank:'8',suit:'♥',face:'down'},{bulk:2},{rank:'J',suit:'♣',face:'down'},{bulk:7}]},
+        {t:'card', id:'six', x:76, y:46, w:17, z:5, rank:'6', suit:'♦', face:'down'},
+        {t:'move', id:'six', x:29, y:46},
+        {t:'flip', id:'six', to:'up'},
+        {t:'label', id:'cue', text:'Start the count at six', x:50, y:88}
+      ]},
+    { title: "Count up to thirteen", caption: "They say <b>7, 8, 9, 10, 11, 12, 13</b>, dealing one card face up on the six for each count. Ignore the new faces.",
+      actions: [
+        {t:'repacket', id:'rest', cards:[{bulk:40},{rank:'8',suit:'♥',face:'down'},{bulk:2},{rank:'J',suit:'♣',face:'down'}]},
+        {t:'move', id:'rest', x:87, y:46, w:12},
+        {t:'move', id:'six', x:12, y:46, w:12, z:3},
+        {t:'spread', prefix:'extra', x:20, y:46, dx:8.5, w:12, face:'up', stagger:155, deal:{x:87,y:46,column:0,columns:1}, cards:[
+          {rank:'Q',suit:'♦'},{rank:'2',suit:'♣'},{rank:'9',suit:'♦'},{rank:'5',suit:'♠'},{rank:'4',suit:'♣'},{rank:'K',suit:'♥'},{rank:'7',suit:'♠'}]},
+        {t:'label', id:'cue', text:'One starter + seven more = eight cards', x:50, y:88}
+      ]},
+    { title: "Turn the pile over", caption: "They turn the whole pile face down. The <b>starter comes to the top</b>. A king would make a pile by itself.",
+      actions: [
+        {t:'remove', id:'extra0'}, {t:'remove', id:'extra1'}, {t:'remove', id:'extra2'},
+        {t:'remove', id:'extra3'}, {t:'remove', id:'extra4'}, {t:'remove', id:'extra5'}, {t:'remove', id:'extra6'},
+        {t:'remove', id:'six'},
+        {t:'packet', id:'first', x:49, y:46, w:14, cards:[{bulk:7},{rank:'6',suit:'♦',face:'down'}]},
+        {t:'move', id:'first', x:18, y:46},
+        {t:'label', id:'cue', text:'The six is on top', x:50, y:88}
+      ]},
+    { title: "Make two more piles", caption: "They repeat twice and keep the unused cards separate. A jack takes <b>two more</b> cards and an eight takes <b>five more</b>.",
+      actions: [
+        {t:'repacket', id:'rest', cards:[{bulk:35}]},
+        {t:'move', id:'first', x:14, y:46, w:13},
+        {t:'packet', id:'second', x:87, y:46, w:13, cards:[{bulk:2},{rank:'J',suit:'♣',face:'down'}]},
+        {t:'move', id:'second', x:38, y:46},
+        {t:'packet', id:'third', x:87, y:46, w:13, cards:[{bulk:5},{rank:'8',suit:'♥',face:'down'}]},
+        {t:'move', id:'third', x:62, y:46},
+        {t:'label', id:'cue', text:'Three piles · 35 unused cards', x:50, y:88}
+      ]},
+    { title: "Turn back around", caption: "They turn up just the <b>top cards of any two piles</b>. Here the six and jack add up to 17.",
+      actions: [
+        {t:'repacket', id:'first', cards:[{bulk:7}]},
+        {t:'repacket', id:'second', cards:[{bulk:2}]},
+        {t:'card', id:'six', x:14, y:46, w:13, z:6, rank:'6', suit:'♦', face:'down'},
+        {t:'card', id:'jack', x:38, y:46, w:13, z:6, rank:'J', suit:'♣', face:'down'},
+        {t:'flip', id:'six', to:'up'}, {t:'flip', id:'jack', to:'up'},
+        {t:'move', id:'six', x:16, y:41, w:15},
+        {t:'move', id:'jack', x:40, y:41, w:15},
+        {t:'label', id:'cue', text:'6 + 11 = 17', x:50, y:88}
+      ]},
+    { title: "Count off the known values", caption: "From the unused cards set aside <b>ten</b>, then six, then eleven. That takes 27 of the 35.",
+      actions: [
+        {t:'move', id:'first', x:11, y:46, w:11},
+        {t:'move', id:'six', x:13, y:41, w:13},
+        {t:'move', id:'second', x:30, y:46, w:11},
+        {t:'move', id:'jack', x:32, y:41, w:13},
+        {t:'move', id:'third', x:49, y:46, w:12},
+        {t:'repacket', id:'rest', cards:[{bulk:8}]},
+        {t:'move', id:'rest', x:89, y:46},
+        {t:'packet', id:'discard', x:87, y:46, w:12, cards:[{bulk:27}]},
+        {t:'move', id:'discard', x:69, y:46},
+        {t:'label', id:'cue', text:'35 − (10 + 6 + 11) = 8', x:50, y:88}
+      ]},
+    { title: "Name the hidden rank", caption: "Count the cards left in your hand. Eight remain. Say <b>“You’re hiding an eight”</b> and have them turn it up.",
+      climax: true,
+      actions: [
+        {t:'repacket', id:'third', cards:[{bulk:5}]},
+        {t:'card', id:'eight', x:49, y:46, w:12, z:6, rank:'8', suit:'♥', face:'down'},
+        {t:'move', id:'eight', x:51, y:41, w:16},
+        {t:'flip', id:'eight', to:'up'},
+        {t:'hi', id:'eight', on:true}, {t:'hi', id:'rest', on:true},
+        {t:'label', id:'cue', text:'Eight left · an eight revealed', x:50, y:88}
+      ]}
+  ],
+  check: {
+    question: "You have 33 unused cards. The two visible starters are an ace and a queen. What rank is hidden?",
+    choices: ["Ten", "Jack", "Eight"],
+    why: "An ace counts as one and a queen as twelve. Set aside 10 + 1 + 12 cards. The ten left in your hand give the hidden rank."
+  }
+};
+
+ANIMS.t244 = {
+  steps: [
+    { title: "Make three piles", caption: "Deal nine cards into <b>three face-down piles of three</b>. They peek at the bottom of any pile. Here they choose the middle pile.",
+      actions: [
+        {t:'packet', id:'left', x:50, y:46, w:14, cards:[{bulk:3}]},
+        {t:'packet', id:'right', x:50, y:46, w:14, cards:[{bulk:3}]},
+        {t:'packet', id:'pick', x:50, y:46, w:14, cards:[{rank:'7',suit:'♥',face:'down'},{bulk:2}]},
+        {t:'move', id:'left', x:22, y:46},
+        {t:'move', id:'right', x:78, y:46},
+        {t:'hi', id:'pick', on:true},
+        {t:'label', id:'cue', text:'Keep the chosen pile in order', x:50, y:88}
+      ]},
+    { title: "Put their pile on top", caption: "Stack their pile on the other two. Their card is <b>third from the top</b>. Ask for its name. They say “Seven of hearts.”",
+      actions: [
+        {t:'remove', id:'left'}, {t:'remove', id:'right'}, {t:'remove', id:'pick'},
+        {t:'packet', id:'all', x:50, y:46, w:14, cards:[{bulk:6},{rank:'7',suit:'♥',face:'down'},{bulk:2}], exposedRange:[3,3], exposedLabel:'7♥ · third from top'},
+        {t:'label', id:'cue', text:'Two cards above the seven', x:50, y:88}
+      ]},
+    { title: "Spell the rank", caption: "Spell the English rank <b>S-E-V-E-N</b>. Deal one card per letter, face down onto one pile. The cards overlap here so you can count them.",
+      actions: [
+        {t:'repacket', id:'all', cards:[{bulk:4}]},
+        {t:'move', id:'all', x:80, y:46},
+        {t:'spread', prefix:'letter', x:15, y:44, dx:10, w:12, face:'down', stagger:230, deal:{x:80,y:46,column:0,columns:1}, cards:[{},{},{rank:'7',suit:'♥'},{},{}]},
+        {t:'label', id:'s', text:'S', x:15, y:66},
+        {t:'label', id:'e', text:'E', x:25, y:66},
+        {t:'label', id:'v', text:'V', x:35, y:66},
+        {t:'label', id:'e2', text:'E', x:45, y:66},
+        {t:'label', id:'n', text:'N', x:55, y:66},
+        {t:'label', id:'cue', text:'Five dealt · four in hand', x:50, y:88}
+      ]},
+    { title: "Drop the rest on top", caption: "Drop the remaining four as <b>one block</b> onto the dealt pile. Pick up all nine. Their card is third from the bottom, or seventh from the top.",
+      actions: [
+        {t:'unlabel', id:'s'}, {t:'unlabel', id:'e'}, {t:'unlabel', id:'v'}, {t:'unlabel', id:'e2'}, {t:'unlabel', id:'n'},
+        {t:'remove', id:'letter0'}, {t:'remove', id:'letter1'}, {t:'remove', id:'letter2'}, {t:'remove', id:'letter3'}, {t:'remove', id:'letter4'},
+        {t:'repacket', id:'all', cards:[{bulk:2},{rank:'7',suit:'♥',face:'down'},{bulk:6}], exposedRange:[7,7], exposedLabel:'7♥ · seventh from top'},
+        {t:'move', id:'all', x:50, y:46},
+        {t:'label', id:'cue', text:'Third from the bottom', x:50, y:88}
+      ]},
+    { title: "Spell OF", caption: "Deal two cards for <b>O-F</b>. Drop the other seven on top together and pick up the packet. Two cards have moved from above their card to below it.",
+      actions: [
+        {t:'repacket', id:'all', cards:[{bulk:4},{rank:'7',suit:'♥',face:'down'},{bulk:4}], exposedRange:[5,5], exposedLabel:'7♥ · fifth from top'},
+        {t:'label', id:'cue', text:'O-F moves the seven to the middle', x:50, y:88}
+      ]},
+    { title: "Spell the suit", caption: "Use the plural English suit, <b>H-E-A-R-T-S</b>. Deal six cards onto one pile, then drop the other three on top. The seven stays fifth.",
+      actions: [
+        {t:'remove', id:'all'},
+        {t:'packet', id:'dealt', x:50, y:46, w:14, cards:[{bulk:4},{rank:'7',suit:'♥',face:'down'},{bulk:1}], exposedLabel:'7♥ · second here'},
+        {t:'packet', id:'held', x:50, y:46, w:14, cards:[{bulk:3}]},
+        {t:'move', id:'dealt', x:30, y:46},
+        {t:'move', id:'held', x:70, y:46},
+        {t:'label', id:'cue', text:'Three on top + second in the pile = fifth', x:50, y:88}
+      ]},
+    { title: "Spell MAGIC", caption: "Pick up all nine. Deal four cards face down for M-A-G-I. <b>Turn over the fifth card on C.</b>",
+      climax: true,
+      actions: [
+        {t:'remove', id:'dealt'}, {t:'remove', id:'held'},
+        {t:'packet', id:'leftover', x:84, y:46, w:12, cards:[{bulk:4}]},
+        {t:'spread', prefix:'magic', x:12, y:44, dx:12, w:11, count:4, stagger:175, deal:{x:84,y:46,column:0,columns:1}, face:'down'},
+        {t:'card', id:'seven', x:84, y:46, w:12, z:10, rank:'7', suit:'♥', face:'down'},
+        {t:'move', id:'seven', x:84, y:46},
+        {t:'move', id:'seven', x:63, y:44, w:15},
+        {t:'flip', id:'seven', to:'up'},
+        {t:'hi', id:'seven', on:true},
+        {t:'label', id:'m', text:'M', x:12, y:69},
+        {t:'label', id:'a', text:'A', x:24, y:69},
+        {t:'label', id:'g', text:'G', x:36, y:69},
+        {t:'label', id:'i', text:'I', x:48, y:69},
+        {t:'label', id:'c', text:'C', x:63, y:69},
+        {t:'label', id:'cue', text:'The fifth card is the seven of hearts', x:50, y:88}
+      ]}
+  ],
+  check: {
+    question: "They chose the ace of diamonds. Where is it after you spell ACE, OF and DIAMONDS, dropping the rest on top after each word?",
+    choices: ["Fifth from the top", "Seventh from the top", "Eighth from the top"],
+    why: "ACE puts it third from the bottom. OF moves it to fifth. DIAMONDS deals it fifth, with three more letters and the last card placed above it. Four above means fifth."
+  }
+};
+
+ANIMS.t245 = {
+  steps: [
+    { title: 'Start face down', caption: 'Hand over <b>twelve shuffled cards</b>, all face down. Close your eyes. Follow the spectator’s view here.',
+      actions: [
+        {t:'spread', prefix:'a', x:15, y:36, dx:14, w:9.6, face:'down', cards:[
+          {rank:'A',suit:'♠'}, {rank:'9',suit:'♥'}, {rank:'3',suit:'♦'}, {rank:'4',suit:'♣'}, {rank:'5',suit:'♠'}, {rank:'6',suit:'♦'}]},
+        {t:'spread', prefix:'b', x:15, y:63, dx:14, w:9.6, face:'down', cards:[
+          {rank:'7',suit:'♣'}, {rank:'8',suit:'♥'}, {rank:'2',suit:'♦'}, {rank:'Q',suit:'♠'}, {rank:'5',suit:'♣'}, {rank:'K',suit:'♥'}]},
+        {t:'label', id:'cue', text:'12 cards · all face down', x:50, y:89}
+      ]},
+    { title: 'Ask for a number', caption: 'They flip any one to eleven cards face up. They tell you only the count. Here it’s <b>four</b>.',
+      actions: [
+        {t:'flip', id:'a1', to:'up'}, {t:'flip', id:'b2', to:'up'},
+        {t:'flip', id:'b4', to:'up'}, {t:'flip', id:'b5', to:'up'},
+        {t:'label', id:'cue', text:'4 face up · 8 face down', x:50, y:89}
+      ]},
+    { title: 'Mix without turning', caption: 'Have them slide the cards around <b>without flipping any</b>. They square the cards and hand you the stack.',
+      actions: [
+        {t:'move', id:'a3', x:15, y:36}, {t:'move', id:'b2', x:29, y:36},
+        {t:'move', id:'a2', x:43, y:36}, {t:'move', id:'b3', x:57, y:36},
+        {t:'move', id:'a1', x:71, y:36}, {t:'move', id:'b1', x:85, y:36},
+        {t:'move', id:'b0', x:15, y:63}, {t:'move', id:'b4', x:29, y:63},
+        {t:'move', id:'a0', x:43, y:63}, {t:'move', id:'b5', x:57, y:63},
+        {t:'move', id:'a5', x:71, y:63}, {t:'move', id:'a4', x:85, y:63},
+        {t:'label', id:'cue', text:'The count stays at 4', x:50, y:89}
+      ]},
+    { title: 'Match their number', caption: 'Eyes still closed, slide <b>four cards</b> off the top one by one into a pile. Check both counts in Exposed view.',
+      actions: [
+        {t:'remove', id:'a0'}, {t:'remove', id:'a1'}, {t:'remove', id:'a2'},
+        {t:'remove', id:'a3'}, {t:'remove', id:'a4'}, {t:'remove', id:'a5'},
+        {t:'remove', id:'b0'}, {t:'remove', id:'b1'}, {t:'remove', id:'b2'},
+        {t:'remove', id:'b3'}, {t:'remove', id:'b4'}, {t:'remove', id:'b5'},
+        {t:'packet', id:'taken', x:50, y:47, w:14, z:4, exposedLabel:'1 up · 3 down', cards:[
+          {rank:'4',suit:'♣',face:'down'}, {rank:'2',suit:'♦',face:'up'},
+          {rank:'3',suit:'♦',face:'down'}, {rank:'Q',suit:'♠',face:'down'}]},
+        {t:'packet', id:'rest', x:50, y:47, w:14, z:3, exposedLabel:'3 up · 5 down', cards:[
+          {rank:'5',suit:'♠',face:'down'}, {rank:'6',suit:'♦',face:'down'},
+          {rank:'K',suit:'♥',face:'up'}, {rank:'A',suit:'♠',face:'down'},
+          {rank:'5',suit:'♣',face:'up'}, {rank:'7',suit:'♣',face:'down'},
+          {rank:'8',suit:'♥',face:'down'}, {rank:'9',suit:'♥',face:'up'}]},
+        {t:'move', id:'taken', x:25, y:47}, {t:'move', id:'rest', x:69, y:47},
+        {t:'label', id:'cue', text:'Take 4 · leave 8', x:50, y:89}
+      ]},
+    { title: 'Turn your packet over', caption: 'Turn the four over <b>as a block</b>. Here the three backs become faces and the one face becomes a back.',
+      actions: [
+        {t:'remove', id:'taken'},
+        {t:'spread', prefix:'turn', x:25, y:47, dx:0, w:10, cards:[
+          {rank:'4',suit:'♣',face:'down'}, {rank:'2',suit:'♦',face:'up'},
+          {rank:'3',suit:'♦',face:'down'}, {rank:'Q',suit:'♠',face:'down'}]},
+        {t:'flip', id:'turn0', to:'up'}, {t:'flip', id:'turn1', to:'down'},
+        {t:'flip', id:'turn2', to:'up'}, {t:'flip', id:'turn3', to:'up'},
+        {t:'move', id:'turn0', x:15, y:36}, {t:'move', id:'turn1', x:28, y:36},
+        {t:'move', id:'turn2', x:15, y:63}, {t:'move', id:'turn3', x:28, y:63},
+        {t:'label', id:'cue', text:'Turn only the pile you counted off', x:50, y:89}
+      ]},
+    { title: 'Compare the piles', caption: 'Open your eyes. Spread both piles as they are. Each contains <b>three face-up cards</b>.',
+      climax: true,
+      actions: [
+        {t:'remove', id:'rest'},
+        {t:'spread', prefix:'r', x:47, y:36, dx:13, w:10, cards:[
+          {rank:'9',suit:'♥',face:'up'}, {rank:'8',suit:'♥',face:'down'},
+          {rank:'7',suit:'♣',face:'down'}, {rank:'5',suit:'♣',face:'up'}]},
+        {t:'spread', prefix:'s', x:47, y:63, dx:13, w:10, cards:[
+          {rank:'A',suit:'♠',face:'down'}, {rank:'K',suit:'♥',face:'up'},
+          {rank:'6',suit:'♦',face:'down'}, {rank:'5',suit:'♠',face:'down'}]},
+        {t:'hi', id:'turn0', on:true}, {t:'hi', id:'turn2', on:true}, {t:'hi', id:'turn3', on:true},
+        {t:'hi', id:'r0', on:true}, {t:'hi', id:'r3', on:true}, {t:'hi', id:'s1', on:true},
+        {t:'label', id:'cue', text:'3 face up', x:21.5, y:89},
+        {t:'label', id:'match', text:'3 face up', x:66.5, y:89}
+      ]}
+  ],
+  check: {
+    question: 'They turn five cards face up. Your pile of five contains two face up before the turn. How many will be face up in each pile afterward?',
+    choices: ['Three', 'Two', 'Five'],
+    why: 'The other pile still has three of the original five faces. Turning your pile over brings its three backs face up.'
+  }
+};
+
+ANIMS.t246 = {
+  steps: [
+    { title: 'Pull sixteen cards', caption: 'Take A, 2, 3 and 4 in all four suits. For this trick <b>each ace counts as one</b>.',
+      actions: [
+        {t:'spread', x:26, y:30, dx:10, w:5.5, face:'up', cards:[
+          {id:'as',rank:'A',suit:'♠'}, {id:'ah',rank:'A',suit:'♥'}, {id:'ac',rank:'A',suit:'♣'}, {id:'ad',rank:'A',suit:'♦'}]},
+        {t:'spread', x:26, y:45, dx:10, w:5.5, face:'up', cards:[
+          {id:'2s',rank:'2',suit:'♠'}, {id:'2h',rank:'2',suit:'♥'}, {id:'2c',rank:'2',suit:'♣'}, {id:'2d',rank:'2',suit:'♦'}]},
+        {t:'spread', x:26, y:60, dx:10, w:5.5, face:'up', cards:[
+          {id:'3s',rank:'3',suit:'♠'}, {id:'3h',rank:'3',suit:'♥'}, {id:'3c',rank:'3',suit:'♣'}]},
+        {t:'card', id:'3d', rank:'3', suit:'♦', x:56, y:60, w:5.5, face:'up', secret:{rank:'3',suit:'♦'}},
+        {t:'spread', x:26, y:75, dx:10, w:5.5, face:'up', cards:[
+          {id:'4s',rank:'4',suit:'♠'}, {id:'4h',rank:'4',suit:'♥'}, {id:'4c',rank:'4',suit:'♣'}, {id:'4d',rank:'4',suit:'♦'}]},
+        {t:'note', id:'sum', text:'<b>A = 1</b><br>Four of each rank', x:77, y:52},
+        {t:'label', id:'cue', text:'16 cards', x:41, y:90}
+      ]},
+    { title: 'Build the square', caption: 'Copy the four rows in Method. Put <b>one of each rank and suit</b> in every row and column.',
+      actions: [
+        {t:'move', id:'as', x:26, y:30}, {t:'move', id:'2h', x:36, y:30},
+        {t:'move', id:'3c', x:46, y:30}, {t:'move', id:'4d', x:56, y:30},
+        {t:'move', id:'4c', x:26, y:45}, {t:'move', id:'3d', x:36, y:45},
+        {t:'move', id:'2s', x:46, y:45}, {t:'move', id:'ah', x:56, y:45},
+        {t:'move', id:'2d', x:26, y:60}, {t:'move', id:'ac', x:36, y:60},
+        {t:'move', id:'4h', x:46, y:60}, {t:'move', id:'3s', x:56, y:60},
+        {t:'move', id:'3h', x:26, y:75}, {t:'move', id:'4s', x:36, y:75},
+        {t:'move', id:'ad', x:46, y:75}, {t:'move', id:'2c', x:56, y:75},
+        {t:'note', id:'sum', text:'1 + 2 + 3 + 4<br><b>= 10</b>', x:77, y:52},
+        {t:'label', id:'cue', text:'Each row totals 10', x:41, y:90}
+      ]},
+    { title: 'Hide one card', caption: 'Look away while they turn <b>any one card</b> face down in place. Use Audience view to try it yourself.',
+      actions: [
+        {t:'flip', id:'3d', to:'down'},
+        {t:'note', id:'sum', text:'Which card<br>is missing?', x:77, y:52},
+        {t:'label', id:'cue', text:'One hidden card', x:41, y:90}
+      ]},
+    { title: 'Read the row', caption: 'Add the visible cards in the same row. <b>Subtract seven from ten</b> to find the rank. Which suit is missing?',
+      actions: [
+        {t:'hi', id:'4c', on:true}, {t:'hi', id:'2s', on:true}, {t:'hi', id:'ah', on:true},
+        {t:'note', id:'sum', text:'4♣ + 2♠ + A♥<br><b>= 7</b>', x:77, y:45},
+        {t:'label', id:'cue', text:'10 − 7 = 3', x:41, y:90}
+      ]},
+    { title: 'Name the card', caption: 'The missing suit is diamonds. Say <b>“Three of diamonds”</b> before they turn the card over.',
+      climax:true,
+      actions: [
+        {t:'hi', id:'4c', on:false}, {t:'hi', id:'2s', on:false}, {t:'hi', id:'ah', on:false},
+        {t:'unnote', id:'sum'},
+        {t:'flip', id:'3d', to:'up'}, {t:'move', id:'3d', x:77, y:51, w:17, z:15},
+        {t:'label', id:'cue', text:'4 + 3 + 2 + 1 = 10', x:41, y:90}
+      ]},
+    { title: 'Show the pattern', caption: 'They can add any row, column or long diagonal. Finish with the <b>four corners</b>. All total ten.',
+      actions: [
+        {t:'move', id:'3d', x:36, y:45, w:5.5},
+        {t:'hi', id:'as', on:true}, {t:'hi', id:'4d', on:true},
+        {t:'hi', id:'3h', on:true}, {t:'hi', id:'2c', on:true},
+        {t:'note', id:'sum', text:'1 + 4 + 3 + 2<br><b>= 10</b>', x:77, y:52},
+        {t:'label', id:'cue', text:'Four corners', x:41, y:90}
+      ]}
+  ],
+  check: {
+    question: 'In a different row you see A♣, 4♥ and 3♠. Which card is face down?',
+    choices: ['2♦', '2♠', '3♦'],
+    why: 'The visible values add to eight, so the missing rank is two. You already see clubs, hearts and spades. That leaves diamonds.'
+  }
+};
+
+ANIMS.t247 = {
+  steps: [
+    { title: "Mirror the piles",
+      caption: "Lay out two face-down piles. Read each row <b>from top to bottom</b>, left to right. The ranks run in opposite directions.",
+      actions: [
+        {t:'card', id:'cA', rank:'A', suit:'♣', x:7, y:36, w:8.2, face:'down', secret:{rank:'A', suit:'♣'}},
+        {t:'card', id:'c2', rank:'2', suit:'♣', x:16, y:36, w:8.2, face:'down', secret:{rank:'2', suit:'♣'}},
+        {t:'card', id:'c3', rank:'3', suit:'♣', x:25, y:36, w:8.2, face:'down', secret:{rank:'3', suit:'♣'}},
+        {t:'card', id:'c4', rank:'4', suit:'♣', x:34, y:36, w:8.2, face:'down', secret:{rank:'4', suit:'♣'}},
+        {t:'card', id:'c5', rank:'5', suit:'♣', x:43, y:36, w:8.2, face:'down', secret:{rank:'5', suit:'♣'}},
+        {t:'card', id:'h5', rank:'5', suit:'♥', x:57, y:36, w:8.2, face:'down', secret:{rank:'5', suit:'♥'}},
+        {t:'card', id:'h4', rank:'4', suit:'♥', x:66, y:36, w:8.2, face:'down', secret:{rank:'4', suit:'♥'}},
+        {t:'card', id:'h3', rank:'3', suit:'♥', x:75, y:36, w:8.2, face:'down', secret:{rank:'3', suit:'♥'}},
+        {t:'card', id:'h2', rank:'2', suit:'♥', x:84, y:36, w:8.2, face:'down', secret:{rank:'2', suit:'♥'}},
+        {t:'card', id:'hA', rank:'A', suit:'♥', x:93, y:36, w:8.2, face:'down', secret:{rank:'A', suit:'♥'}},
+        {t:'label', id:'k', text:'Top → bottom in each row', x:50, y:89}
+      ] },
+    { title: "Share four moves",
+      caption: "Make <b>four moves in total</b>. Here each pile cycles twice. Your partner can even put all four moves on one pile.",
+      actions: [
+        {t:'move', id:'cA', x:25, y:64},
+        {t:'move', id:'c2', x:7, y:36},
+        {t:'move', id:'c3', x:16, y:36},
+        {t:'move', id:'c4', x:25, y:36},
+        {t:'move', id:'c5', x:34, y:36},
+        {t:'move', id:'h5', x:75, y:64},
+        {t:'move', id:'h4', x:57, y:36},
+        {t:'move', id:'h3', x:66, y:36},
+        {t:'move', id:'h2', x:75, y:36},
+        {t:'move', id:'hA', x:84, y:36},
+        {t:'move', id:'cA', x:43, y:36},
+        {t:'move', id:'h5', x:93, y:36},
+        {t:'move', id:'c2', x:25, y:64},
+        {t:'move', id:'c3', x:7, y:36},
+        {t:'move', id:'c4', x:16, y:36},
+        {t:'move', id:'c5', x:25, y:36},
+        {t:'move', id:'cA', x:34, y:36},
+        {t:'move', id:'h4', x:75, y:64},
+        {t:'move', id:'h3', x:57, y:36},
+        {t:'move', id:'h2', x:66, y:36},
+        {t:'move', id:'hA', x:75, y:36},
+        {t:'move', id:'h5', x:84, y:36},
+        {t:'move', id:'c2', x:43, y:36},
+        {t:'move', id:'h4', x:93, y:36},
+        {t:'label', id:'k', text:'2 left + 2 right = 4', x:50, y:89}
+      ] },
+    { title: "Turn over the tops",
+      caption: "Turn over one top card from each pile. <b>Two threes.</b> The four cards left in each pile still run in reverse order.",
+      actions: [
+        {t:'move', id:'c3', x:42, y:64, w:12},
+        {t:'flip', id:'c3', to:'up'},
+        {t:'move', id:'h3', x:58, y:64, w:12},
+        {t:'flip', id:'h3', to:'up'},
+        {t:'label', id:'k', text:'First pair · threes', x:50, y:89}
+      ] },
+    { title: "Count three",
+      caption: "Put the threes aside. Move <b>one</b> club and <b>two</b> hearts from top to bottom, one at a time.",
+      actions: [
+        {t:'remove', id:'c3'},
+        {t:'remove', id:'h3'},
+        {t:'move', id:'c4', x:29.5, y:64},
+        {t:'move', id:'c5', x:16, y:36},
+        {t:'move', id:'cA', x:25, y:36},
+        {t:'move', id:'c2', x:34, y:36},
+        {t:'move', id:'h2', x:79.5, y:64},
+        {t:'move', id:'hA', x:66, y:36},
+        {t:'move', id:'h5', x:75, y:36},
+        {t:'move', id:'h4', x:84, y:36},
+        {t:'move', id:'c4', x:43, y:36},
+        {t:'move', id:'h2', x:93, y:36},
+        {t:'move', id:'hA', x:79.5, y:64},
+        {t:'move', id:'h5', x:66, y:36},
+        {t:'move', id:'h4', x:75, y:36},
+        {t:'move', id:'h2', x:84, y:36},
+        {t:'move', id:'hA', x:93, y:36},
+        {t:'label', id:'k', text:'1 left + 2 right = 3', x:50, y:89}
+      ] },
+    { title: "Show the second pair",
+      caption: "Turn up both tops. <b>The fives match</b> even though the piles moved different amounts.",
+      actions: [
+        {t:'move', id:'c5', x:42, y:64, w:12},
+        {t:'flip', id:'c5', to:'up'},
+        {t:'move', id:'h5', x:58, y:64, w:12},
+        {t:'flip', id:'h5', to:'up'},
+        {t:'label', id:'k', text:'Second pair · fives', x:50, y:89}
+      ] },
+    { title: "Count two",
+      caption: "Put the fives aside. Cycle the left pile <b>twice</b> and leave the right one alone.",
+      actions: [
+        {t:'remove', id:'c5'},
+        {t:'remove', id:'h5'},
+        {t:'move', id:'cA', x:34, y:64},
+        {t:'move', id:'c2', x:25, y:36},
+        {t:'move', id:'c4', x:34, y:36},
+        {t:'move', id:'cA', x:43, y:36},
+        {t:'move', id:'c2', x:34, y:64},
+        {t:'move', id:'c4', x:25, y:36},
+        {t:'move', id:'cA', x:34, y:36},
+        {t:'move', id:'c2', x:43, y:36},
+        {t:'label', id:'k', text:'2 left + 0 right = 2', x:50, y:89}
+      ] },
+    { title: "Show the third pair",
+      caption: "The untouched pile gives you a four. So does the pile that moved <b>twice</b>.",
+      actions: [
+        {t:'move', id:'c4', x:42, y:64, w:12},
+        {t:'flip', id:'c4', to:'up'},
+        {t:'move', id:'h4', x:58, y:64, w:12},
+        {t:'flip', id:'h4', to:'up'},
+        {t:'label', id:'k', text:'Third pair · fours', x:50, y:89}
+      ] },
+    { title: "Make one last move",
+      caption: "Set the fours aside. Move just <b>one</b> card on the right. The last two ranks now line up.",
+      actions: [
+        {t:'remove', id:'c4'},
+        {t:'remove', id:'h4'},
+        {t:'move', id:'h2', x:88.5, y:64},
+        {t:'move', id:'hA', x:84, y:36},
+        {t:'move', id:'h2', x:93, y:36},
+        {t:'label', id:'k', text:'0 left + 1 right = 1', x:50, y:89}
+      ] },
+    { title: "Leave the last pair alone",
+      caption: "Show both aces. With <b>zero moves</b> left, your partner turns up both twos. All five pairs matched.",
+      climax: true,
+      actions: [
+        {t:'move', id:'cA', x:15, y:50, w:15},
+        {t:'flip', id:'cA', to:'up'},
+        {t:'move', id:'hA', x:33, y:50, w:15},
+        {t:'flip', id:'hA', to:'up'},
+        {t:'move', id:'c2', x:67, y:50, w:15},
+        {t:'flip', id:'c2', to:'up'},
+        {t:'move', id:'h2', x:85, y:50, w:15},
+        {t:'flip', id:'h2', to:'up'},
+        {t:'label', id:'k', text:'Aces together · twos together', x:50, y:89}
+      ] }
+  ],
+  check: {
+    question: "Four cards remain in each pile. Your partner moves two top cards to the bottom on the right. How many moves go on the left?",
+    choices: ["One","Two","Three"],
+    why: "Four cards per pile call for three moves in total. Two on the right leave one on the left."
+  }
+};
+
+ANIMS.t248 = {
+  steps: [
+    { title: "Build four packets",
+      caption: "Start with four packets. Their top cards are your secret values <b>1, 2, 4 and 8</b>. Ask someone to think of a rank. Here they think of a jack.",
+      actions: [
+        {t:'card', id:'clubsA', rank:'A', suit:'♣', face:'down', x:14, y:49, w:13, z:10, secret:{rank:'A', suit:'♣'}},
+        {t:'card', id:'clubs3', rank:'3', suit:'♣', face:'down', x:14, y:49.44, w:13, z:9},
+        {t:'card', id:'clubs5', rank:'5', suit:'♣', face:'down', x:14, y:49.88, w:13, z:8},
+        {t:'card', id:'clubs7', rank:'7', suit:'♣', face:'down', x:14, y:50.32, w:13, z:7},
+        {t:'card', id:'clubs9', rank:'9', suit:'♣', face:'down', x:14, y:50.76, w:13, z:6},
+        {t:'card', id:'clubsJ', rank:'J', suit:'♣', face:'down', x:14, y:51.2, w:13, z:5},
+        {t:'card', id:'clubsK', rank:'K', suit:'♣', face:'down', x:14, y:51.64, w:13, z:4},
+        {t:'card', id:'hearts2', rank:'2', suit:'♥', face:'down', x:38, y:49, w:13, z:10, secret:{rank:'2', suit:'♥'}},
+        {t:'card', id:'hearts3', rank:'3', suit:'♥', face:'down', x:38, y:49.44, w:13, z:9},
+        {t:'card', id:'hearts6', rank:'6', suit:'♥', face:'down', x:38, y:49.88, w:13, z:8},
+        {t:'card', id:'hearts7', rank:'7', suit:'♥', face:'down', x:38, y:50.32, w:13, z:7},
+        {t:'card', id:'hearts10', rank:'10', suit:'♥', face:'down', x:38, y:50.76, w:13, z:6},
+        {t:'card', id:'heartsJ', rank:'J', suit:'♥', face:'down', x:38, y:51.2, w:13, z:5},
+        {t:'card', id:'spades4', rank:'4', suit:'♠', face:'down', x:62, y:49, w:13, z:10, secret:{rank:'4', suit:'♠'}},
+        {t:'card', id:'spades5', rank:'5', suit:'♠', face:'down', x:62, y:49.44, w:13, z:9},
+        {t:'card', id:'spades6', rank:'6', suit:'♠', face:'down', x:62, y:49.88, w:13, z:8},
+        {t:'card', id:'spades7', rank:'7', suit:'♠', face:'down', x:62, y:50.32, w:13, z:7},
+        {t:'card', id:'spadesQ', rank:'Q', suit:'♠', face:'down', x:62, y:50.76, w:13, z:6},
+        {t:'card', id:'spadesK', rank:'K', suit:'♠', face:'down', x:62, y:51.2, w:13, z:5},
+        {t:'card', id:'diamonds8', rank:'8', suit:'♦', face:'down', x:86, y:49, w:13, z:10, secret:{rank:'8', suit:'♦'}},
+        {t:'card', id:'diamonds9', rank:'9', suit:'♦', face:'down', x:86, y:49.44, w:13, z:9},
+        {t:'card', id:'diamonds10', rank:'10', suit:'♦', face:'down', x:86, y:49.88, w:13, z:8},
+        {t:'card', id:'diamondsJ', rank:'J', suit:'♦', face:'down', x:86, y:50.32, w:13, z:7},
+        {t:'card', id:'diamondsQ', rank:'Q', suit:'♦', face:'down', x:86, y:50.76, w:13, z:6},
+        {t:'card', id:'diamondsK', rank:'K', suit:'♦', face:'down', x:86, y:51.2, w:13, z:5},
+        {t:'label', id:'sum', text:'Add the top values of the yes packets', x:50, y:89}
+      ] },
+    { title: "Ask about clubs",
+      caption: "Spread the clubs face up and ask, “Is your rank here?” The jack is there. For <b>yes</b>, count the ace as one.",
+      actions: [
+        {t:'move', id:'clubsA', x:11, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubsA', to:'up'},
+        {t:'move', id:'clubs3', x:24, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubs3', to:'up'},
+        {t:'move', id:'clubs5', x:37, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubs5', to:'up'},
+        {t:'move', id:'clubs7', x:50, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubs7', to:'up'},
+        {t:'move', id:'clubs9', x:63, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubs9', to:'up'},
+        {t:'move', id:'clubsJ', x:76, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubsJ', to:'up'},
+        {t:'move', id:'clubsK', x:89, y:37, w:10.8, z:11},
+        {t:'flip', id:'clubsK', to:'up'},
+        {t:'move', id:'hearts2', x:38, y:66, w:9.5, z:10},
+        {t:'move', id:'hearts3', x:38, y:66.25, w:9.5, z:9},
+        {t:'move', id:'hearts6', x:38, y:66.5, w:9.5, z:8},
+        {t:'move', id:'hearts7', x:38, y:66.75, w:9.5, z:7},
+        {t:'move', id:'hearts10', x:38, y:67, w:9.5, z:6},
+        {t:'move', id:'heartsJ', x:38, y:67.25, w:9.5, z:5},
+        {t:'move', id:'spades4', x:62, y:66, w:9.5, z:10},
+        {t:'move', id:'spades5', x:62, y:66.25, w:9.5, z:9},
+        {t:'move', id:'spades6', x:62, y:66.5, w:9.5, z:8},
+        {t:'move', id:'spades7', x:62, y:66.75, w:9.5, z:7},
+        {t:'move', id:'spadesQ', x:62, y:67, w:9.5, z:6},
+        {t:'move', id:'spadesK', x:62, y:67.25, w:9.5, z:5},
+        {t:'move', id:'diamonds8', x:86, y:66, w:9.5, z:10},
+        {t:'move', id:'diamonds9', x:86, y:66.25, w:9.5, z:9},
+        {t:'move', id:'diamonds10', x:86, y:66.5, w:9.5, z:8},
+        {t:'move', id:'diamondsJ', x:86, y:66.75, w:9.5, z:7},
+        {t:'move', id:'diamondsQ', x:86, y:67, w:9.5, z:6},
+        {t:'move', id:'diamondsK', x:86, y:67.25, w:9.5, z:5},
+        {t:'label', id:'sum', text:'Yes · start at 1', x:50, y:89}
+      ] },
+    { title: "Ask about hearts",
+      caption: "Gather the clubs. Show the hearts. A second <b>yes</b> adds two to your running total.",
+      actions: [
+        {t:'flip', id:'clubsA', to:'down'},
+        {t:'move', id:'clubsA', x:14, y:66, w:9.5, z:10},
+        {t:'flip', id:'clubs3', to:'down'},
+        {t:'move', id:'clubs3', x:14, y:66.25, w:9.5, z:9},
+        {t:'flip', id:'clubs5', to:'down'},
+        {t:'move', id:'clubs5', x:14, y:66.5, w:9.5, z:8},
+        {t:'flip', id:'clubs7', to:'down'},
+        {t:'move', id:'clubs7', x:14, y:66.75, w:9.5, z:7},
+        {t:'flip', id:'clubs9', to:'down'},
+        {t:'move', id:'clubs9', x:14, y:67, w:9.5, z:6},
+        {t:'flip', id:'clubsJ', to:'down'},
+        {t:'move', id:'clubsJ', x:14, y:67.25, w:9.5, z:5},
+        {t:'flip', id:'clubsK', to:'down'},
+        {t:'move', id:'clubsK', x:14, y:67.5, w:9.5, z:4},
+        {t:'move', id:'hearts2', x:17.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'hearts2', to:'up'},
+        {t:'move', id:'hearts3', x:30.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'hearts3', to:'up'},
+        {t:'move', id:'hearts6', x:43.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'hearts6', to:'up'},
+        {t:'move', id:'hearts7', x:56.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'hearts7', to:'up'},
+        {t:'move', id:'hearts10', x:69.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'hearts10', to:'up'},
+        {t:'move', id:'heartsJ', x:82.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'heartsJ', to:'up'},
+        {t:'label', id:'sum', text:'Yes · 1 + 2 = 3', x:50, y:89}
+      ] },
+    { title: "Ask about spades",
+      caption: "Show the spades. There’s no jack here. A <b>no</b> means skip the four and keep your total.",
+      actions: [
+        {t:'flip', id:'hearts2', to:'down'},
+        {t:'move', id:'hearts2', x:38, y:66, w:9.5, z:10},
+        {t:'flip', id:'hearts3', to:'down'},
+        {t:'move', id:'hearts3', x:38, y:66.25, w:9.5, z:9},
+        {t:'flip', id:'hearts6', to:'down'},
+        {t:'move', id:'hearts6', x:38, y:66.5, w:9.5, z:8},
+        {t:'flip', id:'hearts7', to:'down'},
+        {t:'move', id:'hearts7', x:38, y:66.75, w:9.5, z:7},
+        {t:'flip', id:'hearts10', to:'down'},
+        {t:'move', id:'hearts10', x:38, y:67, w:9.5, z:6},
+        {t:'flip', id:'heartsJ', to:'down'},
+        {t:'move', id:'heartsJ', x:38, y:67.25, w:9.5, z:5},
+        {t:'move', id:'spades4', x:17.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'spades4', to:'up'},
+        {t:'move', id:'spades5', x:30.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'spades5', to:'up'},
+        {t:'move', id:'spades6', x:43.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'spades6', to:'up'},
+        {t:'move', id:'spades7', x:56.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'spades7', to:'up'},
+        {t:'move', id:'spadesQ', x:69.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'spadesQ', to:'up'},
+        {t:'move', id:'spadesK', x:82.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'spadesK', to:'up'},
+        {t:'label', id:'sum', text:'No · stay at 3', x:50, y:89}
+      ] },
+    { title: "Ask about diamonds",
+      caption: "Show the diamonds. The jack is back. Their last <b>yes</b> adds eight.",
+      actions: [
+        {t:'remove', id:'spades4'},
+        {t:'remove', id:'spades5'},
+        {t:'remove', id:'spades6'},
+        {t:'remove', id:'spades7'},
+        {t:'remove', id:'spadesQ'},
+        {t:'remove', id:'spadesK'},
+        {t:'move', id:'diamonds8', x:17.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'diamonds8', to:'up'},
+        {t:'move', id:'diamonds9', x:30.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'diamonds9', to:'up'},
+        {t:'move', id:'diamonds10', x:43.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'diamonds10', to:'up'},
+        {t:'move', id:'diamondsJ', x:56.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'diamondsJ', to:'up'},
+        {t:'move', id:'diamondsQ', x:69.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'diamondsQ', to:'up'},
+        {t:'move', id:'diamondsK', x:82.5, y:37, w:10.8, z:11},
+        {t:'flip', id:'diamondsK', to:'up'},
+        {t:'label', id:'sum', text:'Yes · 3 + 8 = 11', x:50, y:89}
+      ] },
+    { title: "Name the rank",
+      caption: "The three yes packets give <b>1 + 2 + 8 = 11</b>. Name the jack, wait for confirmation, then bring it forward.",
+      climax: true,
+      actions: [
+        {t:'flip', id:'diamonds8', to:'down'},
+        {t:'move', id:'diamonds8', x:54, y:49, w:13, z:10},
+        {t:'remove', id:'diamonds9'},
+        {t:'remove', id:'diamonds10'},
+        {t:'remove', id:'diamondsQ'},
+        {t:'remove', id:'diamondsK'},
+        {t:'move', id:'clubsA', x:14, y:49, w:13, z:10},
+        {t:'move', id:'clubs3', x:14, y:49.35, w:13, z:9},
+        {t:'move', id:'clubs5', x:14, y:49.7, w:13, z:8},
+        {t:'move', id:'clubs7', x:14, y:50.05, w:13, z:7},
+        {t:'move', id:'clubs9', x:14, y:50.4, w:13, z:6},
+        {t:'move', id:'clubsJ', x:14, y:50.75, w:13, z:5},
+        {t:'move', id:'clubsK', x:14, y:51.1, w:13, z:4},
+        {t:'move', id:'hearts2', x:34, y:49, w:13, z:10},
+        {t:'move', id:'hearts3', x:34, y:49.35, w:13, z:9},
+        {t:'move', id:'hearts6', x:34, y:49.7, w:13, z:8},
+        {t:'move', id:'hearts7', x:34, y:50.05, w:13, z:7},
+        {t:'move', id:'hearts10', x:34, y:50.4, w:13, z:6},
+        {t:'move', id:'heartsJ', x:34, y:50.75, w:13, z:5},
+        {t:'move', id:'diamondsJ', x:79, y:49, w:18, z:12},
+        {t:'hi', id:'diamondsJ', on:true},
+        {t:'label', id:'sum', text:'1 + 2 + 8 = 11 · Jack', x:50, y:89}
+      ] }
+  ],
+  check: {
+    question: "Your spectator says yes to clubs, spades and diamonds. What rank did they choose?",
+    choices: ["King","Queen","Jack"],
+    why: "The ace of clubs, four of spades and eight of diamonds give 1 + 4 + 8 = 13. Thirteen means king."
+  }
+};
+
+ANIMS.t249 = { steps: [
+  { title: "Show nine hearts", caption: "Set out <b>one of each rank</b> from ace through nine. Count the ace as one.",
+    actions: [
+      {t:'card', id:'hA', rank:'A', suit:'♥', x:10, y:50, w:9, z:1, face:'up', secret:{rank:'A', suit:'♥'}},
+      {t:'card', id:'h2', rank:'2', suit:'♥', x:20, y:50, w:9, z:2, face:'up', secret:{rank:'2', suit:'♥'}},
+      {t:'card', id:'h3', rank:'3', suit:'♥', x:30, y:50, w:9, z:3, face:'up', secret:{rank:'3', suit:'♥'}},
+      {t:'card', id:'h4', rank:'4', suit:'♥', x:40, y:50, w:9, z:4, face:'up', secret:{rank:'4', suit:'♥'}},
+      {t:'card', id:'h5', rank:'5', suit:'♥', x:50, y:50, w:9, z:5, face:'up', secret:{rank:'5', suit:'♥'}},
+      {t:'card', id:'h6', rank:'6', suit:'♥', x:60, y:50, w:9, z:6, face:'up', secret:{rank:'6', suit:'♥'}},
+      {t:'card', id:'h7', rank:'7', suit:'♥', x:70, y:50, w:9, z:7, face:'up', secret:{rank:'7', suit:'♥'}},
+      {t:'card', id:'h8', rank:'8', suit:'♥', x:80, y:50, w:9, z:8, face:'up', secret:{rank:'8', suit:'♥'}},
+      {t:'card', id:'h9', rank:'9', suit:'♥', x:90, y:50, w:9, z:9, face:'up', secret:{rank:'9', suit:'♥'}},
+      {t:'label', id:'cue', text:'Nine hearts in order', x:50, y:89}
+    ]},
+  { title: "Hand them the shuffle", caption: "Let them <b>shuffle freely</b>. You can turn your back before they start.",
+    actions: [
+      {t:'flip', id:'hA', to:'down'},
+      {t:'flip', id:'h2', to:'down'},
+      {t:'flip', id:'h3', to:'down'},
+      {t:'flip', id:'h4', to:'down'},
+      {t:'flip', id:'h5', to:'down'},
+      {t:'flip', id:'h6', to:'down'},
+      {t:'flip', id:'h7', to:'down'},
+      {t:'flip', id:'h8', to:'down'},
+      {t:'flip', id:'h9', to:'down'},
+      {t:'move', id:'hA', x:50, y:50},
+      {t:'move', id:'h2', x:50, y:50},
+      {t:'move', id:'h3', x:50, y:50},
+      {t:'move', id:'h4', x:50, y:50},
+      {t:'move', id:'h5', x:50, y:50},
+      {t:'move', id:'h6', x:50, y:50},
+      {t:'move', id:'h7', x:50, y:50},
+      {t:'move', id:'h8', x:50, y:50},
+      {t:'move', id:'h9', x:50, y:50},
+      {t:'move', id:'h4', x:10, y:50},
+      {t:'move', id:'h9', x:20, y:50},
+      {t:'move', id:'h2', x:30, y:50},
+      {t:'move', id:'h5', x:40, y:50},
+      {t:'move', id:'h7', x:50, y:50},
+      {t:'move', id:'h8', x:60, y:50},
+      {t:'move', id:'hA', x:70, y:50},
+      {t:'move', id:'h3', x:80, y:50},
+      {t:'move', id:'h6', x:90, y:50},
+      {t:'label', id:'cue', text:'Any order works', x:50, y:89}
+    ]},
+  { title: "Hide one card", caption: "They keep one card <b>face down</b>. Look at the eight faces only when the chosen card is covered.",
+    actions: [
+      {t:'move', id:'h7', x:87, y:50, w:13},
+      {t:'move', id:'h4', x:7, y:50, w:8.4},
+      {t:'move', id:'h9', x:16, y:50, w:8.4},
+      {t:'move', id:'h2', x:25, y:50, w:8.4},
+      {t:'move', id:'h5', x:34, y:50, w:8.4},
+      {t:'move', id:'h8', x:43, y:50, w:8.4},
+      {t:'move', id:'hA', x:52, y:50, w:8.4},
+      {t:'move', id:'h3', x:61, y:50, w:8.4},
+      {t:'move', id:'h6', x:70, y:50, w:8.4},
+      {t:'flip', id:'h4', to:'up'},
+      {t:'flip', id:'h9', to:'up'},
+      {t:'flip', id:'h2', to:'up'},
+      {t:'flip', id:'h5', to:'up'},
+      {t:'flip', id:'h8', to:'up'},
+      {t:'flip', id:'hA', to:'up'},
+      {t:'flip', id:'h3', to:'up'},
+      {t:'flip', id:'h6', to:'up'},
+      {t:'label', id:'cue', text:'Eight showing, one hidden', x:50, y:89}
+    ]},
+  { title: "Find the tens", caption: "Pair the ranks <b>in your head</b>. Each column on the left makes ten. Leave the five out of the count.",
+    actions: [
+      {t:'move', id:'hA', x:12, y:37, w:10},
+      {t:'move', id:'h9', x:12, y:64, w:10},
+      {t:'move', id:'h2', x:28, y:37, w:10},
+      {t:'move', id:'h8', x:28, y:64, w:10},
+      {t:'move', id:'h4', x:44, y:37, w:10},
+      {t:'move', id:'h6', x:44, y:64, w:10},
+      {t:'move', id:'h3', x:59, y:50, w:10},
+      {t:'move', id:'h5', x:72, y:50, w:9},
+      {t:'hi', id:'h3', on:true},
+      {t:'label', id:'cue', text:'A + 9 · 2 + 8 · 4 + 6', x:50, y:89}
+    ]},
+  { title: "Read the gap", caption: "The three needs a <b>seven</b> to make ten. If all four pairs cancel, the five is missing.",
+    actions: [
+      {t:'move', id:'hA', x:10, y:50, w:10},
+      {t:'move', id:'h9', x:14, y:50, w:10},
+      {t:'move', id:'h2', x:18, y:50, w:10},
+      {t:'move', id:'h8', x:22, y:50, w:10},
+      {t:'move', id:'h4', x:26, y:50, w:10},
+      {t:'move', id:'h6', x:30, y:50, w:10},
+      {t:'move', id:'h5', x:34, y:50, w:10},
+      {t:'move', id:'h3', x:56, y:50, w:16},
+      {t:'move', id:'h7', x:81, y:50, w:16},
+      {t:'label', id:'cue', text:'10 − 3 = 7', x:50, y:89}
+    ]},
+  { title: "Name their card", caption: "Name the <b>seven of hearts</b> before they turn it over. Give them the last move.",
+    climax: true,
+    actions: [
+      {t:'hi', id:'h3', on:false},
+      {t:'move', id:'h3', x:49, y:50, w:15},
+      {t:'move', id:'h7', x:70, y:50, w:20},
+      {t:'flip', id:'h7', to:'up'},
+      {t:'hi', id:'h7', on:true},
+      {t:'label', id:'cue', text:'The seven of hearts', x:50, y:89}
+    ]}
+], check: {
+  question: "You see A, 9, 8, 2, 4, 6, 7 and 3. Which rank is hidden?",
+  choices: ["Five", "Three", "Nine"],
+  why: "All four pairs make ten. The five is the only card without a partner in the original nine."
+}};
+
+ANIMS.t250 = { steps: [
+  { title: "Meet the four kingdoms", caption: "Make four families, one per suit. Each column reads <b>ace, king, queen, jack</b> from the top down.",
+    actions: [
+      {t:'card', id:'As', rank:'A', suit:'♠', x:8, y:39, w:11, z:1, face:'up', secret:{rank:'A', suit:'♠'}},
+      {t:'card', id:'Ks', rank:'K', suit:'♠', x:12, y:46, w:11, z:2, face:'up', secret:{rank:'K', suit:'♠'}},
+      {t:'card', id:'Qs', rank:'Q', suit:'♠', x:16, y:53, w:11, z:3, face:'up', secret:{rank:'Q', suit:'♠'}},
+      {t:'card', id:'Js', rank:'J', suit:'♠', x:20, y:60, w:11, z:4, face:'up', secret:{rank:'J', suit:'♠'}},
+      {t:'card', id:'Ah', rank:'A', suit:'♥', x:32, y:39, w:11, z:1, face:'up', secret:{rank:'A', suit:'♥'}},
+      {t:'card', id:'Kh', rank:'K', suit:'♥', x:36, y:46, w:11, z:2, face:'up', secret:{rank:'K', suit:'♥'}},
+      {t:'card', id:'Qh', rank:'Q', suit:'♥', x:40, y:53, w:11, z:3, face:'up', secret:{rank:'Q', suit:'♥'}},
+      {t:'card', id:'Jh', rank:'J', suit:'♥', x:44, y:60, w:11, z:4, face:'up', secret:{rank:'J', suit:'♥'}},
+      {t:'card', id:'Ac', rank:'A', suit:'♣', x:56, y:39, w:11, z:1, face:'up', secret:{rank:'A', suit:'♣'}},
+      {t:'card', id:'Kc', rank:'K', suit:'♣', x:60, y:46, w:11, z:2, face:'up', secret:{rank:'K', suit:'♣'}},
+      {t:'card', id:'Qc', rank:'Q', suit:'♣', x:64, y:53, w:11, z:3, face:'up', secret:{rank:'Q', suit:'♣'}},
+      {t:'card', id:'Jc', rank:'J', suit:'♣', x:68, y:60, w:11, z:4, face:'up', secret:{rank:'J', suit:'♣'}},
+      {t:'card', id:'Ad', rank:'A', suit:'♦', x:80, y:39, w:11, z:1, face:'up', secret:{rank:'A', suit:'♦'}},
+      {t:'card', id:'Kd', rank:'K', suit:'♦', x:84, y:46, w:11, z:2, face:'up', secret:{rank:'K', suit:'♦'}},
+      {t:'card', id:'Qd', rank:'Q', suit:'♦', x:88, y:53, w:11, z:3, face:'up', secret:{rank:'Q', suit:'♦'}},
+      {t:'card', id:'Jd', rank:'J', suit:'♦', x:92, y:60, w:11, z:4, face:'up', secret:{rank:'J', suit:'♦'}},
+      {t:'label', id:'cue', text:'Spades · Hearts · Clubs · Diamonds', x:50, y:89}
+    ]},
+  { title: "Pack for the journey", caption: "Square each column and turn it over as a unit. Each packet has an <b>ace on top</b> and a jack underneath.",
+    actions: [
+      {t:'move', id:'As', x:14, y:50, w:14, z:4},
+      {t:'move', id:'Ks', x:14, y:50, w:14, z:3},
+      {t:'move', id:'Qs', x:14, y:50, w:14, z:2},
+      {t:'move', id:'Js', x:14, y:50, w:14, z:1},
+      {t:'move', id:'Ah', x:38, y:50, w:14, z:4},
+      {t:'move', id:'Kh', x:38, y:50, w:14, z:3},
+      {t:'move', id:'Qh', x:38, y:50, w:14, z:2},
+      {t:'move', id:'Jh', x:38, y:50, w:14, z:1},
+      {t:'move', id:'Ac', x:62, y:50, w:14, z:4},
+      {t:'move', id:'Kc', x:62, y:50, w:14, z:3},
+      {t:'move', id:'Qc', x:62, y:50, w:14, z:2},
+      {t:'move', id:'Jc', x:62, y:50, w:14, z:1},
+      {t:'move', id:'Ad', x:86, y:50, w:14, z:4},
+      {t:'move', id:'Kd', x:86, y:50, w:14, z:3},
+      {t:'move', id:'Qd', x:86, y:50, w:14, z:2},
+      {t:'move', id:'Jd', x:86, y:50, w:14, z:1},
+      {t:'flip', id:'As', to:'down'},
+      {t:'flip', id:'Ks', to:'down'},
+      {t:'flip', id:'Qs', to:'down'},
+      {t:'flip', id:'Js', to:'down'},
+      {t:'flip', id:'Ah', to:'down'},
+      {t:'flip', id:'Kh', to:'down'},
+      {t:'flip', id:'Qh', to:'down'},
+      {t:'flip', id:'Jh', to:'down'},
+      {t:'flip', id:'Ac', to:'down'},
+      {t:'flip', id:'Kc', to:'down'},
+      {t:'flip', id:'Qc', to:'down'},
+      {t:'flip', id:'Jc', to:'down'},
+      {t:'flip', id:'Ad', to:'down'},
+      {t:'flip', id:'Kd', to:'down'},
+      {t:'flip', id:'Qd', to:'down'},
+      {t:'flip', id:'Jd', to:'down'},
+      {t:'label', id:'cue', text:'Four packets of four', x:50, y:89}
+    ]},
+  { title: "Join the procession", caption: "Stack the families intact. From the top, <b>A, K, Q, J</b> repeats four times.",
+    actions: [
+      {t:'move', id:'As', x:50, y:50, w:16, z:16},
+      {t:'move', id:'Ks', x:50, y:50, w:16, z:15},
+      {t:'move', id:'Qs', x:50, y:50, w:16, z:14},
+      {t:'move', id:'Js', x:50, y:50, w:16, z:13},
+      {t:'move', id:'Ah', x:50, y:50, w:16, z:12},
+      {t:'move', id:'Kh', x:50, y:50, w:16, z:11},
+      {t:'move', id:'Qh', x:50, y:50, w:16, z:10},
+      {t:'move', id:'Jh', x:50, y:50, w:16, z:9},
+      {t:'move', id:'Ac', x:50, y:50, w:16, z:8},
+      {t:'move', id:'Kc', x:50, y:50, w:16, z:7},
+      {t:'move', id:'Qc', x:50, y:50, w:16, z:6},
+      {t:'move', id:'Jc', x:50, y:50, w:16, z:5},
+      {t:'move', id:'Ad', x:50, y:50, w:16, z:4},
+      {t:'move', id:'Kd', x:50, y:50, w:16, z:3},
+      {t:'move', id:'Qd', x:50, y:50, w:16, z:2},
+      {t:'move', id:'Jd', x:50, y:50, w:16, z:1},
+      {t:'label', id:'cue', text:'One packet of sixteen', x:50, y:89}
+    ]},
+  { title: "Let them cut", caption: "The guest cuts six cards to the bottom here. Any number of <b>complete cuts</b> preserves the repeating order.",
+    actions: [
+      {t:'move', id:'As', x:29, y:50, w:14},
+      {t:'move', id:'Ks', x:29, y:50, w:14},
+      {t:'move', id:'Qs', x:29, y:50, w:14},
+      {t:'move', id:'Js', x:29, y:50, w:14},
+      {t:'move', id:'Ah', x:29, y:50, w:14},
+      {t:'move', id:'Kh', x:29, y:50, w:14},
+      {t:'move', id:'Qh', x:71, y:50, w:14},
+      {t:'move', id:'Jh', x:71, y:50, w:14},
+      {t:'move', id:'Ac', x:71, y:50, w:14},
+      {t:'move', id:'Kc', x:71, y:50, w:14},
+      {t:'move', id:'Qc', x:71, y:50, w:14},
+      {t:'move', id:'Jc', x:71, y:50, w:14},
+      {t:'move', id:'Ad', x:71, y:50, w:14},
+      {t:'move', id:'Kd', x:71, y:50, w:14},
+      {t:'move', id:'Qd', x:71, y:50, w:14},
+      {t:'move', id:'Jd', x:71, y:50, w:14},
+      {t:'move', id:'Qh', x:50, y:36, w:10, z:16},
+      {t:'move', id:'Jh', x:50, y:36, w:10, z:15},
+      {t:'move', id:'Ac', x:50, y:36, w:10, z:14},
+      {t:'move', id:'Kc', x:50, y:36, w:10, z:13},
+      {t:'move', id:'Qc', x:50, y:36, w:10, z:12},
+      {t:'move', id:'Jc', x:50, y:36, w:10, z:11},
+      {t:'move', id:'Ad', x:50, y:36, w:10, z:10},
+      {t:'move', id:'Kd', x:50, y:36, w:10, z:9},
+      {t:'move', id:'Qd', x:50, y:36, w:10, z:8},
+      {t:'move', id:'Jd', x:50, y:36, w:10, z:7},
+      {t:'move', id:'As', x:50, y:36, w:10, z:6},
+      {t:'move', id:'Ks', x:50, y:36, w:10, z:5},
+      {t:'move', id:'Qs', x:50, y:36, w:10, z:4},
+      {t:'move', id:'Js', x:50, y:36, w:10, z:3},
+      {t:'move', id:'Ah', x:50, y:36, w:10, z:2},
+      {t:'move', id:'Kh', x:50, y:36, w:10, z:1},
+      {t:'label', id:'cue', text:'Top six go underneath', x:50, y:89}
+    ]},
+  { title: "Seat the first four", caption: "Deal <b>one card to each table</b>, left to right. In Exposed view the first guests are a queen, jack, ace and king.",
+    actions: [
+      {t:'move', id:'Qh', x:14, y:61, w:12, z:1},
+      {t:'move', id:'Jh', x:38, y:61, w:12, z:1},
+      {t:'move', id:'Ac', x:62, y:61, w:12, z:1},
+      {t:'move', id:'Kc', x:86, y:61, w:12, z:1},
+      {t:'label', id:'cue', text:'One seat at each table', x:50, y:89}
+    ]},
+  { title: "Finish the seating", caption: "Start every round at the left. <b>Every fourth card</b> has the same rank, even after the cut.",
+    actions: [
+      {t:'move', id:'Qc', x:14, y:59, w:12, z:2},
+      {t:'move', id:'Jc', x:38, y:59, w:12, z:2},
+      {t:'move', id:'Ad', x:62, y:59, w:12, z:2},
+      {t:'move', id:'Kd', x:86, y:56, w:12, z:2},
+      {t:'move', id:'Kd', x:86, y:59},
+      {t:'move', id:'Qd', x:14, y:57, w:12, z:3},
+      {t:'move', id:'Jd', x:38, y:57, w:12, z:3},
+      {t:'move', id:'As', x:62, y:57, w:12, z:3},
+      {t:'move', id:'Ks', x:86, y:54, w:12, z:3},
+      {t:'move', id:'Ks', x:86, y:57},
+      {t:'move', id:'Qs', x:14, y:55, w:12, z:4},
+      {t:'move', id:'Js', x:38, y:55, w:12, z:4},
+      {t:'move', id:'Ah', x:62, y:55, w:12, z:4},
+      {t:'move', id:'Kh', x:86, y:55, w:12, z:4},
+      {t:'label', id:'cue', text:'Four tables, four guests each', x:50, y:89}
+    ]},
+  { title: "Open three tables", caption: "Show the first three tables. In this deal the <b>queens, jacks and aces</b> have each found their own table.",
+    actions: [
+      {t:'move', id:'Qh', x:8, y:39, w:11, z:1},
+      {t:'move', id:'Jh', x:32, y:39, w:11, z:1},
+      {t:'move', id:'Ac', x:56, y:39, w:11, z:1},
+      {t:'move', id:'Qc', x:12, y:46, w:11, z:2},
+      {t:'move', id:'Jc', x:36, y:46, w:11, z:2},
+      {t:'move', id:'Ad', x:60, y:46, w:11, z:2},
+      {t:'move', id:'Qd', x:16, y:53, w:11, z:3},
+      {t:'move', id:'Jd', x:40, y:53, w:11, z:3},
+      {t:'move', id:'As', x:64, y:53, w:11, z:3},
+      {t:'move', id:'Qs', x:20, y:60, w:11, z:4},
+      {t:'move', id:'Js', x:44, y:60, w:11, z:4},
+      {t:'move', id:'Ah', x:68, y:60, w:11, z:4},
+      {t:'flip', id:'Qh', to:'up'},
+      {t:'flip', id:'Jh', to:'up'},
+      {t:'flip', id:'Ac', to:'up'},
+      {t:'flip', id:'Qc', to:'up'},
+      {t:'flip', id:'Jc', to:'up'},
+      {t:'flip', id:'Ad', to:'up'},
+      {t:'flip', id:'Qd', to:'up'},
+      {t:'flip', id:'Jd', to:'up'},
+      {t:'flip', id:'As', to:'up'},
+      {t:'flip', id:'Qs', to:'up'},
+      {t:'flip', id:'Js', to:'up'},
+      {t:'flip', id:'Ah', to:'up'},
+      {t:'move', id:'Kc', x:86, y:50, w:13},
+      {t:'move', id:'Kd', x:86, y:50, w:13},
+      {t:'move', id:'Ks', x:86, y:50, w:13},
+      {t:'move', id:'Kh', x:86, y:50, w:13},
+      {t:'label', id:'cue', text:'Queens · Jacks · Aces', x:50, y:89}
+    ]},
+  { title: "Raise a toast", caption: "Let your guest name the missing rank and turn over the last pile. <b>All four kings</b> have come to dinner together.",
+    climax: true,
+    actions: [
+      {t:'move', id:'Kc', x:80, y:39, w:11, z:1},
+      {t:'move', id:'Kd', x:84, y:46, w:11, z:2},
+      {t:'move', id:'Ks', x:88, y:53, w:11, z:3},
+      {t:'move', id:'Kh', x:92, y:60, w:11, z:4},
+      {t:'flip', id:'Kc', to:'up'},
+      {t:'flip', id:'Kd', to:'up'},
+      {t:'flip', id:'Ks', to:'up'},
+      {t:'flip', id:'Kh', to:'up'},
+      {t:'hi', id:'Kc', on:true},
+      {t:'hi', id:'Kd', on:true},
+      {t:'hi', id:'Ks', on:true},
+      {t:'hi', id:'Kh', on:true},
+      {t:'label', id:'cue', text:'Four kings at one table', x:50, y:89}
+    ]}
+], check: {
+  question: "A complete cut leaves a jack on top. Who sits at the first table after four rounds?",
+  choices: ["All four jacks", "One card of each rank", "All four aces"],
+  why: "The jack starts the new cycle. Cards 1, 5, 9 and 13 all land at the first table, one jack from each kingdom."
+}};
+
 window.mountAnimPlayer=function(root){
   if(!root) return null;
   if(root._player) return root._player;

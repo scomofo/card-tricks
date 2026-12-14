@@ -49,7 +49,10 @@
     byId('completeLesson').querySelector('span').textContent = learned ? 'Learned' : 'Mark as learned';
     pressed(byId('saveLesson'), article.querySelector('.bm-btn').classList.contains('bookmarked'));
   }
-  document.addEventListener('lessonstatechange', syncState);
+  document.addEventListener('lessonstatechange', () => {
+    syncState();
+    if (!byId('trickSet').hidden) showSet();
+  });
   byId('completeLesson').onclick = () => article.querySelector('.learned input').click();
   byId('saveLesson').onclick = () => article.querySelector('.bm-btn').click();
 
@@ -245,22 +248,51 @@
   function usesFrames() {
     return !!article.querySelector('[data-reference="frames"]');
   }
+  function still(id, index, view) {
+    const holder = document.createElement('div');
+    holder.className = 'animplayer noanim';
+    holder.dataset.anim = id;
+    const frame = window.mountAnimPlayer(holder);
+    frame.setView(view);
+    frame.goto(index);
+    dealPips(frame.stage);
+    return holder;
+  }
   function buildFrames() {
     const panel = byId('photos');
     if (panel.childElementCount) return;
     player.anim.steps.forEach((step, i) => {
-      const figure = document.createElement('figure'), holder = document.createElement('div');
-      holder.className = 'animplayer noanim';
-      holder.dataset.anim = article.id;
-      const frame = window.mountAnimPlayer(holder);
-      frame.setView('exposed');
-      frame.goto(i);
-      dealPips(frame.stage);
+      const figure = document.createElement('figure');
+      const holder = still(article.id, i, 'exposed');
       const caption = document.createElement('figcaption');
       caption.innerHTML = (i+1) + '. ' + step.caption;
       figure.append(holder, caption);
       panel.append(figure);
     });
+  }
+  // Use the same cards and order as the lesson. A preview never runs a timer.
+  function showSet() {
+    const list = byId('setList');
+    if (!list.childElementCount) {
+      for (const art of byId('self-workers').querySelectorAll('article.trick')) {
+        const {cards, preview} = art.querySelector('.meta').dataset;
+        const li = document.createElement('li'), link = document.createElement('a');
+        link.href = '#' + art.id;
+        const detail = document.createElement('small');
+        detail.textContent = 'Lesson ' + art.id.slice(1) + '  ·  ' + cards + ' cards';
+        const heading = document.createElement('h2');
+        heading.textContent = title(art);
+        const summary = document.createElement('p');
+        summary.textContent = art.querySelector('.lede').textContent;
+        link.append(still(art.id, Number(preview) - 1, 'audience'), detail, heading, summary);
+        li.append(link);
+        list.append(li);
+      }
+    }
+    for (const link of list.querySelectorAll('a')) {
+      const learned = byId(link.hash.slice(1)).querySelector('.learned input').checked;
+      link.classList.toggle('done', learned);
+    }
   }
   function selectPane(name) {
     for (const button of paneButtons) {
@@ -340,9 +372,14 @@
     renderCheck(ANIMS[art.id].check);
     for (const [id, offset] of [['prevLesson', -1], ['nextLesson', 1]]) {
       const link = byId(id), adjacent = byId(lessonIds[index + offset]);
-      link.href = adjacent ? '#' + adjacent.id : '#library';
-      link.querySelector('span').textContent = adjacent ?
-        (offset < 0 ? 'Previous' : 'Next') + ' · ' + title(adjacent) : 'Lesson library';
+      const label = link.querySelector('span');
+      if (adjacent) {
+        link.href = '#' + adjacent.id;
+        label.textContent = (offset < 0 ? 'Previous' : 'Next') + ' · ' + title(adjacent);
+      } else {
+        link.href = offset > 0 ? '#self-working' : '#library';
+        label.textContent = offset > 0 ? 'Ten self-working tricks' : 'Lesson library';
+      }
     }
     document.querySelectorAll('.return').forEach(link => link.href = '#' + art.id);
   }
@@ -354,11 +391,17 @@
     if (boardZoom.open) boardZoom.close();
     const hash = location.hash.slice(1);
     const library = hash === 'library';
+    const set = hash === 'self-working';
+    byId('trickSet').hidden = !set;
     const resource = byId(hash)?.closest('#resources');
     byId('library').hidden = !library;
     byId('resources').hidden = !resource;
-    byId('reader').hidden = library || !!resource;
-    if (library || resource) {
+    byId('reader').hidden = set || library || !!resource;
+    if (set) {
+      player?.pause();
+      showSet();
+      document.title = byId('setHeading').textContent + ' · Sleight School';
+    } else if (library || resource) {
       player?.pause();
       document.title = (library ? 'Lesson library' : 'Practice') + ' · Sleight School';
     } else {
