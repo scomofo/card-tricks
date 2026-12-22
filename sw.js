@@ -1,7 +1,7 @@
-const CACHE = 'sleight-school-v6';
+const CACHE = 'sleight-school-v7';
 const ASSETS = [
   './', './index.html', './styles.css', './lessons.css', './anims.js',
-  './checks.js', './app.js', './board-guides.js', './lessons.js', './manifest.json',
+  './checks.js', './syllabus.js', './app.js', './board-guides.js', './lessons.js', './manifest.json',
   './assets/back.svg', './assets/grain.svg', './assets/hand.svg', './assets/icon.svg',
   './assets/Inter.woff2', './assets/Fraunces.woff2', './assets/Caveat.woff2',
 ];

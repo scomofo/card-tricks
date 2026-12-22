@@ -51,7 +51,7 @@
 
 <main id="reader" class="shell" hidden>
   <div class="breadcrumbs">
-    <a href="#library"><i data-icon="grid"></i>All lessons</a><i data-icon="next"></i>
+    <a id="lessonHome" href="#library"><i data-icon="grid"></i>All lessons</a><i data-icon="next"></i>
     <button id="categoryLink"></button><i data-icon="next"></i><span id="lessonNumber"></span>
   </div>
   <div class="lesson-heading">
@@ -192,7 +192,7 @@
   <a class="return" href="#t1">Back to lesson</a>
 <section class="onboard" id="start-here-path">
   <h2>Start here if you&rsquo;re brand new</h2>
-  <p>A ten-card path from first principles to a workable self-worker. Check them off as you go.</p>
+  <p>Start with the grip and follow these ten lessons in order. Choose Next in each lesson, or select Beginner path in Practice Studio.</p>
   <ol>
     <li><a href="#t206">Mechanic&rsquo;s Grip</a> — how to hold the deck</li>
     <li><a href="#t195">Overhand Shuffle (Basic)</a></li>
@@ -202,7 +202,7 @@
     <li><a href="#t5">False Cut</a></li>
     <li><a href="#t160">Cut-Deeper Force</a></li>
     <li><a href="#t203">Simple Key-Card Location</a></li>
-    <li><a href="#t10">The 21 Card Trick</a> (or your favorite self-worker)</li>
+    <li><a href="#t10">21-Card Trick</a></li>
     <li><a href="#t215">Cardistry Practice Loop</a> — how to practice anything</li>
   </ol>
 </section>
@@ -211,9 +211,9 @@
   <h2 class="sec">Challenge decks<span class="n">Filtered study sets — click to focus the list.</span></h2>
   <div class="rule"></div>
   <div class="challenges">
-    <button type="button" class="challenge-card" data-challenge="beginner-path"><h3>Week 1 foundations</h3><p>Beginner-path grips, shuffles, key card, and a simple force.</p></button>
-    <button type="button" class="challenge-card" data-challenge="self-worker"><h3>Self-workers only</h3><p>Method-first tricks with minimal sleight load.</p></button>
-    <button type="button" class="challenge-card" data-challenge="cardistry-foundations"><h3>Cardistry foundations</h3><p>Grips, fans, waterfall, scissor — no OHS deep-dive.</p></button>
+    <button type="button" class="challenge-card" data-challenge="beginner"><h3>Beginner practice pool</h3><p>Explore all beginner lessons and revisit moves from the ten-lesson path.</p></button>
+    <button type="button" class="challenge-card" data-challenge="self-worker"><h3>Self-workers only</h3><p>Practise tricks that rely on the setup, a count or a simple rule.</p></button>
+    <button type="button" class="challenge-card" data-challenge="cardistry-foundations"><h3>Cardistry foundations</h3><p>Practise grips, spreads, fans and basic cuts before the advanced flourishes.</p></button>
     <button type="button" class="challenge-card" data-challenge="ohs"><h3>One-hand spring lab</h3><p>Full OHS mechanics path from grip map to performance.</p></button>
     <button type="button" class="challenge-card" data-challenge="force"><h3>Forces lab</h3><p>Every tagged force in the syllabus.</p></button>
     <button type="button" class="challenge-card" data-challenge="shuffle"><h3>Shuffle lab</h3><p>True and false shuffles tagged in the deck.</p></button>
@@ -7323,6 +7323,8 @@
         <option value="all">All 250 lessons</option>
         <option value="unlearned">Unlearned Tricks Only</option>
         <option value="bookmarked">Bookmarked Tricks Only</option>
+        <option value="start-here-path">Beginner path</option>
+        <option value="five-minute-set">Five-minute set</option>
         <option value="self-workers">Ten self-working tricks</option>
         <option value="foundations">Foundations Only</option>
         <option value="moves">Moves Only</option>
@@ -7448,6 +7450,7 @@
 
 <script src="anims.js"></script>
 <script src="checks.js"></script>
+<script src="syllabus.js"></script>
 <script src="app.js"></script>
 <script src="board-guides.js"></script>
 <script src="lessons.js"></script>
