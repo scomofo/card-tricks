@@ -198,3 +198,27 @@ ANIMS.t120.check = {
   choices: ['Two', 'Four', 'One'],
   why: 'Three cards remain in the left hand. Buckle the bottom one and take the two above it together on “three”. The last single goes on “four”.'
 };
+
+ANIMS.t59.check = {
+  question: "They choose 19. How many cards go back onto the deck before the peek?",
+  choices: ["Nine", "Ten", "One"],
+  why: "The digits add to ten. Move the first nine cards one by one and leave the tenth on the pile for the peek."
+};
+
+ANIMS.t74.check = {
+  question: "Which pile do you work last?",
+  choices: ["The one cut first, on the far right", "The smallest pile", "The leftmost pile"],
+  why: "Three cards must land on the aces before you move those three underneath and deal the aces."
+};
+
+ANIMS.t83.check = {
+  question: "Which cards go to the bottom when you cut?",
+  choices: ["The injog and all cards above it", "Only the cards above the injog", "The four cards below the injog"],
+  why: "The injog sits directly on top of the ace. Lift it with the cards above it to uncover the ace."
+};
+
+ANIMS.t173.check = {
+  question: "How many cards stay undealt after you find all four matches?",
+  choices: ["Eight", "Twelve", "Four"],
+  why: "Four predictions leave 48 cards. Four groups of ten use 40, leaving eight."
+};

@@ -68,8 +68,8 @@ aspect ratio on phones. Card width `w` defaults to 9.5% of stage width.
 | `fan` | `x, y, count\|cards, spread?, startDeg?, radius?, w?, face?, prefix?` | arc of cards; `cards:[{id?,rank,suit,face}]` |
 | `spread` | `x, y, count\|cards, dx?, dy?, w?, face?, prefix?, stagger?` | row of cards |
 | `hand` | `id?, x, y, side?, emoji?, on?` | hand glyph; `on:false` hides |
-| `move` | `id, x, y, z?, w?, deg?, scale?` | animate element to a new position |
-| `flip` | `id, to:'up'\|'down'` | turn a card over |
+| `move` | `id, x, y, z?, w?, deg?, scale?, afterMs?` | animate element to a new position |
+| `flip` | `id, to:'up'\|'down', afterMs?` | turn a card over |
 | `hi` | `id, on` | gold highlight |
 | `scale` | `id, s` | explicit scale |
 | `rot` | `id, deg` | rotate |
@@ -78,6 +78,14 @@ aspect ratio on phones. Card width `w` defaults to 9.5% of stage width.
 | `note` | `id, text, x, y` | cream note box (updates in place by id) |
 | `unnote` | `id` | hide a note |
 | `remove` | `id` | remove an element |
+
+**Spacing moves and flips.** To deal one card at a time or leave a pause
+for a prediction, set `afterMs` on a `move` or `flip` to start a new beat
+that many milliseconds after the previous beat starts. The first beat starts
+immediately. For example, t250 deals its first card, then moves each of
+the next three with `afterMs:550`. Times scale with playback speed. Keep
+the full sequence within the step's playback time. Seeking past the step,
+rendering a reference frame and reduced motion all skip the delays.
 
 ### Pilot extensions (the teaching layer)
 
