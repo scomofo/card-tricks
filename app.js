@@ -1,92 +1,3 @@
-(function(){
-  // scroll progress
-  var bar = document.getElementById('progress');
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-  }
-  document.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-  // reveal on scroll
-  var els = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, {threshold: 0.08});
-    els.forEach(function(el){ io.observe(el); });
-  } else {
-    els.forEach(function(el){ el.classList.add('visible'); });
-  }
-})();
-(function(){
-
-"use strict";
-
-var KEY='sleight-school-learned', learned=[];
-
-try{ learned=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ learned=[]; }
-
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(learned)); }catch(e){} }
-
-function refresh(){
-
-  var boxes=document.querySelectorAll('.learned input');
-
-  boxes.forEach(function(b){ b.checked=learned.indexOf(b.getAttribute('data-trick'))>=0; });
-
-  document.querySelectorAll('nav.toc ol a').forEach(function(a){
-
-    var id=a.getAttribute('href').slice(1);
-
-    a.classList.toggle('done', learned.indexOf(id)>=0);
-
-  });
-
-  var n=learned.length, total=boxes.length;
-  var pfill=document.getElementById('pfill');
-  var ptext=document.getElementById('ptext');
-  if(pfill){
-    pfill.style.width=(total? (100*n/total):0)+'%';
-    pfill.classList.toggle('complete', total>0 && n>=total);
-  }
-  if(ptext){
-    ptext.textContent=n+' of '+total+' learned';
-    ptext.classList.toggle('complete', total>0 && n>=total);
-  }
-
-}
-
-document.querySelectorAll('.learned input').forEach(function(b){
-
-  b.addEventListener('change', function(){
-
-    var id=b.getAttribute('data-trick'), ix=learned.indexOf(id);
-
-    if(b.checked && ix<0) learned.push(id);
-
-    if(!b.checked && ix>=0) learned.splice(ix,1);
-
-    save(); refresh();
-
-  });
-
-});
-
-document.getElementById('surpriseBtn').addEventListener('click', function(){
-
-  var arts=document.querySelectorAll('article.trick');
-
-  var pick=arts[Math.floor(Math.random()*arts.length)];
-
-  pick.scrollIntoView({behavior:'smooth', block:'start'});
-
-  pick.classList.remove('reveal');
-
-});
-
 document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
 
 
@@ -102,10 +13,23 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   var KEY_NOTES = 'sleight-school-notes';
   var KEY_ACTS = 'sleight-school-acts';
 
-  var learned = [], bookmarks = [], notes = {}, acts = [];
+  // The Studio checkbox reflects the current lesson. Only article checkboxes count.
+  var lessonBoxes = document.querySelectorAll('article.trick .learned input[data-trick]');
+  var lessonIds = new Set(Array.from(lessonBoxes, function(box){ return box.dataset.trick; }));
+  function readLessonIds(key) {
+    var saved;
+    try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e){ return []; }
+    if (!Array.isArray(saved)) return [];
+    // Earlier versions saved null when the Studio checkbox changed.
+    var ids = Array.from(new Set(saved.filter(function(id){ return lessonIds.has(id); })));
+    if (ids.length !== saved.length) {
+      try { localStorage.setItem(key, JSON.stringify(ids)); } catch(e){}
+    }
+    return ids;
+  }
 
-  try { learned = JSON.parse(localStorage.getItem(KEY_LEARNED) || '[]'); } catch(e){ learned = []; }
-  try { bookmarks = JSON.parse(localStorage.getItem(KEY_BOOKMARKS) || '[]'); } catch(e){ bookmarks = []; }
+  var learned = readLessonIds(KEY_LEARNED), bookmarks = readLessonIds(KEY_BOOKMARKS);
+  var notes = {}, acts = [];
   try { notes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}'); } catch(e){ notes = {}; }
   try { acts = JSON.parse(localStorage.getItem(KEY_ACTS) || '[]'); } catch(e){ acts = []; }
 
@@ -120,8 +44,53 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
   function saveLearned(){ try{ localStorage.setItem(KEY_LEARNED, JSON.stringify(learned)); }catch(e){} }
   function saveBookmarks(){ try{ localStorage.setItem(KEY_BOOKMARKS, JSON.stringify(bookmarks)); }catch(e){} }
-  function saveNotes(){ try{ localStorage.setItem(KEY_NOTES, JSON.stringify(notes)); }catch(e){} }
+  function saveNotes(){
+    try { localStorage.setItem(KEY_NOTES, JSON.stringify(notes)); return true; }
+    catch(e){ return false; }
+  }
   function saveActs(){ try{ localStorage.setItem(KEY_ACTS, JSON.stringify(acts)); }catch(e){} }
+
+  function refresh() {
+    lessonBoxes.forEach(function(box){ box.checked = learned.includes(box.dataset.trick); });
+    document.querySelectorAll('nav.toc ol a[href^="#"], #start-here-path a').forEach(function(a){
+      a.classList.toggle('done', learned.includes(a.hash.slice(1)));
+    });
+    var total = lessonIds.size, n = learned.length;
+    var fill = getEl('pfill'), text = getEl('ptext');
+    if (fill) {
+      fill.style.width = (total ? 100 * n / total : 0) + '%';
+      fill.classList.toggle('complete', total > 0 && n === total);
+    }
+    if (text) {
+      text.textContent = n + ' of ' + total + ' learned';
+      text.classList.toggle('complete', total > 0 && n === total);
+    }
+  }
+
+  function notifyLessonChange(id, changedDeck) {
+    if (getEl('studioDeckSelect').value === changedDeck) {
+      resumeStudioDeck();
+    } else if (currentStudioDeck[currentStudioIndex]?.id === id) {
+      refreshStudioState(id);
+    }
+    document.dispatchEvent(new CustomEvent('lessonstatechange', {
+      detail: { id: id, learned: learned.includes(id), bookmarked: bookmarks.includes(id) }
+    }));
+  }
+
+  function setLearned(id, checked) {
+    var ix = learned.indexOf(id);
+    if (checked && ix < 0) learned.push(id);
+    if (!checked && ix >= 0) learned.splice(ix, 1);
+    saveLearned();
+    refresh();
+    if (statusFilter && ['learned', 'unlearned'].includes(statusFilter.value)) applyFilters();
+    notifyLessonChange(id, 'unlearned');
+  }
+
+  lessonBoxes.forEach(function(box){
+    box.addEventListener('change', function(){ setLearned(box.dataset.trick, box.checked); });
+  });
 
   // Map category for each trick article
   function getTrickCategory(art) {
@@ -146,123 +115,152 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     return h3 ? h3.textContent.trim() : '';
   }
 
-  // --- Filter Engine ---
-  var searchInput = getEl('searchInput');
-  var clearSearchBtn = getEl('clearSearchBtn');
-  var diffFilter = getEl('diffFilter');
-  var catFilter = getEl('catFilter');
-  var statusFilter = getEl('statusFilter');
-  var sortBy = getEl('sortBy');
-  var filterCount = getEl('filterCount');
-  var resetFiltersBtn = getEl('resetFiltersBtn');
-
-  function applyFilters() {
-    var query = ((getEl('searchInput') && getEl('searchInput').value) || '').toLowerCase().trim();
-    var diff = getEl('diffFilter') ? getEl('diffFilter').value : 'all';
-    var cat = getEl('catFilter') ? getEl('catFilter').value : 'all';
-    var status = getEl('statusFilter') ? getEl('statusFilter').value : 'all';
-    var sort = getEl('sortBy') ? getEl('sortBy').value : 'default';
-
-    if (getEl('clearSearchBtn')) getEl('clearSearchBtn').classList.toggle('visible', query.length > 0);
-
-    var articles = Array.from(document.querySelectorAll('article.trick'));
-    var visibleCount = 0;
-
-    articles.forEach(function(art){
-      var id = art.id;
-      var title = getTrickTitle(art).toLowerCase();
-      var lede = (art.querySelector('.lede')?.textContent || '').toLowerCase();
-      var stepsText = (art.querySelector('.steps')?.textContent || '').toLowerCase();
-      var noteText = (notes[id] || '').toLowerCase();
-      var trickCat = getTrickCategory(art);
-      var trickDiff = getTrickDifficulty(art);
-      var isLearned = learned.indexOf(id) >= 0;
-      var isBm = bookmarks.indexOf(id) >= 0;
-      var hasNote = !!notes[id];
-
-      var matchSearch = !query || title.includes(query) || lede.includes(query) || stepsText.includes(query) || noteText.includes(query);
-      var matchDiff = (diff === 'all') || (trickDiff === diff);
-      var matchCat = (cat === 'all') || (trickCat.toLowerCase().includes(cat.toLowerCase()));
-
-      var matchStatus = true;
-      if (status === 'learned') matchStatus = isLearned;
-      if (status === 'unlearned') matchStatus = !isLearned;
-      if (status === 'bookmarked') matchStatus = isBm;
-      if (status === 'hasNotes') matchStatus = hasNote;
-
-      var visible = matchSearch && matchDiff && matchCat && matchStatus;
-      art.style.display = visible ? '' : 'none';
-      if (visible) visibleCount++;
-    });
-
-    if (getEl('filterCount')) getEl('filterCount').textContent = 'Showing ' + visibleCount + ' of ' + articles.length + ' tricks';
-
-    if (sort !== 'default') {
-      var container = articles[0]?.parentNode;
-      if (container) {
-        var sorted = articles.slice().sort(function(a,b){
-          if (sort === 'title') {
-            return getTrickTitle(a).localeCompare(getTrickTitle(b));
-          } else if (sort === 'difficulty') {
-            var diffWeight = { easy: 1, med: 2, hard: 3 };
-            return diffWeight[getTrickDifficulty(a)] - diffWeight[getTrickDifficulty(b)];
-          }
-          return 0;
-        });
-        sorted.forEach(function(a){ container.appendChild(a); });
-      }
-    }
+  // Filter the index, leaving the lesson articles in their original chapters.
+  const diffFilter = getEl('diffFilter'), catFilter = getEl('catFilter');
+  const statusFilter = getEl('statusFilter'), sortBy = getEl('sortBy');
+  const searchInput = getEl('searchInput'), catalog = document.querySelector('nav.toc ol');
+  const library = Array.from(document.querySelectorAll('article.trick'), art => {
+    const category = getTrickCategory(art);
+    const title = getTrickTitle(art);
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + art.id;
+    link.textContent = title;
+    const chapter = document.createElement('small');
+    chapter.textContent = art.id.slice(1).padStart(2, '0') + '  ·  ' + category;
+    link.prepend(chapter);
+    item.append(link);
+    const text = [title, art.querySelector('.lede')?.textContent,
+      art.querySelector('.steps')?.textContent].join(' ').toLowerCase();
+    return {art, item, title, category, text, difficulty: getTrickDifficulty(art)};
+  }).sort((a,b) => a.art.id.slice(1) - b.art.id.slice(1));
+  for (const name of new Set(library.map(entry => entry.category))) {
+    catFilter.add(new Option(name, name));
   }
 
-  if (getEl('searchInput')) getEl('searchInput').addEventListener('input', applyFilters);
-  if (getEl('clearSearchBtn')) getEl('clearSearchBtn').addEventListener('click', function(){ getEl('searchInput').value = ''; applyFilters(); });
-  if (getEl('diffFilter')) getEl('diffFilter').addEventListener('change', applyFilters);
-  if (getEl('catFilter')) getEl('catFilter').addEventListener('change', applyFilters);
-  if (getEl('statusFilter')) getEl('statusFilter').addEventListener('change', applyFilters);
-  if (getEl('sortBy')) getEl('sortBy').addEventListener('change', applyFilters);
-  if (getEl('resetFiltersBtn')) getEl('resetFiltersBtn').addEventListener('click', function(){
-    if (getEl('searchInput')) getEl('searchInput').value = '';
-    if (getEl('diffFilter')) getEl('diffFilter').value = 'all';
-    if (getEl('catFilter')) getEl('catFilter').value = 'all';
-    if (getEl('statusFilter')) getEl('statusFilter').value = 'all';
-    if (getEl('sortBy')) getEl('sortBy').value = 'default';
+  let studySet = null, setName = '';
+  function applyFilters() {
+    const query = searchInput.value.trim().toLowerCase();
+    getEl('clearSearchBtn').classList.toggle('visible', !!query);
+    let count = 0;
+    const sorted = library.slice();
+    if (sortBy.value === 'title') sorted.sort((a,b) => a.title.localeCompare(b.title));
+    if (sortBy.value === 'difficulty') {
+      const weights = {easy: 1, med: 2, hard: 3};
+      sorted.sort((a,b) => weights[a.difficulty] - weights[b.difficulty]);
+    }
+    for (const {item, art, category, text, difficulty} of sorted) {
+      const id = art.id;
+      const status = { all: true, learned: learned.includes(id), unlearned: !learned.includes(id),
+        bookmarked: bookmarks.includes(id), hasNotes: !!notes[id] };
+      item.hidden = !status[statusFilter.value] || (studySet && !studySet.has(art)) ||
+        (catFilter.value !== 'all' && category !== catFilter.value) ||
+        (diffFilter.value !== 'all' && difficulty !== diffFilter.value) ||
+        !(text.includes(query) || (notes[id] || '').toLowerCase().includes(query));
+      if (!item.hidden) count++;
+    }
+    catalog.replaceChildren(...sorted.map(entry => entry.item));
+    getEl('filterCount').textContent = (setName ? setName + ' · ' : '') +
+      'Showing ' + count + ' of ' + library.length + ' lessons';
+  }
+  function resetFilters(set = null, name = '') {
+    studySet = set;
+    setName = name;
+    searchInput.value = '';
+    [diffFilter, catFilter, statusFilter, sortBy].forEach(select => select.selectedIndex = 0);
     applyFilters();
+  }
+  getEl('filterBar').addEventListener('input', applyFilters);
+  getEl('resetFiltersBtn').onclick = () => resetFilters();
+  getEl('clearSearchBtn').onclick = () => { searchInput.value = ''; applyFilters(); searchInput.focus(); };
+  getEl('categoryLink').onclick = () => {
+    if (getEl('self-workers').contains(getEl(location.hash.slice(1)))) {
+      location.hash = 'self-working';
+      return;
+    }
+    resetFilters();
+    catFilter.value = getEl('categoryLink').textContent;
+    applyFilters();
+    location.hash = 'library';
+  };
+  getEl('dailyDrill').onclick = () => {
+    let pool = library.filter(entry => !learned.includes(entry.art.id));
+    if (!pool.length) pool = library.slice();
+    const pick = new Set();
+    while (pick.size < 5 && pool.length) {
+      pick.add(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].art);
+    }
+    resetFilters(pick, "Today's 5");
+  };
+  document.querySelectorAll('[data-challenge]').forEach(button => {
+    button.onclick = () => {
+      const tag = button.dataset.challenge;
+      const matches = library.map(entry => entry.art).filter(art => {
+        const tags = art.dataset.tags.split(' ');
+        return tag === 'cardistry-foundations' ?
+          tags.includes('cardistry') && !tags.includes('ohs') : tags.includes(tag);
+      });
+      resetFilters(new Set(matches), button.querySelector('h3').textContent);
+      location.hash = 'library';
+    };
   });
+  getEl('surpriseBtn').onclick = () => {
+    const choices = library.filter(entry => !entry.item.hidden);
+    const pool = choices.length ? choices : library;
+    location.hash = pool[Math.floor(Math.random() * pool.length)].art.id;
+  };
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#library') applyFilters();
+  });
+  applyFilters();
 
   // --- Bookmark and Notes UI Handlers ---
-  function refreshTricksUI() {
+  function showBookmark(button, marked) {
+    if (!button) return;
+    button.classList.toggle('bookmarked', marked);
+    button.setAttribute('aria-pressed', String(marked));
+  }
+
+  function toggleBookmark(id) {
+    var ix = bookmarks.indexOf(id);
+    if (ix >= 0) bookmarks.splice(ix, 1);
+    else bookmarks.push(id);
+    saveBookmarks();
+    showBookmark(getEl(id).querySelector('.bm-btn'), ix < 0);
+    if (statusFilter && statusFilter.value === 'bookmarked') applyFilters();
+    notifyLessonChange(id, 'bookmarked');
+  }
+
+  function setupTricksUI() {
+    var notesTemplate = document.querySelector('article.trick .trick-notes-panel');
     document.querySelectorAll('article.trick').forEach(function(art){
       var id = art.id;
+      showBookmark(art.querySelector('.bm-btn'), bookmarks.includes(id));
 
-      var bmBtn = art.querySelector('.bm-btn');
-      if (bmBtn) {
-        var isBm = bookmarks.indexOf(id) >= 0;
-        bmBtn.classList.toggle('bookmarked', isBm);
-      }
-
+      // Later lessons shipped with a Notes button but no editor.
       var notesBtn = art.querySelector('.notes-toggle-btn');
-      if (notesBtn) {
-        var hasN = !!notes[id];
-        notesBtn.classList.toggle('has-notes', hasN);
+      if (!notesBtn || !notesTemplate) return;
+      var panel = art.querySelector('.trick-notes-panel');
+      if (!panel) {
+        panel = notesTemplate.cloneNode(true);
+        panel.id = 'notespanel-' + id;
+        panel.querySelector('.notes-status').id = 'notestatus-' + id;
+        art.appendChild(panel);
       }
-
-      var textarea = art.querySelector('.trick-notes-input');
-      if (textarea && textarea.value !== (notes[id] || '')) {
-        textarea.value = notes[id] || '';
-      }
+      var textarea = panel.querySelector('.trick-notes-input');
+      textarea.dataset.trick = id;
+      textarea.value = notes[id] || '';
+      textarea.setAttribute('aria-label', 'Practice notes for ' + getTrickTitle(art));
+      notesBtn.classList.toggle('has-notes', !!notes[id]);
+      notesBtn.setAttribute('aria-controls', panel.id);
+      notesBtn.setAttribute('aria-expanded', 'false');
     });
   }
 
   document.addEventListener('click', function(e){
     var bmBtn = e.target.closest('.bm-btn');
     if (bmBtn && bmBtn.getAttribute('data-trick')) {
-      var id = bmBtn.getAttribute('data-trick');
-      var ix = bookmarks.indexOf(id);
-      if (ix >= 0) bookmarks.splice(ix, 1);
-      else bookmarks.push(id);
-      saveBookmarks();
-      refreshTricksUI();
-      applyFilters();
+      toggleBookmark(bmBtn.dataset.trick);
       return;
     }
 
@@ -271,7 +269,10 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
       var id = notesBtn.getAttribute('data-trick');
       var panel = getEl('notespanel-' + id);
       if (panel) {
-        panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
+        var open = panel.style.display === 'none';
+        panel.style.display = open ? 'block' : 'none';
+        notesBtn.setAttribute('aria-expanded', String(open));
+        if (open) panel.querySelector('textarea').focus();
       }
       return;
     }
@@ -280,61 +281,86 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   document.addEventListener('input', function(e){
     if (e.target.classList.contains('trick-notes-input')) {
       var id = e.target.getAttribute('data-trick');
-      var val = e.target.value.trim();
+      var val = e.target.value;
       if (val) notes[id] = val;
       else delete notes[id];
-      saveNotes();
-
+      var saved = saveNotes();
       var status = getEl('notestatus-' + id);
-      if (status) {
-        status.textContent = 'Saving...';
-        setTimeout(function(){ status.textContent = 'Saved'; }, 400);
-      }
-      refreshTricksUI();
+      if (status) status.textContent = saved ? 'Saved' : 'Unable to save';
+      var notesBtn = getEl(id)?.querySelector('.notes-toggle-btn');
+      if (notesBtn) notesBtn.classList.toggle('has-notes', !!val);
     }
   });
 
   // --- Modals Controller ---
-  function setupModal(modalId, openBtns, closeId) {
-    document.addEventListener('click', function(e){
-      var modal = getEl(modalId);
-      if (!modal) return;
-
-      openBtns.forEach(function(btnId){
-        if (e.target.closest('#' + btnId)) {
-          modal.classList.add('open');
-        }
-      });
-
-      if (e.target.closest('#' + closeId)) {
-        modal.classList.remove('open');
-      }
-
-      if (e.target === modal) {
-        modal.classList.remove('open');
-      }
-    });
+  function setPageInert(value) {
+    document.querySelectorAll('#masthead, #reader, .wrap.shell').forEach(el => el.inert = value);
   }
 
-  setupModal('practiceStudioModal', ['openStudioBtn', 'fabStudioBtn'], 'closeStudioBtn');
-  setupModal('webcamMirrorModal', ['openMirrorBtn', 'fabMirrorBtn'], 'closeMirrorBtn');
-  setupModal('actBuilderModal', ['openActBuilderBtn', 'fabActBtn'], 'closeActBtn');
+  function setupModal(modalId, openId, closeId, onClose, onOpen) {
+    var modal = getEl(modalId);
+    function close() {
+      modal.classList.remove('open');
+      setPageInert(false);
+      if (onClose) onClose();
+      const trigger = getEl(openId);
+      (trigger.closest('details')?.querySelector('summary') || trigger).focus({preventScroll:true});
+    }
 
-  if (getEl('fabTopBtn')) getEl('fabTopBtn').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.addEventListener('click', function(e){
+      if (!modal) return;
+
+      if (e.target.closest('#' + openId)) {
+        modal.classList.add('open');
+        setPageInert(true);
+        if (onOpen) onOpen();
+        getEl(closeId).focus();
+      }
+
+      if (e.target.closest('#' + closeId) || e.target === modal) close();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      if (modal?.classList.contains('open')) close();
+    });
+    return close;
+  }
+
+  var closeStudio = setupModal('practiceStudioModal', 'openStudioBtn',
+    'closeStudioBtn', stopStudio, resumeStudioDeck);
+  setupModal('webcamMirrorModal', 'openMirrorBtn', 'closeMirrorBtn', stopCamera);
+  setupModal('actBuilderModal', 'openActBuilderBtn', 'closeActBtn');
 
   // --- Practice Studio Controller ---
   var currentStudioDeck = [];
   var currentStudioIndex = 0;
   var currentStudioStep = 0;
+  var studioAct = null;
 
-  function buildStudioDeck() {
+  function stopStudio() {
+    getEl('studioAutoCheck').checked = false;
+    resetStudioAutoAdvance();
+    pauseTimer();
+    stopMetro();
+  }
+
+  function resumeStudioDeck() {
+    buildStudioDeck(currentStudioDeck[currentStudioIndex]);
+  }
+
+  function buildStudioDeck(previous) {
     var type = getEl('studioDeckSelect') ? getEl('studioDeckSelect').value : 'all';
-    var articles = Array.from(document.querySelectorAll('article.trick'));
+    var articles = library.map(entry => entry.art);
 
-    if (type === 'unlearned') {
+    if (type === 'act' && studioAct) {
+      currentStudioDeck = studioAct.tricks.map(getEl).filter(Boolean);
+    } else if (type === 'unlearned') {
       currentStudioDeck = articles.filter(function(a){ return learned.indexOf(a.id) < 0; });
     } else if (type === 'bookmarked') {
       currentStudioDeck = articles.filter(function(a){ return bookmarks.indexOf(a.id) >= 0; });
+    } else if (type === 'self-workers') {
+      currentStudioDeck = articles.filter(a => getEl('self-workers').contains(a));
     } else if (type === 'foundations') {
       currentStudioDeck = articles.filter(function(a){ return getTrickCategory(a).toLowerCase().includes('foundation'); });
     } else if (type === 'moves') {
@@ -345,9 +371,16 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
       currentStudioDeck = articles;
     }
 
-    if (!currentStudioDeck.length) currentStudioDeck = articles;
-    currentStudioIndex = 0;
-    currentStudioStep = 0;
+    // Keep the current step if its lesson still belongs to the deck. A setlist
+    // can deliberately repeat a lesson, so prefer its existing position.
+    if (!previous || currentStudioDeck[currentStudioIndex] !== previous) {
+      var index = currentStudioDeck.indexOf(previous);
+      if (index < 0) {
+        index = previous && currentStudioIndex < currentStudioDeck.length ? currentStudioIndex : 0;
+        currentStudioStep = 0;
+      }
+      currentStudioIndex = index;
+    }
     renderStudioCard();
   }
 
@@ -355,7 +388,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   function resetStudioAutoAdvance() {
     if (studioAutoTimer) { clearInterval(studioAutoTimer); studioAutoTimer = null; }
     var autoCheck = getEl('studioAutoCheck');
-    if (autoCheck && autoCheck.checked) {
+    if (autoCheck && autoCheck.checked && currentStudioDeck.length) {
       studioAutoTimer = setInterval(function(){
         var art = currentStudioDeck[currentStudioIndex];
         if (!art) return;
@@ -375,9 +408,27 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   }
 
   function renderStudioCard() {
-    resetStudioAutoAdvance();
-    if (!currentStudioDeck.length) return;
     var art = currentStudioDeck[currentStudioIndex];
+    ['studioShuffleBtn', 'studioPrevStepBtn', 'studioNextStepBtn', 'studioAutoCheck',
+      'studioLearnedCheckbox', 'studioBmBtn', 'studioJumpToArticleBtn'].forEach(function(id){
+      getEl(id).disabled = !art;
+    });
+    getEl('studioTrickBadge').hidden = !art;
+    if (!art) getEl('studioAutoCheck').checked = false;
+    resetStudioAutoAdvance();
+    if (!art) {
+      var type = getEl('studioDeckSelect').value;
+      getEl('studioProgressText').textContent = '0 tricks';
+      getEl('studioTrickTitle').textContent = type === 'bookmarked' ? 'No bookmarks yet' :
+        type === 'unlearned' ? 'All lessons learned' : 'This deck is empty';
+      getEl('studioTrickLede').textContent = '';
+      getEl('studioStepNum').textContent = '';
+      getEl('studioStepText').textContent = type === 'bookmarked' ?
+        'Bookmark a lesson to practice it here, or choose another deck.' :
+        'Choose another deck to continue practicing.';
+      refreshStudioState(null);
+      return;
+    }
     var id = art.id;
 
     if (getEl('studioTrickTitle')) getEl('studioTrickTitle').textContent = getTrickTitle(art);
@@ -397,15 +448,20 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
     if (getEl('studioProgressText')) getEl('studioProgressText').textContent = 'Trick ' + (currentStudioIndex + 1) + ' of ' + currentStudioDeck.length;
 
-    var isL = learned.indexOf(id) >= 0;
+    refreshStudioState(id);
+  }
+
+  function refreshStudioState(id) {
+    var isL = learned.includes(id);
     if (getEl('studioLearnedCheckbox')) getEl('studioLearnedCheckbox').checked = isL;
     if (getEl('studioLearnedLabel')) getEl('studioLearnedLabel').textContent = isL ? 'Learned ✓' : 'Mark Learned';
 
-    var isB = bookmarks.indexOf(id) >= 0;
-    if (getEl('studioBmBtn')) getEl('studioBmBtn').classList.toggle('bookmarked', isB);
+    showBookmark(getEl('studioBmBtn'), bookmarks.includes(id));
   }
 
-  if (getEl('studioDeckSelect')) getEl('studioDeckSelect').addEventListener('change', buildStudioDeck);
+  if (getEl('studioDeckSelect')) getEl('studioDeckSelect').addEventListener('change', function(){
+    buildStudioDeck();
+  });
   if (getEl('studioShuffleBtn')) getEl('studioShuffleBtn').addEventListener('click', function(){
     currentStudioIndex = Math.floor(Math.random() * currentStudioDeck.length);
     currentStudioStep = 0;
@@ -424,6 +480,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
   if (getEl('studioNextStepBtn')) getEl('studioNextStepBtn').addEventListener('click', function(){
     var art = currentStudioDeck[currentStudioIndex];
+    if (!art) return;
     var stepEls = art.querySelectorAll('.steps li');
     if (currentStudioStep < stepEls.length - 1) {
       currentStudioStep++;
@@ -436,35 +493,20 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
   if (getEl('studioLearnedCheckbox')) getEl('studioLearnedCheckbox').addEventListener('change', function(){
     var art = currentStudioDeck[currentStudioIndex];
-    if (!art) return;
-    var id = art.id;
-    var ix = learned.indexOf(id);
-    if (getEl('studioLearnedCheckbox').checked && ix < 0) learned.push(id);
-    if (!getEl('studioLearnedCheckbox').checked && ix >= 0) learned.splice(ix, 1);
-    saveLearned();
-    refreshTricksUI();
-    renderStudioCard();
+    if (art) setLearned(art.id, this.checked);
   });
 
   if (getEl('studioBmBtn')) getEl('studioBmBtn').addEventListener('click', function(){
     var art = currentStudioDeck[currentStudioIndex];
-    if (!art) return;
-    var id = art.id;
-    var ix = bookmarks.indexOf(id);
-    if (ix >= 0) bookmarks.splice(ix, 1);
-    else bookmarks.push(id);
-    saveBookmarks();
-    refreshTricksUI();
-    renderStudioCard();
+    if (art) toggleBookmark(art.id);
   });
 
   if (getEl('studioJumpToArticleBtn')) getEl('studioJumpToArticleBtn').addEventListener('click', function(){
     var art = currentStudioDeck[currentStudioIndex];
-    var studioModal = getEl('practiceStudioModal');
-    if (studioModal) studioModal.classList.remove('open');
     if (art) {
-      art.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      art.classList.remove('reveal');
+      closeStudio();
+      location.hash = art.id;
+      window.scrollTo(0,0);
     }
   });
 
@@ -488,12 +530,14 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     }, 1000);
   });
 
-  if (getEl('timerPauseBtn')) getEl('timerPauseBtn').addEventListener('click', function(){
+  function pauseTimer() {
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-  });
+  }
+
+  if (getEl('timerPauseBtn')) getEl('timerPauseBtn').addEventListener('click', pauseTimer);
 
   if (getEl('timerResetBtn')) getEl('timerResetBtn').addEventListener('click', function(){
-    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    pauseTimer();
     timerSecs = 0;
     updateTimerDisplay();
   });
@@ -556,26 +600,46 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
   // --- Live Webcam Angle Mirror Controller ---
   var webcamStream = null;
+  var cameraRequest = 0;
+  var cameraButton = getEl('startCamBtn');
+  var webcamVideo = getEl('webcamVideo');
 
-  if (getEl('startCamBtn')) getEl('startCamBtn').addEventListener('click', function(){
-    var v = getEl('webcamVideo');
-    if (webcamStream) {
-      webcamStream.getTracks().forEach(function(t){ t.stop(); });
-      webcamStream = null;
-      if (v) v.srcObject = null;
-      getEl('startCamBtn').textContent = 'Start Camera';
+  function stopCamera() {
+    // A permission prompt can outlive the mirror or a later camera request.
+    cameraRequest++;
+    if (webcamStream) webcamStream.getTracks().forEach(function(track){ track.stop(); });
+    webcamStream = null;
+    if (webcamVideo) webcamVideo.srcObject = null;
+    if (cameraButton) {
+      cameraButton.disabled = false;
+      cameraButton.textContent = 'Start Camera';
+    }
+  }
+
+  window.addEventListener('pagehide', stopCamera);
+  if (cameraButton) cameraButton.addEventListener('click', async function(){
+    if (webcamStream) return stopCamera();
+    if (!navigator.mediaDevices?.getUserMedia) {
+      alert('Webcam API not supported in this browser.');
       return;
     }
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      navigator.mediaDevices.getUserMedia({ video: true }).then(function(stream){
-        webcamStream = stream;
-        if (v) v.srcObject = stream;
-        getEl('startCamBtn').textContent = 'Stop Camera';
-      }).catch(function(err){
-        alert('Could not access webcam: ' + err.message);
-      });
-    } else {
-      alert('Webcam API not supported in this browser.');
+    var request = ++cameraRequest;
+    cameraButton.disabled = true;
+    cameraButton.textContent = 'Starting camera…';
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      if (request !== cameraRequest || !getEl('webcamMirrorModal').classList.contains('open')) {
+        stream.getTracks().forEach(function(track){ track.stop(); });
+        return;
+      }
+      webcamStream = stream;
+      webcamVideo.srcObject = stream;
+      cameraButton.textContent = 'Stop Camera';
+      cameraButton.disabled = false;
+    } catch (err) {
+      if (request !== cameraRequest) return;
+      stopCamera();
+      alert('Could not access webcam: ' + err.message);
     }
   });
 
@@ -698,37 +762,32 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     var currentAct = acts.find(function(a){ return a.id === currentActId; });
     if (!currentAct || !currentAct.tricks.length) return;
 
-    currentStudioDeck = currentAct.tricks.map(function(tid){ return document.getElementById(tid); }).filter(Boolean);
-    currentStudioIndex = 0;
-    currentStudioStep = 0;
-    renderStudioCard();
+    studioAct = currentAct;
+    var select = getEl('studioDeckSelect');
+    var option = select.querySelector('option[value="act"]');
+    if (!option) {
+      option = new Option('', 'act');
+      select.add(option);
+    }
+    option.textContent = studioAct.title;
+    select.value = 'act';
+    buildStudioDeck();
 
     var actModal = getEl('actBuilderModal');
     var studioModal = getEl('practiceStudioModal');
     if (actModal) actModal.classList.remove('open');
-    if (studioModal) studioModal.classList.add('open');
+    if (studioModal) {
+      studioModal.classList.add('open');
+      getEl('closeStudioBtn').focus();
+    }
   });
 
   populateActDropdowns();
   renderCurrentAct();
-  refreshTricksUI();
+  setupTricksUI();
+  refresh();
 
 })();
-
-refresh();
-
-})();
-
-// Expose Player mounter for lazy load
-window.mountAnimPlayer = function(el) {
-  if (!el || el.classList.contains("mounted")) return;
-  if (typeof Player !== "function" || typeof ANIMS === "undefined") return;
-  var key = el.getAttribute("data-anim");
-  if (!key || !ANIMS[key]) return;
-  el.classList.add("mounted");
-  el.innerHTML = "";
-  try { new Player(el, ANIMS[key]); } catch (e) { console.warn("Player", key, e); }
-};
 
 document.addEventListener('DOMContentLoaded', () => {
     const STORAGE_KEY = 'scomofo_card_tricks_progress';
@@ -814,6 +873,7 @@ document.addEventListener('DOMContentLoaded', () => {
   "use strict";
 
   // --- Tag inference from title/section ---
+  const starters = new Set(Array.from(document.querySelectorAll('#start-here-path a'), a => a.hash.slice(1)));
   function inferTags(art) {
     var id = art.id || "";
     var title = (art.querySelector("h3") && art.querySelector("h3").textContent || "").toLowerCase();
@@ -825,14 +885,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/force|cut-deeper|10–20|10-20|classic force|riffle force|hindu.*force|under-the-spread/.test(title)) tags.push("force");
     if (/control|break|pass|palm|side steal|cull|top change|double lift|glide|peek/.test(title)) tags.push("control");
     if (/shuffle|faro|riffle|overhand|hindu shuffle|wash|bridge/.test(title)) tags.push("shuffle");
-    if (/self-worker|spell|mathematical|si stebbins|key card|21 card|do as i|princess/.test(title) || /self-worker/.test(secText)) tags.push("self-worker");
+    if (/self-worker|spell|mathematical|si stebbins|key card|21 card|do as i|princess/.test(title) || secId === "self-workers" || /self-worker/.test(secText)) tags.push("self-worker");
     if (secId === "cardistry" || /cardistry|fan|spring|waterfall|sybil|flourish|scissor|helicopter|lepaul|biddle grip|mechanic/.test(title) || /flourish/.test(secText)) tags.push("cardistry");
     if (secId === "one-hand-spring" || /^ohs:|one-hand spring|one hand spring/.test(title)) tags.push("ohs");
     if (/beginner|easy/.test((art.querySelector(".badge") || {}).className || "") || art.querySelector(".badge.easy")) tags.push("beginner-path");
-    // starter path ids
-    var starters = {t1:1,t2:1,t4:1,t5:1,t195:1,t196:1,t10:1,t26:1,t160:1,t203:1};
-    if (starters[id]) tags.push("beginner-path");
-    return tags;
+    if (starters.has(id)) tags.push("beginner-path");
+    return [...new Set(tags)];
   }
 
   function injectTags() {
@@ -891,7 +949,9 @@ document.addEventListener('DOMContentLoaded', () => {
       exportedAt: new Date().toISOString(),
       learned: JSON.parse(localStorage.getItem("sleight-school-learned") || "[]"),
       bookmarks: JSON.parse(localStorage.getItem("sleight-school-bookmarks") || localStorage.getItem("scomofo_card_tricks_bookmarks") || "[]"),
-      notes: JSON.parse(localStorage.getItem("sleight-school-notes") || "{}")
+      notes: JSON.parse(localStorage.getItem("sleight-school-notes") || "{}"),
+      practice: JSON.parse(localStorage.getItem("scomofo_card_tricks_progress") || "{}"),
+      acts: JSON.parse(localStorage.getItem("sleight-school-acts") || "[]")
     };
     var blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
     var a = document.createElement("a");
@@ -901,113 +961,9 @@ document.addEventListener('DOMContentLoaded', () => {
     URL.revokeObjectURL(a.href);
   }
 
-  // --- Daily drill (practice 2.0) ---
-  function dailyDrill() {
-    var arts = Array.from(document.querySelectorAll("article.trick"));
-    var learned = [];
-    try { learned = JSON.parse(localStorage.getItem("sleight-school-learned") || "[]"); } catch(e){}
-    var unlearned = arts.filter(function(a){ return learned.indexOf(a.id) < 0; });
-    var pool = unlearned.length ? unlearned : arts;
-    // shuffle
-    for (var i = pool.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-    }
-    var pick = pool.slice(0, 5);
-    // hide all then show pick
-    arts.forEach(function(a){ a.style.display = "none"; });
-    pick.forEach(function(a){ a.style.display = ""; });
-    var fc = document.getElementById("filterCount");
-    if (fc) fc.textContent = "Daily drill: " + pick.length + " cards";
-    if (pick[0]) pick[0].scrollIntoView({behavior: "smooth", block: "start"});
-  }
-
-  function showChallenge(tag) {
-    var arts = Array.from(document.querySelectorAll("article.trick"));
-    var n = 0;
-    arts.forEach(function(a){
-      var tags = (a.getAttribute("data-tags") || "");
-      var ok = tag === "all" || tags.split(/\s+/).indexOf(tag) >= 0;
-      // special challenges
-      if (tag === "week1-self") ok = tags.indexOf("self-worker") >= 0 || tags.indexOf("beginner-path") >= 0;
-      if (tag === "cardistry-foundations") ok = tags.indexOf("cardistry") >= 0 && tags.indexOf("ohs") < 0;
-      a.style.display = ok ? "" : "none";
-      if (ok) n++;
-    });
-    var fc = document.getElementById("filterCount");
-    if (fc) fc.textContent = "Challenge: " + n + " cards";
-  }
-
-  // --- Lazy-load animations ---
-  function lazyPlayers() {
-    var nodes = document.querySelectorAll(".animplayer[data-anim]");
-    nodes.forEach(function(el){ el.setAttribute("data-lazy", "1"); });
-    if (!("IntersectionObserver" in window)) {
-      nodes.forEach(function(el){ mountPlayer(el); });
-      return;
-    }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) {
-          mountPlayer(en.target);
-          io.unobserve(en.target);
-        }
-      });
-    }, {rootMargin: "100px", threshold: 0.05});
-    nodes.forEach(function(el){ io.observe(el); });
-  }
-
-  function mountPlayer(el) {
-    if (el.classList.contains("mounted")) return;
-    el.classList.add("mounted");
-    // Existing Player bootstrap: dispatch event or call global if present
-    if (typeof window.mountAnimPlayer === "function") {
-      window.mountAnimPlayer(el);
-      return;
-    }
-    // Fallback: trigger click rebuild if Player scans on load only — re-run common init
-    if (typeof window.Player === "function" && typeof ANIMS !== "undefined") {
-      var key = el.getAttribute("data-anim");
-      if (key && ANIMS[key]) {
-        try { new Player(el, ANIMS[key]); } catch(e) { console.warn(e); }
-      }
-    }
-  }
-
-  // --- Wire tools UI ---
-  function ensureTools() {
-    var host = document.querySelector(".filter-bar") || document.querySelector("#filterCount") || document.querySelector("nav.toc");
-    if (!host || document.getElementById("dailyDrill")) return;
-    var row = document.createElement("div");
-    row.className = "tools-row";
-    row.innerHTML = '<button type="button" id="dailyDrill">Today\'s 5</button>' +
-      '<button type="button" id="exportProgressBtn">Export progress</button>' +
-      '<button type="button" id="resetViewBtn">Show all</button>';
-    host.parentNode.insertBefore(row, host.nextSibling);
-    document.getElementById("dailyDrill").onclick = dailyDrill;
-    document.getElementById("exportProgressBtn").onclick = exportProgress;
-    document.getElementById("resetViewBtn").onclick = function(){
-      document.querySelectorAll("article.trick").forEach(function(a){ a.style.display = ""; });
-      var fc = document.getElementById("filterCount");
-      var n = document.querySelectorAll("article.trick").length;
-      if (fc) fc.textContent = "Showing " + n + " of " + n + " tricks";
-    };
-  }
-
-  function wireChallenges() {
-    document.querySelectorAll("[data-challenge]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        showChallenge(btn.getAttribute("data-challenge"));
-      });
-    });
-  }
-
+  document.getElementById("exportProgressBtn").onclick = exportProgress;
   document.addEventListener("DOMContentLoaded", function(){
     injectTags();
     injectAngles();
-    ensureTools();
-    wireChallenges();
-    // lazy after a tick so Player class exists
-    setTimeout(lazyPlayers, 0);
   });
 })();

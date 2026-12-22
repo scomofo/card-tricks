@@ -1,5 +1,4 @@
-const CACHE_PREFIX = 'sleight-school-';
-const CACHE = CACHE_PREFIX + 'v5';
+const CACHE = 'sleight-school-v5';
 const ASSETS = [
   './', './index.html', './styles.css', './lessons.css', './anims.js',
   './checks.js', './app.js', './board-guides.js', './lessons.js', './manifest.json',
@@ -13,8 +12,8 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const oldCaches = (await caches.keys()).filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE);
-    await Promise.all(oldCaches.map(key => caches.delete(key)));
+    const old = (await caches.keys()).filter(name => /^sleight-school-v\d+$/.test(name) && name !== CACHE);
+    await Promise.all(old.map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
