@@ -7,10 +7,11 @@ ANIMS.t1 = {
   },
   steps: [
     { title: 'Glimpse the bottom card',
-      caption: 'While they look at their card, memorize the bottom card of the deck. Here it’s the <b>7♣</b>.',
+      caption: 'Start with ten cards. While they look at their choice, glimpse the bottom card of the other nine. Remember the <b>7♣</b>.',
       beats: ['key card'],
       actions: [
-        {t:'deck', id:'deck', x:37, y:49, w:22, z:2},
+        {t:'deck', id:'deck', x:37, y:49, w:22, z:2, n:8},
+        {t:'card', id:'sel', rank:'A', suit:'♠', x:82, y:48, w:18, z:4, face:'down', secret:{rank:'A',suit:'♠'}},
         {t:'rot', id:'deck', deg:-10},
         {t:'card', id:'key', rank:'7', suit:'♣', x:57, y:52, w:22, z:3, deg:11, face:'down', secret:{rank:'7',suit:'♣'}},
         {t:'label', id:'k', text:'Key card', x:81, y:32}
@@ -21,19 +22,17 @@ ANIMS.t1 = {
       actions: [
         {t:'move', id:'deck', x:50, y:50, w:18, deg:0},
         {t:'move', id:'key', x:50, y:65, w:18, z:1, deg:0},
-        {t:'card', id:'sel', rank:'A', suit:'♠', x:82, y:48, w:18, z:4, face:'up'},
-        {t:'flip', id:'sel', to:'down'},
         {t:'move', id:'sel', x:50, y:35},
         {t:'label', id:'k', text:'Their card', x:75, y:31},
         {t:'label', id:'base', text:'Key card', x:25, y:68}
       ]},
     { title: 'Make one cut',
-      caption: 'Lift the top half and put it underneath. Your key now sits directly above their card.',
+      caption: 'Table the top five. Place the remaining five on top. Your <b>7♣</b> now sits directly above their card.',
       beats: ['honest cut'],
       actions: [
         {t:'remove', id:'deck'},
-        {t:'packet', id:'ptop', x:28, y:49, w:14, z:1, cards:[{bulk:25}]},
-        {t:'packet', id:'pbot', x:72, y:49, w:14, z:4, cards:[{bulk:25}]},
+        {t:'packet', id:'ptop', x:28, y:49, w:14, z:1, cards:[{bulk:4}]},
+        {t:'packet', id:'pbot', x:72, y:49, w:14, z:4, cards:[{bulk:4}]},
         {t:'move', id:'ptop', x:50, y:72},
         {t:'move', id:'pbot', x:50, y:28},
         {t:'move', id:'key', x:47, y:42, w:14, z:3},
@@ -41,18 +40,35 @@ ANIMS.t1 = {
         {t:'label', id:'k', text:'Their card', x:72, y:60},
         {t:'label', id:'base', text:'Key card', x:28, y:40}
       ]},
-    { title: 'Find their selection',
-      caption: 'Deal face up from the top, one card at a time. The card after the 7♣ is theirs.',
-      beats: ['the find'], climax:true,
+    { title: 'Deal to the key',
+      caption: 'Deal face up from the top, one at a time. <b>Stop on the 7♣.</b> Leave the next card face down.',
+      beats: ['deal'],
       actions: [
-        {t:'remove', id:'ptop'}, {t:'remove', id:'pbot'}, {t:'remove', id:'key'}, {t:'remove', id:'sel'},
-        {t:'spread', x:14, y:52, dx:12, w:14, face:'up', cards:[
-          {rank:'5',suit:'♥'}, {rank:'8',suit:'♦'}, {rank:'9',suit:'♥'},
-          {id:'key',rank:'7',suit:'♣'}, {id:'sel',rank:'A',suit:'♠'},
-          {rank:'4',suit:'♦'}, {rank:'3',suit:'♣'}]},
-        {t:'move', id:'key', x:47, y:43, z:15}, {t:'move', id:'sel', x:63, y:43, z:16},
-        {t:'hi', id:'key', on:true}, {t:'hi', id:'sel', on:true},
-        {t:'unlabel', id:'base'}, {t:'label', id:'k', text:'7♣ first, then their A♠', x:54, y:83}
+        {t:'unlabel', id:'base'},
+        {t:'remove', id:'pbot'}, {t:'remove', id:'key'},
+        {t:'move', id:'ptop', x:83, y:53, w:14},
+        {t:'move', id:'sel', x:83, y:49, w:14},
+        {t:'spread', x:8, y:49, dx:11, w:10, face:'up', stagger:300,
+          deal:{x:83, y:49, column:0, columns:1}, cards:[
+            {rank:'5',suit:'♥'}, {rank:'8',suit:'♦'}, {rank:'4',suit:'♦'},
+            {rank:'9',suit:'♥'}, {id:'key',rank:'7',suit:'♣'}]},
+        {t:'label', id:'k', text:'Stop here', x:52, y:74}
+      ]},
+    { title: 'Set one card aside',
+      caption: 'Slide the very next card away <b>face down</b>. Ask, “What was your card?” Wait for their answer.',
+      beats: ['pause'],
+      actions: [
+        {t:'move', id:'sel', x:67, y:56, w:14},
+        {t:'move', id:'ptop', x:87, y:49, w:12},
+        {t:'label', id:'k', text:'Wait for the name', x:67, y:85}
+      ]},
+    { title: 'Turn it over',
+      caption: 'They say “ace of spades.” Turn over the card you set aside. It’s the <b>A♠</b>.',
+      beats: ['reveal'], climax:true,
+      actions: [
+        {t:'flip', id:'sel', to:'up'},
+        {t:'hi', id:'sel', on:true},
+        {t:'label', id:'k', text:'7♣ then A♠', x:60, y:85}
       ]}
   ]
 };
@@ -216,6 +232,12 @@ ANIMS.t4 = { steps: [
       {t:'reveal', id:'seven'},
       {t:'move', id:'seven', x:68, y:46, deg:8},
       {t:'label', id:'k', text:'One card dealt face down', x:50, y:90}
+    ]},
+  { title: "Check the deal", caption: "Turn up the tabled card for practice. It should be the <b>7♣</b>. If you see the king, check that you turned both cards back together.",
+    beats: ["practice check"],
+    actions: [
+      {t:'flip', id:'seven', to:'up'},
+      {t:'label', id:'k', text:'The original top card', x:50, y:90}
     ]}
 ]};
 
@@ -599,13 +621,13 @@ ANIMS.t22 = { steps: [
 ]};
 ;
 ANIMS.t9 = { steps: [
-  { caption: "Snap Change — a small packet face-up in the left hand. It looks like one card; <b>Exposed view shows the second card beneath it</b>.",
+  { caption: "Hold two cards face up in your left hand. Show the <b>A♠</b>. The 7♥ underneath is offset in Exposed view so you can track it.",
     beats: ["display"],
     actions: [
-      {t:'card', id:'und', x:48, y:50, face:'up', w:14, ghost:true},
-      {t:'card', id:'top', x:50, y:46, face:'up', w:14, z:3},
+      {t:'card', id:'und', rank:'7', suit:'♥', x:40, y:48, face:'up', w:14, ghost:true},
+      {t:'card', id:'top', rank:'A', suit:'♠', x:50, y:46, face:'up', w:14, z:3},
       {t:'hand', id:'lh', x:36, y:56, side:'left', on:true},
-      {t:'label', id:'k', text:'small packet, face up', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "The right hand comes over from above. <b>Middle and ring fingertips press on the face</b> of the top card, near its top edge.",
     beats: ["prep"],
@@ -614,12 +636,13 @@ ANIMS.t9 = { steps: [
       {t:'note', id:'b', text:'fingertips on the face · near the top edge', x:50, y:26},
       {t:'label', id:'k', text:'load the snap', x:50, y:88}
     ]},
-  { caption: "One sharp motion: <b>drag the top card back toward you</b>. It flips face-down under cover of your hand — and the card beneath is simply there.",
+  { caption: "Drag the ace toward you in one sharp motion. Flip it face down under your right hand as you clear the <b>7♥</b>.",
     beats: ["change"],
     actions: [
       {t:'flip', id:'top', to:'down'},
-      {t:'move', id:'top', x:57, y:59, z:1},
-      {t:'move', id:'und', x:50, y:46},
+      {t:'palm', id:'top'},
+      {t:'move', id:'top', x:67, y:57, z:1},
+      {t:'move', id:'und', x:50, y:46, z:3},
       {t:'reveal', id:'und'},
       {t:'label', id:'k', text:'snap — new face', x:50, y:88}
     ]},
@@ -630,7 +653,7 @@ ANIMS.t9 = { steps: [
       {t:'unnote', id:'b'},
       {t:'hand', id:'lh', on:false},
       {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'hold · do not fix', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]}
 ]};
 ;
@@ -1738,11 +1761,11 @@ ANIMS.t32 = { steps: [
     ]}
 ]};
 ANIMS.t33 = { steps: [
-  { caption: "Slip Force. The force card starts <b>on top of the deck</b> — tracked in Exposed view. Everything that follows is just dealing.",
+  { caption: "Start with the <b>A♠ on top</b> of the face-down deck. Follow it in Exposed view.",
     beats: ["force"],
     actions: [
       {t:'packet', id:'d', x:44, y:54, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'force', x:44, y:47, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'force', rank:'A', suit:'♠', x:44, y:47, face:'down', secret:{rank:'A', suit:'♠'}, w:11, z:4, ghost:true},
       {t:'hand', id:'lh', x:34, y:58, side:'left', on:true},
       {t:'hand', id:'rh', x:55, y:45, side:'right', on:true},
       {t:'label', id:'k', text:'force card on top', x:50, y:88}
@@ -1762,7 +1785,7 @@ ANIMS.t33 = { steps: [
       {t:'note', id:'b', text:'two cards dealt — the force card never left (Exposed)', x:50, y:26},
       {t:'label', id:'k', text:'slipped back · next card dealt', x:50, y:88}
     ]},
-  { caption: "They say \"stop.\" This time, deal the top card honestly — <b>it's the force card</b>. The classic routine deals all four aces this way: every \"freely stopped-at\" card is an ace.",
+  { caption: "When they say “stop,” take the top card honestly. Turn it over to show the <b>A♠</b>.",
     climax: true,
     actions: [
       {t:'reveal', id:'force'},
@@ -2006,43 +2029,77 @@ ANIMS.t38 = { steps: [
     caption: 'Take one card of each rank. Stack them face down from the top in this order <b>3–8–7–A–Q–6–4–2–J–K–10–9–5</b>.',
     beats: ["the stack"],
     actions: [
-      {t:'packet', id:'pkt', x:50, y:52, w:14, cards:[{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'},{rank:'2', suit:'♠', face:'down'},{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'},{rank:'A', suit:'♠', face:'down'},{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'}]},
+      {t:'packet', id:'pkt', x:50, y:48, w:14, cards:[{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'},{rank:'2', suit:'♠', face:'down'},{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'},{rank:'A', suit:'♠', face:'down'},{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'}]},
       {t:'hand', id:'lh', x:36, y:58, side:'left', on:true},
-      {t:'note', id:'b', text:'the stack, top→bottom: 3-8-7-A-Q-6-4-2-J-K-10-9-5 (Exposed)', x:50, y:24},
-      {t:'label', id:'k', text:'Thirteen cards in order', x:50, y:88}
+      {t:'label', id:'k', text:'Thirteen cards in order', x:50, y:90}
     ]},
   { title: 'Keep the order',
     caption: 'Check that the three is on top and the five is on the bottom. <b>Keep the packet in order.</b>',
     actions: [
-      {t:'move', id:'pkt', x:45, y:50},
-      {t:'note', id:'b', text:'3 on top · 5 on the bottom', x:50, y:24},
-      {t:'label', id:'k', text:'Keep the packet face down', x:50, y:88}
+      {t:'move', id:'pkt', x:35, y:48},
+      {t:'hand', id:'lh', x:21, y:58},
+      {t:'label', id:'k', text:'Keep the packet face down', x:50, y:90}
     ]},
   { title: 'Spell ACE',
-    caption: 'Move the three, eight and seven underneath for A, C and E. Turn over the <b>next card</b>. Set the ace aside.',
+    caption: 'Move one top card to the bottom for each letter. Say A for the three, C for the eight and E for the seven. Turn over the <b>next card</b>, the ace.',
     beats: ["the spell"],
     actions: [
-      {t:'unnote', id:'b'},
-      {t:'repacket', id:'pkt', cards:[{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'},{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'},{rank:'2', suit:'♠', face:'down'},{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'}]},
-      {t:'card', id:'hit1', rank:'A', suit:'♠', x:74, y:42, face:'up', w:11},
-      {t:'label', id:'k', text:'A-C-E → the Ace', x:50, y:88}
+      {t:'hand', id:'lh', on:false},
+      {t:'remove', id:'pkt'},
+      // Each move out takes the top card. A lower z puts it beneath the packet on the way back.
+      {t:'card', id:'s3', rank:'3', suit:'♠', x:35, y:48, w:14, z:19, face:'down', secret:{rank:'3', suit:'♠'}},
+      {t:'card', id:'s8', rank:'8', suit:'♠', x:35, y:48, w:14, z:18, face:'down', secret:{rank:'8', suit:'♠'}},
+      {t:'card', id:'s7', rank:'7', suit:'♠', x:35, y:48, w:14, z:17, face:'down', secret:{rank:'7', suit:'♠'}},
+      {t:'card', id:'sA', rank:'A', suit:'♠', x:35, y:48, w:14, z:16, face:'down', secret:{rank:'A', suit:'♠'}},
+      {t:'card', id:'sQ', rank:'Q', suit:'♠', x:35, y:48, w:14, z:15, face:'down', secret:{rank:'Q', suit:'♠'}},
+      {t:'card', id:'s6', rank:'6', suit:'♠', x:35, y:48, w:14, z:14, face:'down', secret:{rank:'6', suit:'♠'}},
+      {t:'card', id:'s4', rank:'4', suit:'♠', x:35, y:48, w:14, z:13, face:'down', secret:{rank:'4', suit:'♠'}},
+      {t:'card', id:'s2', rank:'2', suit:'♠', x:35, y:48, w:14, z:12, face:'down', secret:{rank:'2', suit:'♠'}},
+      {t:'card', id:'sJ', rank:'J', suit:'♠', x:35, y:48, w:14, z:11, face:'down', secret:{rank:'J', suit:'♠'}},
+      {t:'card', id:'sK', rank:'K', suit:'♠', x:35, y:48, w:14, z:10, face:'down', secret:{rank:'K', suit:'♠'}},
+      {t:'card', id:'s10', rank:'10', suit:'♠', x:35, y:48, w:14, z:9, face:'down', secret:{rank:'10', suit:'♠'}},
+      {t:'card', id:'s9', rank:'9', suit:'♠', x:35, y:48, w:14, z:8, face:'down', secret:{rank:'9', suit:'♠'}},
+      {t:'card', id:'s5', rank:'5', suit:'♠', x:35, y:48, w:14, z:7, face:'down', secret:{rank:'5', suit:'♠'}},
+      {t:'note', id:'letter0', text:'A · 3', x:54, y:28},
+      {t:'note', id:'letter1', text:'C · 8', x:71, y:28},
+      {t:'note', id:'letter2', text:'E · 7', x:88, y:28},
+      {t:'label', id:'k', text:'One card underneath per letter', x:50, y:88},
+      {t:'move', id:'s3', x:54, y:54},
+      {t:'move', id:'s3', x:35, y:48, z:6, afterMs:720},
+      {t:'move', id:'s8', x:71, y:54, afterMs:720},
+      {t:'move', id:'s8', x:35, y:48, z:5, afterMs:720},
+      {t:'move', id:'s7', x:88, y:54, afterMs:720},
+      {t:'move', id:'s7', x:35, y:48, z:4, afterMs:720},
+      {t:'move', id:'sA', x:8, y:48, w:11, afterMs:720},
+      {t:'flip', id:'sA', to:'up'}
     ]},
   { title: 'Spell TWO',
-    caption: 'Move the queen, six and four underneath for T, W and O. Turn over the <b>two</b> and set it beside the ace.',
+    caption: 'Leave the ace out. Move the queen to the bottom for T, the six for W and the four for O. Turn over the <b>two</b> and set it beside the ace.',
     beats: ["the spell"],
     actions: [
-      {t:'repacket', id:'pkt', cards:[{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'},{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'},{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'}]},
-      {t:'card', id:'hit2', rank:'2', suit:'♠', x:80, y:54, face:'up', w:11},
-      {t:'label', id:'k', text:'T-W-O → the Two', x:50, y:88}
+      {t:'note', id:'letter0', text:'T · Q', x:54, y:28},
+      {t:'note', id:'letter1', text:'W · 6', x:71, y:28},
+      {t:'note', id:'letter2', text:'O · 4', x:88, y:28},
+      {t:'label', id:'k', text:'One card underneath per letter', x:50, y:88},
+      {t:'move', id:'sQ', x:54, y:54},
+      {t:'move', id:'sQ', x:35, y:48, z:3, afterMs:720},
+      {t:'move', id:'s6', x:71, y:54, afterMs:720},
+      {t:'move', id:'s6', x:35, y:48, z:2, afterMs:720},
+      {t:'move', id:'s4', x:88, y:54, afterMs:720},
+      {t:'move', id:'s4', x:35, y:48, z:1, afterMs:720},
+      {t:'move', id:'s2', x:21, y:48, w:11, afterMs:720},
+      {t:'flip', id:'s2', to:'up'}
     ]},
   { title: 'Continue in English',
     caption: 'Keep spelling up to KING. Cycle the packet as many times as you need. <b>Set each revealed card aside</b> before the next word.',
     climax: true,
     actions: [
-      {t:'hi', id:'hit1', on:true},
-      {t:'hi', id:'hit2', on:true},
-      {t:'note', id:'b', text:'Next word · THREE', x:50, y:24},
-      {t:'hand', id:'lh', on:false},
+      {t:'unnote', id:'letter0'},
+      {t:'unnote', id:'letter1'},
+      {t:'unnote', id:'letter2'},
+      {t:'hi', id:'sA', on:true},
+      {t:'hi', id:'s2', on:true},
+      {t:'note', id:'b', text:'Next word · THREE', x:70, y:48},
       {t:'label', id:'k', text:'One move for every letter', x:50, y:88}
     ]}
 ]};
@@ -2183,13 +2240,13 @@ ANIMS.t41 = { steps: [
       {t:'note', id:'b', text:'bottom: 7♣ · top: Q♥ — predictions are their mates', x:50, y:10},
       {t:'label', id:'k', text:'predictions set aside', x:50, y:88}
     ]},
-  { caption: "They deal cards into a pile and <b>stop anywhere</b> — genuinely anywhere. (Here, twelve cards; the Q♥, dealt first, sits at the bottom of their pile.) The undealt remainder keeps the deck's original bottom card, the 7♣, underneath it — dealing from the top never changes that.",
+  { caption: "Ask them to deal cards one at a time into a pile. They must leave a few cards in the deck. Here they stop after twelve. The Q♥ was dealt first, so it sits under their pile.",
     beats: ["deal and stop"],
     actions: [
       {t:'repacket', id:'deck', cards:[{rank:'7', suit:'♣', face:'down'},{bulk:37}]},
       {t:'packet', id:'pile', x:28, y:54, w:12, cards:[{rank:'Q', suit:'♥', face:'down'},{bulk:11}]},
       {t:'hand', id:'rh', x:62, y:42, side:'right', on:true},
-      {t:'label', id:'k', text:'they stop — anywhere', x:50, y:88}
+      {t:'label', id:'k', text:'Leave cards in the deck', x:50, y:88}
     ]},
   { caption: "Lay the first prediction <b>face-up on their pile</b> and drop the rest of the deck on top. The prediction lands <b>directly under the deck's original bottom card</b> — the 7♣ sits right on its mate, the 7♠ (Exposed view shows the sandwich inside the stack).",
     beats: ["first sandwich"],
@@ -2199,12 +2256,12 @@ ANIMS.t41 = { steps: [
       {t:'repacket', id:'deck', cards:[{rank:'Q', suit:'♥', face:'down'},{bulk:11},{rank:'7', suit:'♠', face:'up'},{rank:'7', suit:'♣', face:'down'},{bulk:37}]},
       {t:'label', id:'k', text:'prediction under the 7♣ — its mate', x:50, y:88}
     ]},
-  { caption: "Repeat: they deal again and stop anywhere. The bottom of the deck is now the <b>Q♥</b> — it was dealt first in round one, so it has ridden underneath everything since — and the undealt remainder still ends on it.",
+  { caption: "Ask them to deal again, stopping before the first face-up prediction. Here they deal fifteen cards. The <b>Q♥</b> stays at the bottom of the remainder.",
     beats: ["deal and stop again"],
     actions: [
       {t:'repacket', id:'deck', cards:[{rank:'Q', suit:'♥', face:'down'},{bulk:11},{rank:'7', suit:'♠', face:'up'},{rank:'7', suit:'♣', face:'down'},{bulk:22}]},
       {t:'packet', id:'pile2', x:28, y:54, w:12, cards:[{bulk:15}]},
-      {t:'label', id:'k', text:'they stop — anywhere, again', x:50, y:88}
+      {t:'label', id:'k', text:'Stop before the first prediction', x:50, y:88}
     ]},
   { caption: "Second prediction face-up on the pile, deck on top: it lands <b>directly under the deck's original top card</b> — the Q♦ under the Q♥ (Exposed). Both sandwiches are now built, and the stop-and-drop did all of it.",
     beats: ["second sandwich"],
@@ -2215,19 +2272,19 @@ ANIMS.t41 = { steps: [
       {t:'unnote', id:'b'},
       {t:'label', id:'k', text:'both predictions sandwiched by their mates', x:50, y:88}
     ]},
-  { caption: "Spread the deck: <b>each face-up prediction sits right next to its mate</b> — the Q♦ beside the Q♥, the 7♠ beside the 7♣. Lift each pair and show they match. No sleight of hand, no duplicates — the mates came from the same borrowed deck.",
+  { caption: "Spread the deck from the top. Lift each face-up prediction with the face-down card immediately above it. Turn the two hidden cards over. The sevens match, and so do the queens.",
     climax: true,
     actions: [
       {t:'remove', id:'deck'},
-      {t:'spread', x:3, y:52, count:52, dx:1.8, w:7, face:'up', prefix:'sp'},
-      {t:'remove', id:'sp18'},
-      {t:'remove', id:'sp19'},
-      {t:'remove', id:'sp33'},
-      {t:'remove', id:'sp34'},
-      {t:'card', id:'m1', rank:'Q', suit:'♥', x:36, y:44, face:'up', w:9, z:5},
-      {t:'card', id:'m2', rank:'Q', suit:'♦', x:39, y:44, face:'up', w:9, z:5},
-      {t:'card', id:'m3', rank:'7', suit:'♣', x:63, y:44, face:'up', w:9, z:5},
-      {t:'card', id:'m4', rank:'7', suit:'♠', x:66, y:44, face:'up', w:9, z:5},
+      {t:'spread', x:4, y:57, count:52, dx:1.8, w:7, face:'down', prefix:'sp'},
+      {t:'remove', id:'sp35'},
+      {t:'remove', id:'sp36'},
+      {t:'remove', id:'sp22'},
+      {t:'remove', id:'sp23'},
+      {t:'card', id:'m1', rank:'Q', suit:'♥', x:65, y:39, face:'up', w:10, z:65},
+      {t:'card', id:'m2', rank:'Q', suit:'♦', x:76, y:39, face:'up', w:10, z:65},
+      {t:'card', id:'m3', rank:'7', suit:'♣', x:39, y:39, face:'up', w:10, z:65},
+      {t:'card', id:'m4', rank:'7', suit:'♠', x:50, y:39, face:'up', w:10, z:65},
       {t:'hi', id:'m1', on:true},
       {t:'hi', id:'m2', on:true},
       {t:'hi', id:'m3', on:true},
@@ -2406,7 +2463,7 @@ ANIMS.t45 = { steps: [
       {t:'packet', id:'tp3', x:60, y:58, w:12, cards:[{rank:'2', suit:'♠', face:'down'},{bulk:3}]},
       {t:'packet', id:'sp', x:80, y:58, w:12, cards:[{rank:'A', suit:'♠', face:'down'},{rank:'A', suit:'♥', face:'down'},{rank:'A', suit:'♦', face:'down'}]},
       {t:'flip', id:'a4', to:'down'},
-      {t:'move', id:'a4', x:80, y:46},
+      {t:'move', id:'a4', x:80, y:58},
       {t:'hand', id:'sh', x:88, y:52, side:'right', on:true},
       {t:'label', id:'k', text:'tabled packets: all indifferent · spectator holds the real aces', x:50, y:88}
     ]},
@@ -2414,11 +2471,11 @@ ANIMS.t45 = { steps: [
     beats: ["vanish"],
     actions: [
       {t:'remove', id:'tp1'},
-      {t:'spread', x:6, y:42, count:4, dx:9, face:'up', w:8, prefix:'v1', cards:[{id:'v1a', rank:'5', suit:'♣'},{},{},{}]},
+      {t:'spread', x:7, y:32, count:4, dx:7.5, face:'up', w:7, prefix:'v1', cards:[{id:'v1a', rank:'5', suit:'♣'},{rank:'3', suit:'♥'},{rank:'K', suit:'♣'},{rank:'4', suit:'♠'}]},
       {t:'remove', id:'tp2'},
-      {t:'spread', x:38, y:42, count:4, dx:9, face:'up', w:8, prefix:'v2', cards:[{id:'v2a', rank:'9', suit:'♦'},{},{},{}]},
+      {t:'spread', x:38, y:32, count:4, dx:7.5, face:'up', w:7, prefix:'v2', cards:[{id:'v2a', rank:'9', suit:'♦'},{rank:'Q', suit:'♥'},{rank:'7', suit:'♦'},{rank:'9', suit:'♠'}]},
       {t:'remove', id:'tp3'},
-      {t:'spread', x:70, y:42, count:4, dx:9, face:'up', w:8, prefix:'v3', cards:[{id:'v3a', rank:'2', suit:'♠'},{},{},{}]},
+      {t:'spread', x:69, y:32, count:4, dx:7.5, face:'up', w:7, prefix:'v3', cards:[{id:'v3a', rank:'2', suit:'♠'},{rank:'5', suit:'♦'},{rank:'6', suit:'♣'},{rank:'J', suit:'♥'}]},
       {t:'label', id:'k', text:'aces gone from the table', x:50, y:88}
     ]},
   { caption: "The spectator spreads their packet: all four aces, gathered there.",
@@ -3379,7 +3436,7 @@ ANIMS.t51 = { steps: [
     ]}
 ]};
 ANIMS.t52 = { steps: [
-  { caption: "Three cards face-up in a row. You need them to land on one — call it the <b>target</b>. The other two are discards. Ask them to point to one card. (Identities are the display's own; the article names none.)",
+  { caption: "Lay three cards face up in a row. Decide which one you want to keep. Ask your helper to <b>point to one card</b>.",
     beats: ["magician's choice"],
     actions: [
       {t:'card', id:'a', rank:'A', suit:'♠', x:28, y:50, face:'up', w:13},
@@ -3510,16 +3567,24 @@ ANIMS.t54 = { steps: [
   { caption: "Spread the deck face-up, as if searching for a card or just showing the mix. Everything is — and looks — <b>completely fair</b>.",
     beats: ["the spread"],
     actions: [
-      {t:'spread', x:6, y:50, count:20, dx:1.5, w:8, face:'up', prefix:'a'},
-      {t:'packet', id:'rest', x:76, y:50, w:12, cards:[{bulk:32}]},
+      {t:'spread', x:6, y:50, count:20, dx:1.5, w:8, face:'up', prefix:'a', cards:[
+        {rank:'3', suit:'♥'},{rank:'J', suit:'♥'},{rank:'9', suit:'♥'},{rank:'Q', suit:'♣'},{rank:'J', suit:'♠'},
+        {rank:'K', suit:'♣'},{rank:'9', suit:'♣'},{rank:'2', suit:'♥'},{rank:'8', suit:'♥'},{rank:'A', suit:'♥'},
+        {rank:'6', suit:'♥'},{rank:'5', suit:'♥'},{rank:'3', suit:'♣'},{rank:'Q', suit:'♥'},{rank:'7', suit:'♠'},
+        {rank:'9', suit:'♠'},{rank:'2', suit:'♠'},{rank:'8', suit:'♦'},{rank:'3', suit:'♦'},{rank:'K', suit:'♦'}]},
+      {t:'packet', id:'rest', x:76, y:50, w:12, cards:[{bulk:31},{rank:'4', suit:'♣', face:'up'}]},
       {t:'hand', id:'rh', x:84, y:42, side:'right', on:true},
       {t:'label', id:'k', text:'spreading face-up — searching', x:50, y:88}
     ]},
-  { caption: "The spread keeps growing at the same pace — and reaches <b>the card you need</b>.",
+  { caption: "Keep spreading at the same pace until you reach the <b>7♥</b>.",
     beats: ["reach the target"],
     actions: [
-      {t:'spread', x:38, y:50, count:18, dx:1.4, w:8, face:'up', prefix:'b', cards:[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{id:'tgt'}]},
-      {t:'repacket', id:'rest', cards:[{bulk:14}]},
+      {t:'repacket', id:'rest', cards:[{bulk:13},{rank:'10', suit:'♥', face:'up'}]},
+      {t:'spread', x:38, y:50, count:18, dx:1.4, w:8, face:'up', prefix:'b', cards:[
+        {rank:'4', suit:'♣'},{rank:'Q', suit:'♠'},{rank:'6', suit:'♣'},{rank:'8', suit:'♠'},{rank:'6', suit:'♦'},
+        {rank:'A', suit:'♣'},{rank:'7', suit:'♦'},{rank:'9', suit:'♦'},{rank:'K', suit:'♠'},{rank:'5', suit:'♠'},
+        {rank:'5', suit:'♣'},{rank:'J', suit:'♦'},{rank:'8', suit:'♣'},{rank:'4', suit:'♠'},{rank:'3', suit:'♠'},
+        {rank:'2', suit:'♦'},{rank:'A', suit:'♠'},{id:'tgt', rank:'7', suit:'♥'}]},
       {t:'move', id:'rest', x:82, y:50},
       {t:'hi', id:'tgt', on:true},
       {t:'label', id:'k', text:'the target — reached', x:50, y:88}
@@ -3529,12 +3594,12 @@ ANIMS.t54 = { steps: [
     actions: [
       {t:'hi', id:'tgt', on:false},
       {t:'remove', id:'tgt'},
-      {t:'card', id:'tgt', x:62, y:50, face:'down', w:9, ghost:true},
-      {t:'move', id:'tgt', x:48, y:65},
+      {t:'card', id:'tgt', rank:'7', suit:'♥', x:62, y:50, face:'up', w:9, z:30, ghost:true},
+      {t:'move', id:'tgt', x:48, y:68},
       {t:'note', id:'b', text:'riding flush underneath (Exposed)', x:50, y:26},
       {t:'label', id:'k', text:'culled under the spread', x:50, y:88}
     ]},
-  { caption: "Square the spread — and the target has arrived <b>on top of the deck</b>, exactly where you drew it.",
+  { caption: "Square the cards with the seven underneath the face-up deck. Turn the deck face down, then turn over the top card to check for the <b>7♥</b>.",
     climax: true,
     actions: [
       {t:'remove', id:'a0'},
@@ -3576,8 +3641,10 @@ ANIMS.t54 = { steps: [
       {t:'remove', id:'b16'},
       {t:'remove', id:'rest'},
       {t:'packet', id:'deck', x:50, y:50, w:13, cards:[{bulk:51}]},
+      {t:'flip', id:'tgt', to:'down'},
       {t:'reveal', id:'tgt'},
       {t:'move', id:'tgt', x:50, y:40, z:5},
+      {t:'flip', id:'tgt', to:'up'},
       {t:'hi', id:'tgt', on:true},
       {t:'unnote', id:'b'},
       {t:'hand', id:'rh', on:false},
@@ -3872,7 +3939,7 @@ ANIMS.t60 = { steps: [
       {t:'move', id:'sel', x:50, y:50, z:1},
       {t:'remove', id:'d'},
       {t:'packet', id:'fd1', x:28, y:46, n:13},
-      {t:'spread', x:42, y:46, count:6, dx:6, face:'up', w:8, prefix:'fu', cards:[{},{},{},{},{},{}]},
+      {t:'spread', x:42, y:46, count:6, dx:6, face:'up', w:8, prefix:'fu', cards:[{rank:'9', suit:'♣'},{rank:'J', suit:'♦'},{rank:'5', suit:'♣'},{rank:'6', suit:'♠'},{rank:'Q', suit:'♦'},{rank:'4', suit:'♣'}]},
       {t:'packet', id:'fd2', x:74, y:46, n:13},
       {t:'move', id:'fd1', x:38, y:50},
       {t:'move', id:'fd2', x:62, y:50},
@@ -4484,11 +4551,11 @@ ANIMS.t70 = { steps: [
 ]};
 
 ANIMS.t71 = { steps: [
-  { caption: "Homing Card — their card (tracked positionally; the article names none), shown, and <b>controlled to the top</b> to start. The natural sequel to the Ambitious Card.",
+  { caption: "Show the <b>7♥</b> on top of the deck. Follow the same seven through both returns.",
     beats: ["control"],
     actions: [
       {t:'packet', id:'deck', x:50, y:56, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:50, y:36, face:'up', w:12, z:5},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:36, face:'up', w:12, z:5},
       {t:'hi', id:'sel', on:true},
       {t:'label', id:'k', text:'their card — on top', x:50, y:88}
     ]},
@@ -4497,10 +4564,10 @@ ANIMS.t71 = { steps: [
     actions: [
       {t:'hi', id:'sel', on:false},
       {t:'remove', id:'sel'},
-      {t:'card', id:'sel', x:50, y:50, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:50, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:4, ghost:true},
       {t:'label', id:'k', text:'lost in the middle', x:50, y:88}
     ]},
-  { caption: "Return. Immediately control it back — a <b>double undercut</b> this phase — and show it back on top. It never really left.",
+  { caption: "Use a double undercut to bring the <b>7♥</b> back to the top. Turn it face up.",
     beats: ["return"],
     actions: [
       {t:'move', id:'sel', x:50, y:40},
@@ -4514,10 +4581,10 @@ ANIMS.t71 = { steps: [
     actions: [
       {t:'hi', id:'sel', on:false},
       {t:'remove', id:'sel'},
-      {t:'card', id:'sel', x:50, y:53, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:53, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:4, ghost:true},
       {t:'label', id:'k', text:'lost again — deeper', x:50, y:88}
     ]},
-  { caption: "This time it isn't on the deck at all: it is <b>produced from your hand</b>, where it homed to while the deck was being searched (Exposed view watched it travel). Each phase feels more impossible than the last — and then you end clean.",
+  { caption: "After the pass, palm the <b>7♥</b> from the top. Move your hand away from the deck, then bring the seven into view.",
     climax: true,
     actions: [
       {t:'move', id:'sel', x:74, y:36},
@@ -4776,7 +4843,7 @@ ANIMS.t77 = { steps: [
 ]};
 
 ANIMS.t78 = { steps: [
-  { caption: "Deal. The deck is dealt out into <b>face-down pairs</b> — twenty-six of them. Two pairs matter, and Exposed view knows which: in this run-through, one holds a thought-of <b>A♠</b>, and another holds its mate, the <b>A♥</b>. (The article names no cards.)",
+  { caption: "Deal 26 <b>face-down pairs</b>. Follow the A♠ and the A♥ in Exposed view. They are in different pairs.",
     beats: ["deal the pairs"],
     actions: [
       {t:'packet', id:'p0', x:10, y:36, w:5.5, n:2},
@@ -4908,7 +4975,7 @@ ANIMS.t79 = { steps: [
 ]};
 
 ANIMS.t80 = { steps: [
-  { caption: "Grip: deck in a one-hand grip, with tension built into the packet. The card that will shoot is the top one — declared here, named in Exposed view.",
+  { caption: "Grip the deck in one hand. Build a little tension in your fingers. Track the <b>top card</b>, the A♠.",
     beats: ["one-hand grip"],
     actions: [
       {t:'deck', id:'d', x:46, y:50, n:51},
@@ -5054,30 +5121,30 @@ ANIMS.t83 = { steps: [
 ]};
 
 ANIMS.t84 = { steps: [
-  { caption: "Display. A face-up card in view. What the audience can't see: <b>a second card hidden in grip behind it</b> (Exposed).",
+  { caption: "Show the <b>A♠</b>. Keep the 7♥ squared behind it. Exposed view separates the two faces so you can see their order.",
     beats: ["display"],
     actions: [
-      {t:'card', id:'hd', x:48, y:50, face:'up', w:14, ghost:true},
-      {t:'card', id:'fc', x:50, y:46, face:'up', w:14, z:3},
+      {t:'card', id:'hd', rank:'7', suit:'♥', x:40, y:48, face:'up', w:14, ghost:true},
+      {t:'card', id:'fc', rank:'A', suit:'♠', x:50, y:46, face:'up', w:14, z:3},
       {t:'hand', id:'rh', x:63, y:40, side:'right', on:true},
-      {t:'label', id:'k', text:'one card in view', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Flick. A sharp flick of the fingers — and in the blur <b>the cards exchange</b>: the shown card drops away into the hand, the hidden card takes its place. Hesitation turns a spark into a move.",
     beats: ["flick change"],
     actions: [
       {t:'hand', id:'rh', x:58, y:44, side:'right', on:true},
       {t:'rot', id:'fc', deg:24},
-      {t:'move', id:'fc', x:58, y:60, z:1},
       {t:'palm', id:'fc'},
+      {t:'move', id:'fc', x:67, y:56, z:1},
       {t:'move', id:'hd', x:50, y:46},
       {t:'reveal', id:'hd'},
       {t:'label', id:'k', text:'flick — exchanged in the blur', x:50, y:88}
     ]},
-  { caption: "<b>Hold.</b> Let the new face register. The change should feel like a spark, not a move.",
+  { caption: "Hold the <b>7♥</b> still. The ace stays hidden in your right hand.",
     beats: ["hold"], climax: true,
     actions: [
       {t:'hi', id:'hd', on:true},
-      {t:'label', id:'k', text:'hold the new face', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]},
   { caption: "Clean. On the offbeat, the extra card is ditched. Nothing left to find.",
     beats: ["clean-up"],
@@ -5089,72 +5156,74 @@ ANIMS.t84 = { steps: [
 ]};
 
 ANIMS.t85 = { steps: [
-  { caption: "Their card — remember it (tracked positionally; the article names none). Now watch where it turns up. Everywhere. And nowhere.",
+  { caption: "Show the <b>7♥</b>. Put it second from the top, just under the A♠. This practice sequence follows one seven through all the displays.",
     beats: ["their card"],
     actions: [
-      {t:'packet', id:'deck', x:50, y:56, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:50, y:38, face:'up', w:12, z:5},
+      {t:'packet', id:'deck', x:50, y:56, w:13, cards:[{bulk:50},{rank:'A', suit:'♠', face:'down'}]},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:38, face:'up', w:12, z:5},
       {t:'hi', id:'sel', on:true},
       {t:'label', id:'k', text:'their card', x:50, y:88}
     ]},
-  { caption: "“Here it is — on <b>top</b>…” A <b>double</b> is turned over and shown as their card: two cards handled as one, and the face you see belongs to the double. Their real card never reached the face of it (Exposed view keeps it underneath).",
+  { caption: "Turn the top two cards over as one. The <b>7♥</b> appears to be on top. Keep the pair square.",
     beats: ["double lift"],
     actions: [
       {t:'hi', id:'sel', on:false},
-      {t:'remove', id:'sel'},
-      {t:'card', id:'sel', x:50, y:46, face:'down', w:11, z:4, ghost:true},
       {t:'repacket', id:'deck', cards:[{bulk:50}]},
-      {t:'card', id:'dbl', x:50, y:34, face:'up', w:12, z:5},
-      {t:'hi', id:'dbl', on:true},
+      {t:'card', id:'ace', rank:'A', suit:'♠', x:41, y:43, face:'up', w:12, ghost:true},
+      {t:'move', id:'sel', x:50, y:37},
+      {t:'hi', id:'sel', on:true},
       {t:'label', id:'k', text:'“on top” — a double', x:50, y:88}
     ]},
-  { caption: "“No — in the <b>middle</b>…” The deck opens and a card is shown buried in the centre: another double, produced for the display. Their card has not moved from the top (Exposed). Sell every display — the vanish only hurts if they believed the earlier shows.",
+  { caption: "Turn the pair back down. Bury the top card, really the ace. Cut the lower half onto the top, keeping a break above the seven. Lift at the break and turn over the top card of the lower half to show the seven in the middle.",
     beats: ["false show"],
     actions: [
-      {t:'hi', id:'dbl', on:false},
-      {t:'remove', id:'dbl'},
+      {t:'hi', id:'sel', on:false},
+      {t:'remove', id:'ace'},
       {t:'remove', id:'deck'},
-      {t:'packet', id:'up', x:50, y:36, w:13, cards:[{bulk:24}]},
-      {t:'packet', id:'low', x:50, y:66, w:13, cards:[{bulk:26}]},
-      {t:'move', id:'sel', x:50, y:27},
-      {t:'card', id:'mid', x:50, y:51, face:'up', w:12, z:5},
-      {t:'hi', id:'mid', on:true},
-      {t:'label', id:'k', text:'“in the middle” — another double', x:50, y:88}
+      {t:'packet', id:'up', x:33, y:41, w:13, cards:[{bulk:26}]},
+      {t:'packet', id:'low', x:67, y:57, w:13, cards:[{rank:'A', suit:'♠', face:'down'},{bulk:24}]},
+      {t:'move', id:'sel', x:60, y:39},
+      {t:'hi', id:'sel', on:true},
+      {t:'label', id:'k', text:'Cut above the seven', x:50, y:88}
     ]},
-  { caption: "“No — on the <b>bottom</b>…” The deck turns and its bottom card is shown as theirs: a <b>switch</b> this time. Top, middle, bottom — each show a double or a switch, and each one more certain than the last.",
+  { caption: "Turn the seven face down and put the lifted half under the deck. Peel the seven alone into your empty hand. Drop the rest on it and tilt the deck to show the <b>7♥ on the bottom</b>.",
     beats: ["false show"],
     actions: [
-      {t:'hi', id:'mid', on:false},
-      {t:'remove', id:'mid'},
+      {t:'hi', id:'sel', on:false},
       {t:'remove', id:'up'},
       {t:'remove', id:'low'},
-      {t:'packet', id:'deck', x:50, y:50, w:13, cards:[{bulk:50}]},
-      {t:'move', id:'sel', x:50, y:41},
-      {t:'card', id:'bot', x:50, y:64, face:'up', w:12, z:5},
-      {t:'hi', id:'bot', on:true},
-      {t:'label', id:'k', text:'“on the bottom” — a switch', x:50, y:88}
+      {t:'packet', id:'deck', x:50, y:43, w:13, cards:[{bulk:26},{rank:'A', suit:'♠', face:'down'},{bulk:24}]},
+      {t:'move', id:'sel', x:50, y:61, z:60},
+      {t:'hi', id:'sel', on:true},
+      {t:'label', id:'k', text:'Shuffle the seven to the bottom', x:50, y:88}
     ]},
-  { caption: "Vanish. Search the deck — spread it out, all fifty-one remaining cards: <b>their card is gone</b>. (Exposed view: it left in the right hand, palmed during the last show.)",
+  { caption: "Palm the seven from the bottom while turning the deck face up. Spread all 51 remaining cards and let them look. Slip the palmed card into your pocket.",
     beats: ["vanish"],
     actions: [
-      {t:'hi', id:'bot', on:false},
-      {t:'remove', id:'bot'},
-      {t:'repacket', id:'deck', cards:[{bulk:51}]},
-      {t:'remove', id:'sel'},
-      {t:'card', id:'sel', x:50, y:41, face:'down', w:11},
+      {t:'hi', id:'sel', on:false},
       {t:'palm', id:'sel'},
       {t:'remove', id:'deck'},
-      {t:'spread', x:5, y:54, count:51, dx:1.75, w:7.5, face:'down', prefix:'v'},
+      {t:'spread', x:5, y:60, count:51, dx:1.78, w:7, face:'up', prefix:'v', cards:[
+        {rank:'3', suit:'♥'},{rank:'J', suit:'♥'},{rank:'9', suit:'♥'},{rank:'Q', suit:'♣'},{rank:'J', suit:'♠'},
+        {rank:'K', suit:'♣'},{rank:'9', suit:'♣'},{rank:'2', suit:'♥'},{rank:'8', suit:'♥'},{rank:'A', suit:'♥'},
+        {rank:'6', suit:'♥'},{rank:'5', suit:'♥'},{rank:'3', suit:'♣'},{rank:'Q', suit:'♥'},{rank:'7', suit:'♠'},
+        {rank:'9', suit:'♠'},{rank:'2', suit:'♠'},{rank:'8', suit:'♦'},{rank:'3', suit:'♦'},{rank:'K', suit:'♦'},
+        {rank:'4', suit:'♣'},{rank:'Q', suit:'♠'},{rank:'6', suit:'♣'},{rank:'8', suit:'♠'},{rank:'6', suit:'♦'},
+        {rank:'A', suit:'♣'},{rank:'7', suit:'♦'},{rank:'9', suit:'♦'},{rank:'K', suit:'♠'},{rank:'5', suit:'♠'},
+        {rank:'5', suit:'♣'},{rank:'J', suit:'♦'},{rank:'8', suit:'♣'},{rank:'4', suit:'♠'},{rank:'3', suit:'♠'},
+        {rank:'2', suit:'♦'},{rank:'A', suit:'♠'},{rank:'10', suit:'♥'},{rank:'J', suit:'♣'},{rank:'10', suit:'♠'},
+        {rank:'Q', suit:'♦'},{rank:'4', suit:'♥'},{rank:'A', suit:'♦'},{rank:'6', suit:'♠'},{rank:'4', suit:'♦'},
+        {rank:'2', suit:'♣'},{rank:'10', suit:'♦'},{rank:'K', suit:'♥'},{rank:'7', suit:'♣'},{rank:'10', suit:'♣'},
+        {rank:'5', suit:'♦'}]},
       {t:'move', id:'sel', x:78, y:38},
       {t:'hand', id:'rh', x:84, y:30, side:'right', on:true},
       {t:'label', id:'k', text:'nowhere in the deck', x:50, y:88}
     ]},
-  { caption: "Produce. It turns up where it shouldn't — drawn from the <b>pocket</b> it travelled to while everyone was busy searching the deck. Everywhere and nowhere, and the pace is what made it play: each false show felt more certain than the last.",
+  { caption: "Ask where they last saw the seven. Draw the <b>7♥</b> from your pocket and show it.",
     climax: true,
     actions: [
       {t:'unpalm', id:'sel'},
       {t:'move', id:'sel', x:76, y:32},
-      {t:'flip', id:'sel', to:'up'},
       {t:'hi', id:'sel', on:true},
       {t:'scale', id:'sel', s:1.08},
       {t:'hand', id:'rh', on:false},
@@ -5218,23 +5287,34 @@ ANIMS.t86 = { steps: [
 ]};
 
 ANIMS.t87 = { steps: [
-  { caption: "Show a <b>red-backed deck</b>: backs clearly displayed, faces free. The whole colour rests on a single card — the red-backed cover card on top (Exposed).",
+  { caption: "Place one <b>red-backed cover card</b> squarely over a blue-backed deck. Show only the top back and keep the edges aligned.",
     beats: ["show red"],
     actions: [
       {t:'packet', id:'dk', x:50, y:56, w:13, cards:[{bulk:52}]},
-      {t:'card', id:'cov', x:50, y:47, face:'down', w:12, z:4, secret:{}},
+      {t:'card', id:'cov', x:50, y:56, face:'down', w:15, z:4},
       {t:'hand', id:'rh', x:63, y:44, side:'right', on:true},
       {t:'label', id:'k', text:'red-backed deck', x:50, y:88}
     ]},
-  { caption: "Spread the faces — completely, freely. <b>The cover card does its work from the palm</b> (Exposed); the faces were never the secret.",
+  { caption: "Palm the red cover as you turn the deck face up. Spread the <b>52 ordinary faces</b>. Keep the cover out of sight.",
     beats: ["spread faces"],
     actions: [
       {t:'palm', id:'cov'},
       {t:'remove', id:'dk'},
-      {t:'spread', x:6, y:50, count:52, dx:1.7, w:7, face:'up', prefix:'f'},
+      {t:'spread', x:6, y:50, count:52, dx:1.7, w:7, face:'up', prefix:'f', cards:[
+        {rank:'3', suit:'♥'},{rank:'J', suit:'♥'},{rank:'9', suit:'♥'},{rank:'Q', suit:'♣'},{rank:'J', suit:'♠'},
+        {rank:'K', suit:'♣'},{rank:'9', suit:'♣'},{rank:'2', suit:'♥'},{rank:'8', suit:'♥'},{rank:'A', suit:'♥'},
+        {rank:'6', suit:'♥'},{rank:'5', suit:'♥'},{rank:'3', suit:'♣'},{rank:'Q', suit:'♥'},{rank:'7', suit:'♠'},
+        {rank:'9', suit:'♠'},{rank:'2', suit:'♠'},{rank:'8', suit:'♦'},{rank:'3', suit:'♦'},{rank:'K', suit:'♦'},
+        {rank:'4', suit:'♣'},{rank:'Q', suit:'♠'},{rank:'6', suit:'♣'},{rank:'8', suit:'♠'},{rank:'6', suit:'♦'},
+        {rank:'A', suit:'♣'},{rank:'7', suit:'♦'},{rank:'9', suit:'♦'},{rank:'K', suit:'♠'},{rank:'5', suit:'♠'},
+        {rank:'5', suit:'♣'},{rank:'J', suit:'♦'},{rank:'8', suit:'♣'},{rank:'4', suit:'♠'},{rank:'3', suit:'♠'},
+        {rank:'2', suit:'♦'},{rank:'A', suit:'♠'},{rank:'10', suit:'♥'},{rank:'7', suit:'♥'},{rank:'J', suit:'♣'},
+        {rank:'10', suit:'♠'},{rank:'Q', suit:'♦'},{rank:'4', suit:'♥'},{rank:'A', suit:'♦'},{rank:'6', suit:'♠'},
+        {rank:'4', suit:'♦'},{rank:'2', suit:'♣'},{rank:'10', suit:'♦'},{rank:'K', suit:'♥'},{rank:'7', suit:'♣'},
+        {rank:'10', suit:'♣'},{rank:'5', suit:'♦'}]},
       {t:'label', id:'k', text:'faces shown freely', x:50, y:88}
     ]},
-  { caption: "A sequence of turns and squares sets the change — and in the turning, <b>the red cover card is ditched</b>. Nothing else about the deck changes. It never needed to.",
+  { caption: "Square the deck and pocket the cover under the gesture of turning the deck face down. A <b>blue back</b> now shows.",
     beats: ["the turn"],
     actions: [
       {t:'remove', id:'f0'},
@@ -5352,10 +5432,10 @@ ANIMS.t88 = { steps: [
 ]};
 
 ANIMS.t89 = { steps: [
-  { caption: "Deck in the <b>right hand</b>, top card targeted — the A♠. The left hand stays free the whole time.",
+  { caption: "Deck in the <b>right hand</b>, top card targeted — the A♠. Keep your left hand free for now.",
     beats: ["top targeted"],
     actions: [
-      {t:'deck', id:'d', x:44, y:50, n:52},
+      {t:'deck', id:'d', x:44, y:50, n:51},
       {t:'card', id:'top', rank:'A', suit:'♠', x:44, y:42, face:'down', w:12, z:5, secret:{rank:'A', suit:'♠'}},
       {t:'hand', id:'rh', x:58, y:44, side:'right', on:true},
       {t:'hi', id:'top', on:true},
@@ -5737,12 +5817,12 @@ ANIMS.t97 = { steps: [
 ;
 
 ANIMS.t98 = { steps: [
-  { caption: "Target: the <b>second card from the bottom</b>. The bottom card itself never leaves the deck — keep your eye on it (the separate card, Exposed, is the target above it).",
+  { caption: "Set the <b>7♥</b> directly above the bottom card, the A♠. In Exposed view, watch which card stays behind.",
     beats: ["second from bottom"],
     actions: [
       {t:'packet', id:'dk', x:44, y:52, w:13, cards:[{bulk:50}]},
-      {t:'card', id:'bot', x:44, y:62, face:'down', w:11, z:2},
-      {t:'card', id:'grk', x:44, y:59, face:'down', w:11, z:3, ghost:true},
+      {t:'card', id:'bot', rank:'A', suit:'♠', x:44, y:62, face:'down', secret:{rank:'A', suit:'♠'}, w:11, z:2},
+      {t:'card', id:'grk', rank:'7', suit:'♥', x:57, y:58, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:3, ghost:true},
       {t:'hand', id:'lh', x:31, y:57, side:'left', on:true},
       {t:'note', id:'b', text:'target: second from bottom (Exposed)', x:62, y:24},
       {t:'label', id:'k', text:'the greek deal', x:50, y:88}
@@ -5755,9 +5835,9 @@ ANIMS.t98 = { steps: [
       {t:'move', id:'grk', x:70, y:50, z:5},
       {t:'move', id:'dk', x:42, y:50},
       {t:'unnote', id:'b'},
-      {t:'label', id:'k', text:'dealt — from the bottom', x:50, y:88}
+      {t:'label', id:'k', text:'Dealt from second to bottom', x:50, y:88}
     ]},
-  { caption: "The dealt card was second-from-bottom all along — and the <b>bottom card is still there</b>. Rare, powerful, extremely angle-sensitive: practice in a mirror at half speed — if you can see the bottom edge, so can they.",
+  { caption: "Turn over the dealt card. It should be the <b>7♥</b>. The A♠ stays at the bottom throughout.",
     beats: ["the proof"], climax: true,
     actions: [
       {t:'flip', id:'grk', to:'up'},
@@ -5928,7 +6008,7 @@ ANIMS.t103 = { steps: [
       {t:'deck', id:'d', x:50, y:52, n:52},
       {t:'label', id:'k', text:'think of any card', x:50, y:88}
     ]},
-  { caption: "The process is <b>invisible narrowing</b>: wording and timing steer the thought. Picture a card — a bright one, a picture card — and most minds land in the same small neighbourhood. The article's own example target: the Queen of Hearts.",
+  { caption: "Ask them to picture a bright card, then a picture card. You’re hoping for the <b>Q♥</b>. They can still think of another card.",
     beats: ["the steer"],
     actions: [
       {t:'hand', id:'rh', x:64, y:40, side:'right', on:true},
@@ -6050,10 +6130,10 @@ ANIMS.t105 = { steps: [
 ]};
 
 ANIMS.t106 = { steps: [
-  { caption: "Tell the story first — Hickok, the saloon, the hand he was holding when he was shot. Under the story, the deck is <b>stacked</b>: Exposed view shows the top five cards — the two black aces, the two black eights, and one indifferent card.",
+  { caption: "Start with the top five cards in this order, from the top down. <b>A♠, A♣, 8♠, 8♣, 3♦.</b> Introduce the legend of Wild Bill Hickok’s last hand.",
     beats: ["the stack"],
     actions: [
-      {t:'packet', id:'deck', x:50, y:54, w:13, cards:[{bulk:47},{bulk:1},{rank:'8', suit:'♣', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'A', suit:'♣', face:'down'},{rank:'A', suit:'♠', face:'down'}]},
+      {t:'packet', id:'deck', x:50, y:54, w:13, cards:[{bulk:47},{rank:'3', suit:'♦', face:'down'},{rank:'8', suit:'♣', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'A', suit:'♣', face:'down'},{rank:'A', suit:'♠', face:'down'}]},
       {t:'note', id:'b', text:'prediction: aces and eights', x:50, y:24},
       {t:'label', id:'k', text:'the Dead Man\'s Hand — stacked', x:50, y:88}
     ]},
@@ -6061,7 +6141,7 @@ ANIMS.t106 = { steps: [
     beats: ["the deal"],
     actions: [
       {t:'repacket', id:'deck', cards:[{bulk:47}]},
-      {t:'packet', id:'hand', x:50, y:44, w:12, cards:[{rank:'A', suit:'♠', face:'down'},{rank:'A', suit:'♣', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'8', suit:'♣', face:'down'},{bulk:1}]},
+      {t:'packet', id:'hand', x:50, y:44, w:12, cards:[{rank:'A', suit:'♠', face:'down'},{rank:'A', suit:'♣', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'8', suit:'♣', face:'down'},{rank:'3', suit:'♦', face:'down'}]},
       {t:'hand', id:'rh', x:63, y:36, side:'right', on:true},
       {t:'label', id:'k', text:'five cards dealt', x:50, y:88}
     ]},
@@ -6071,7 +6151,7 @@ ANIMS.t106 = { steps: [
       {t:'move', id:'hand', x:50, y:50},
       {t:'label', id:'k', text:'the prediction: aces and eights', x:50, y:88}
     ]},
-  { caption: "Turn them over: <b>black aces and black eights</b> — the Dead Man's Hand, with one indifferent card riding along, exactly as the legend holds it. History and cards collide.",
+  { caption: "Turn over the five cards. Point to the <b>black aces and black eights</b>. The fifth card, here the 3♦, plays no part in the prediction.",
     climax: true,
     actions: [
       {t:'remove', id:'hand'},
@@ -6079,7 +6159,7 @@ ANIMS.t106 = { steps: [
       {t:'card', id:'a2', rank:'A', suit:'♣', x:36, y:48, face:'up', w:11, z:5},
       {t:'card', id:'e1', rank:'8', suit:'♠', x:50, y:48, face:'up', w:11, z:5},
       {t:'card', id:'e2', rank:'8', suit:'♣', x:64, y:48, face:'up', w:11, z:5},
-      {t:'card', id:'fifth', x:78, y:48, face:'up', w:11, z:5},
+      {t:'card', id:'fifth', rank:'3', suit:'♦', x:78, y:48, face:'up', w:11, z:5},
       {t:'hi', id:'a1', on:true},
       {t:'hi', id:'a2', on:true},
       {t:'hi', id:'e1', on:true},
@@ -6209,12 +6289,12 @@ ANIMS.t109 = { steps: [
 ]};
 
 ANIMS.t110 = { steps: [
-  { caption: "Hold. A card in the right hand; the deck in the left with a <b>known bottom card</b> (Exposed). The pass is about to trade one for the other.",
+  { caption: "Hold the <b>A♠</b> face down in your right hand. Hold the deck in your left hand with the <b>7♥</b> on the bottom.",
     beats: ["the hold"],
     actions: [
       {t:'packet', id:'dk', x:40, y:54, w:13, cards:[{bulk:50}]},
-      {t:'card', id:'bot', x:40, y:63, face:'down', w:11, z:3, ghost:true},
-      {t:'card', id:'hc', x:64, y:44, face:'down', w:12},
+      {t:'card', id:'bot', rank:'7', suit:'♥', x:40, y:63, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:3, ghost:true},
+      {t:'card', id:'hc', rank:'A', suit:'♠', x:64, y:44, face:'down', secret:{rank:'A', suit:'♠'}, w:12},
       {t:'hand', id:'lh', x:29, y:58, side:'left', on:true},
       {t:'hand', id:'rh', x:71, y:36, side:'right', on:true},
       {t:'label', id:'k', text:'card in hand · known bottom', x:50, y:88}
@@ -6224,7 +6304,7 @@ ANIMS.t110 = { steps: [
     actions: [
       {t:'move', id:'hc', x:40, y:60, z:4},
       {t:'remove', id:'hc'},
-      {t:'repacket', id:'dk', cards:[{bulk:51}]},
+      {t:'repacket', id:'dk', cards:[{rank:'A', suit:'♠', face:'down'},{bulk:50}]},
       {t:'reveal', id:'bot'},
       {t:'move', id:'bot', x:64, y:44, z:4},
       {t:'label', id:'k', text:'switched in the pass', x:50, y:88}
@@ -6236,7 +6316,7 @@ ANIMS.t110 = { steps: [
       {t:'hand', id:'rh', x:77, y:42, side:'right', on:true},
       {t:'label', id:'k', text:'hand moves on', x:50, y:88}
     ]},
-  { caption: "The card in the hand is now the deck's <b>bottom card</b>; the old card is buried in the deck. Same rule as the top change: the gesture must make sense — speed is secondary.",
+  { caption: "Turn the card in your right hand face up. It should be the <b>7♥</b>. Check that the ace is now on the bottom of the deck.",
     beats: ["the cover"], climax: true,
     actions: [
       {t:'flip', id:'bot', to:'up'},
@@ -6248,7 +6328,7 @@ ANIMS.t110 = { steps: [
 ]};
 
 ANIMS.t111 = { steps: [
-  { caption: "Flushtration Count — a packet of four cards. Its <b>bottom card is the A♠</b> (Exposed view shows the whole stack; the article names no card, so the ace and its packet-mates are this run-through's example). Remember that face — it is the only one this count will ever show.",
+  { caption: "Hold four cards with the <b>A♠ on the bottom</b>. Watch how often the same face comes back into view.",
     beats: ["the packet"],
     actions: [
       {t:'packet', id:'pkt', x:44, y:50, w:13, cards:[{rank:'A', suit:'♠', face:'down'},{rank:'7', suit:'♣', face:'down'},{rank:'9', suit:'♦', face:'down'},{rank:'J', suit:'♥', face:'down'}]},
@@ -6646,17 +6726,17 @@ ANIMS.t118 = { steps: [
 ]};
 
 ANIMS.t119 = { steps: [
-  { caption: "Multiple Shift — <b>three selections</b>, from three spectators (tracked positionally; the article names no cards). Clean insertions matter more than a fast shift.",
+  { caption: "Follow the <b>A♠, 7♥ and 4♣</b> through one multiple shift. Show each selection before inserting it.",
     beats: ["three selections"],
     actions: [
       {t:'packet', id:'deck', x:50, y:56, w:13, cards:[{bulk:49}]},
-      {t:'card', id:'s1', x:32, y:32, face:'up', w:10, z:5},
-      {t:'card', id:'s2', x:50, y:28, face:'up', w:10, z:5},
-      {t:'card', id:'s3', x:68, y:32, face:'up', w:10, z:5},
+      {t:'card', id:'s1', rank:'A', suit:'♠', x:32, y:32, face:'up', w:10, z:5},
+      {t:'card', id:'s2', rank:'7', suit:'♥', x:50, y:28, face:'up', w:10, z:5},
+      {t:'card', id:'s3', rank:'4', suit:'♣', x:68, y:32, face:'up', w:10, z:5},
       {t:'hi', id:'s1', on:true},
       {t:'hi', id:'s2', on:true},
       {t:'hi', id:'s3', on:true},
-      {t:'label', id:'k', text:'three selections inserted', x:50, y:88}
+      {t:'label', id:'k', text:'three selections shown', x:50, y:88}
     ]},
   { caption: "Insert. Each card goes in at a <b>different depth</b>, fairly — with breaks or steps held at each one. Exposed view keeps the three separated inside the squared deck; to the audience, they're simply lost.",
     beats: ["insert"],
@@ -6664,23 +6744,23 @@ ANIMS.t119 = { steps: [
       {t:'remove', id:'s1'},
       {t:'remove', id:'s2'},
       {t:'remove', id:'s3'},
-      {t:'card', id:'s1', x:50, y:46, face:'down', w:10, z:4, ghost:true},
-      {t:'card', id:'s2', x:50, y:52, face:'down', w:10, z:4, ghost:true},
-      {t:'card', id:'s3', x:50, y:58, face:'down', w:10, z:4, ghost:true},
-      {t:'note', id:'b', text:'breaks and steps held at each depth', x:74, y:38},
+      {t:'card', id:'s1', rank:'A', suit:'♠', x:36, y:41, face:'down', secret:{rank:'A', suit:'♠'}, w:10, z:4, ghost:true},
+      {t:'card', id:'s2', rank:'7', suit:'♥', x:50, y:53, face:'down', secret:{rank:'7', suit:'♥'}, w:10, z:4, ghost:true},
+      {t:'card', id:'s3', rank:'4', suit:'♣', x:64, y:65, face:'down', secret:{rank:'4', suit:'♣'}, w:10, z:4, ghost:true},
+      {t:'note', id:'b', text:'breaks and steps held at each depth', x:50, y:21},
       {t:'label', id:'k', text:'inserted at different depths', x:50, y:88}
     ]},
   { caption: "Shift. <b>One action</b> gathers them all — every held break closes the same way, and the three selections travel together. If the inserts looked fair, the gather is invisible.",
     beats: ["the shift"],
     actions: [
-      {t:'move', id:'s1', x:50, y:40},
-      {t:'move', id:'s2', x:50, y:37},
-      {t:'move', id:'s3', x:50, y:34},
+      {t:'move', id:'s1', x:36, y:35},
+      {t:'move', id:'s2', x:50, y:35},
+      {t:'move', id:'s3', x:64, y:35},
       {t:'hand', id:'rh', x:64, y:30, side:'right', on:true},
       {t:'unnote', id:'b'},
       {t:'label', id:'k', text:'a single shift gathers them', x:50, y:88}
     ]},
-  { caption: "Arrive. <b>All three on top</b> (or bottom — the same shift serves both) — the engine inside multi-selection routines and ace assemblies.",
+  { caption: "Take the top three cards and turn them face up. Check that you have the <b>A♠, 7♥ and 4♣</b>.",
     climax: true,
     actions: [
       {t:'reveal', id:'s1'},
@@ -6831,29 +6911,29 @@ ANIMS.t122 = { steps: [
 ]};
 
 ANIMS.t123 = { steps: [
-  { caption: "Display. A face-up card in view — with <b>a second card hidden beneath it</b> (Exposed), squared so the two read as one.",
+  { caption: "Display the <b>A♠</b> with the 7♥ directly underneath. Square the pair so only the ace shows.",
     beats: ["display"],
     actions: [
-      {t:'card', id:'und', x:48, y:50, face:'up', w:14, ghost:true},
-      {t:'card', id:'top', x:50, y:46, face:'up', w:14, z:3},
+      {t:'card', id:'und', rank:'7', suit:'♥', x:40, y:48, face:'up', w:14, ghost:true},
+      {t:'card', id:'top', rank:'A', suit:'♠', x:50, y:46, face:'up', w:14, z:3},
       {t:'hand', id:'rh', x:62, y:40, side:'right', on:true},
-      {t:'label', id:'k', text:'face-up card in view', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Wipe. A covering motion passes across — the face card is <b>slid away under cover</b>, and the card beneath is left in its place.",
     beats: ["downs change"],
     actions: [
       {t:'hand', id:'rh', x:52, y:44, side:'right', on:true},
-      {t:'move', id:'top', x:64, y:58, z:1},
       {t:'palm', id:'top'},
+      {t:'move', id:'top', x:66, y:56, z:1},
       {t:'move', id:'und', x:50, y:46},
       {t:'reveal', id:'und'},
       {t:'label', id:'k', text:'the wipe', x:50, y:88}
     ]},
-  { caption: "Reveal. The wipe clears and a <b>new face</b> registers. Smooth and direct — older than most color changes still in use; no snap required.",
+  { caption: "As your hand clears, let them see the <b>7♥</b>. Hold it in the same spot as the ace.",
     beats: ["reveal"], climax: true,
     actions: [
       {t:'hi', id:'und', on:true},
-      {t:'label', id:'k', text:'new face', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]},
   { caption: "Clean. The stolen face card is ditched as the hand leaves. Nothing remains but the change.",
     beats: ["clean-up"],
@@ -6865,58 +6945,58 @@ ANIMS.t123 = { steps: [
 ]};
 
 ANIMS.t124 = { steps: [
-  { caption: "Face. A card lies face-up on the deck. In the right palm rides the <b>change card</b> (Exposed), ready before the hand ever moves.",
+  { caption: "Set the <b>A♠</b> face up on the deck. Conceal the 7♥ face up in your right palm, ready to slide over it.",
     beats: ["the face"],
     actions: [
       {t:'packet', id:'dk', x:50, y:57, w:13, cards:[{bulk:50}]},
-      {t:'card', id:'fc', x:50, y:44, face:'up', w:13, z:3},
-      {t:'card', id:'hd', x:68, y:36, face:'up', w:11},
+      {t:'card', id:'fc', rank:'A', suit:'♠', x:50, y:44, face:'up', w:13, z:3},
+      {t:'card', id:'hd', rank:'7', suit:'♥', x:68, y:36, face:'up', w:13},
       {t:'palm', id:'hd'},
       {t:'hand', id:'rh', x:73, y:30, side:'right', on:true},
-      {t:'label', id:'k', text:'face card on the deck', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Brush. The right hand sweeps across in one continuous stroke: the palmed card is <b>deposited</b> as the old face is <b>picked up under the palm</b>. Any pause mid-brush turns it into a move.",
     beats: ["paintbrush change"],
     actions: [
       {t:'hand', id:'rh', x:52, y:40, side:'right', on:true},
       {t:'move', id:'hd', x:50, y:44, z:4},
-      {t:'unpalm', id:'hd'},
       {t:'palm', id:'fc'},
+      {t:'unpalm', id:'hd'},
       {t:'move', id:'fc', x:68, y:36, z:4},
       {t:'label', id:'k', text:'the brush', x:50, y:88}
     ]},
-  { caption: "The hand clears — and leaves <b>a different face</b> behind. A cousin of the Erdnase change with a softer stroke: texture, not flash.",
+  { caption: "The hand clears, leaving the <b>7♥</b> on the deck. Carry the ace away in your palm.",
     beats: ["the deposit"], climax: true,
     actions: [
       {t:'hand', id:'rh', x:76, y:28, side:'right', on:true},
       {t:'remove', id:'fc'},
       {t:'hi', id:'hd', on:true},
       {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'a different face left behind', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]}
 ]};
 
 ANIMS.t125 = { steps: [
-  { caption: "Setup. The face card is displayed. Beneath it, squared as one with it, waits the <b>second card</b> (Exposed) — ready before anything moves.",
+  { caption: "Show the <b>A♠</b> face up on the deck with the 7♥ face up immediately beneath it. Keep both cards square.",
     beats: ["setup"],
     actions: [
       {t:'packet', id:'dk', x:50, y:57, w:13, cards:[{bulk:50}]},
-      {t:'card', id:'sc', x:48, y:46, face:'up', w:13, z:2, ghost:true},
-      {t:'card', id:'fc', x:50, y:44, face:'up', w:13, z:3},
+      {t:'card', id:'sc', rank:'7', suit:'♥', x:41, y:46, face:'up', w:13, z:2, ghost:true},
+      {t:'card', id:'fc', rank:'A', suit:'♠', x:50, y:44, face:'up', w:13, z:3},
       {t:'hand', id:'rh', x:64, y:36, side:'right', on:true},
-      {t:'label', id:'k', text:'face card displayed', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Wave. The right hand passes over in a <b>soft, continuous motion</b> — the face card is drawn away under the wave, and the second card is left as the new face.",
     beats: ["vernon change"],
     actions: [
       {t:'hand', id:'rh', x:50, y:38, side:'right', on:true},
-      {t:'move', id:'fc', x:64, y:38, z:4},
       {t:'palm', id:'fc'},
+      {t:'move', id:'fc', x:67, y:38, z:4},
       {t:'move', id:'sc', x:50, y:44},
       {t:'reveal', id:'sc'},
       {t:'label', id:'k', text:'the wave', x:50, y:88}
     ]},
-  { caption: "Leave. The hand clears. The new face was <b>deposited, not placed</b> — there is no single moment to point at.",
+  { caption: "Carry the ace away as your hand clears the deck. The <b>7♥</b> has stayed in place the whole time.",
     beats: ["the leave"],
     actions: [
       {t:'hand', id:'rh', x:74, y:30, side:'right', on:true},
@@ -6928,7 +7008,7 @@ ANIMS.t125 = { steps: [
     actions: [
       {t:'hi', id:'sc', on:true},
       {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'let it breathe', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]}
 ]};
 
@@ -7270,14 +7350,14 @@ ANIMS.t133 = { steps: [
 ]};
 
 ANIMS.t134 = { steps: [
-  { caption: "The deck's face card is in view — and the card <b>directly beneath it</b> is the one that will remain. The right hand is about to steal the face card away.",
+  { caption: "Start with the <b>A♠</b> face up on the deck, with the 7♥ face up just beneath it. The right hand will steal the ace.",
     beats: ["the face"],
     actions: [
       {t:'packet', id:'dk', x:50, y:57, w:13, cards:[{bulk:50}]},
-      {t:'card', id:'bf', x:48, y:46, face:'up', w:13, z:2},
-      {t:'card', id:'fc', x:50, y:44, face:'up', w:13, z:3},
+      {t:'card', id:'bf', rank:'7', suit:'♥', x:41, y:46, face:'up', w:13, z:2, ghost:true},
+      {t:'card', id:'fc', rank:'A', suit:'♠', x:50, y:44, face:'up', w:13, z:3},
       {t:'hand', id:'rh', x:64, y:38, side:'right', on:true},
-      {t:'label', id:'k', text:'face card will change', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Cover. The right hand passes over the face card, briefly. <b>The cover is the whole secret</b> — the steal happens inside it.",
     beats: ["cover"],
@@ -7288,18 +7368,20 @@ ANIMS.t134 = { steps: [
   { caption: "Steal. Under cover, the face card is <b>side-stolen</b> into the hand. The card beneath becomes the new face — it was never touched.",
     beats: ["side steal"],
     actions: [
-      {t:'move', id:'fc', x:70, y:42, z:4},
       {t:'palm', id:'fc'},
+      {t:'move', id:'fc', x:70, y:42, z:4},
+      {t:'move', id:'bf', x:50, y:44},
+      {t:'reveal', id:'bf'},
       {t:'hand', id:'rh', x:73, y:36, side:'right', on:true},
       {t:'label', id:'k', text:'side-stolen', x:50, y:88}
     ]},
-  { caption: "Clear. The hand moves away and the <b>change registers</b>: a new face, arrived at by subtraction. Built on the side steal — if the steal is invisible, the change is free.",
+  { caption: "Move your hand away and pause on the <b>7♥</b>. The seven stayed in place while the ace slid away.",
     beats: ["clear"], climax: true,
     actions: [
       {t:'remove', id:'fc'},
       {t:'hi', id:'bf', on:true},
       {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'change registered', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]}
 ]};
 
@@ -7552,7 +7634,7 @@ ANIMS.t140 = { steps: [
 ]};
 
 ANIMS.t141 = { steps: [
-  { caption: "Display. <b>Four aces, face up</b> — the article's usual case. Clean displays before the switch matter most: everything after depends on these being believed.",
+  { caption: "Display <b>four aces face up</b>. Pause long enough for everyone to see the suits before the switch.",
     beats: ["the display"],
     actions: [
       {t:'spread', x:16, y:34, count:4, dx:13, w:11, face:'up', prefix:'a', cards:[{id:'a0', rank:'A', suit:'♠'},{id:'a1', rank:'A', suit:'♥'},{id:'a2', rank:'A', suit:'♦'},{id:'a3', rank:'A', suit:'♣'}]},
@@ -7682,12 +7764,12 @@ ANIMS.t142 = { steps: [
 ] };
 
 ANIMS.t143 = { steps: [
-  { caption: "Square. The deck is <b>momentarily squared</b> — flush, no push-off, no preparation. Under the top card sits the second (Exposed).",
+  { caption: "Square the deck with the <b>A♠</b> on top and the <b>7♥</b> second. Watch both cards in Exposed view.",
     beats: ["squared deck"],
     actions: [
       {t:'packet', id:'dk', x:42, y:54, w:13, cards:[{bulk:50}]},
-      {t:'card', id:'sec', x:42, y:47, face:'down', w:11, z:3, ghost:true},
-      {t:'card', id:'top', x:42, y:45, face:'down', w:11, z:4},
+      {t:'card', id:'sec', rank:'7', suit:'♥', x:55, y:52, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:3, ghost:true},
+      {t:'card', id:'top', rank:'A', suit:'♠', x:42, y:45, face:'down', secret:{rank:'A', suit:'♠'}, w:11, z:4},
       {t:'hand', id:'lh', x:30, y:58, side:'left', on:true},
       {t:'hand', id:'rh', x:58, y:42, side:'right', on:true},
       {t:'label', id:'k', text:'deck squared — flush', x:50, y:88}
@@ -7701,7 +7783,7 @@ ANIMS.t143 = { steps: [
       {t:'hand', id:'rh', x:66, y:44, side:'right', on:true},
       {t:'label', id:'k', text:'second card — struck', x:50, y:88}
     ]},
-  { caption: "The dealt card was the <b>second</b> — and the top card is still on top. Strike seconds reward timing over setup, and they're more angle-sensitive than push-off seconds: mirror work is mandatory.",
+  { caption: "Turn over the dealt card. The <b>7♥</b> has left the deck and the A♠ is still on top.",
     beats: ["top stays"], climax: true,
     actions: [
       {t:'flip', id:'sec', to:'up'},
@@ -7713,68 +7795,68 @@ ANIMS.t143 = { steps: [
 ]};
 
 ANIMS.t144 = { steps: [
-  { caption: "Display. A face-up card in view — a double, though only Exposed view can tell. <b>Cardini's lesson: less is more.</b>",
+  { caption: "Show the <b>A♠</b> with the 7♥ squared behind it. Exposed view separates the cards to show the double.",
     beats: ["display"],
     actions: [
-      {t:'card', id:'bk', x:48, y:50, face:'up', w:14, ghost:true},
-      {t:'card', id:'fc', x:50, y:46, face:'up', w:14, z:3},
+      {t:'card', id:'bk', rank:'7', suit:'♥', x:40, y:48, face:'up', w:14, ghost:true},
+      {t:'card', id:'fc', rank:'A', suit:'♠', x:50, y:46, face:'up', w:14, z:3},
       {t:'hand', id:'rh', x:62, y:40, side:'right', on:true},
-      {t:'label', id:'k', text:'a card in view', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Snap. A sharp wrist turn: the face card snaps to the back of the pair and <b>the card behind takes its place</b>. Quick, economical — nothing extra moves.",
     beats: ["cardini change"],
     actions: [
       {t:'rot', id:'fc', deg:-28},
-      {t:'move', id:'fc', x:47, y:51, z:1},
+      {t:'move', id:'fc', x:50, y:46, z:1},
+      {t:'rot', id:'fc', deg:0},
       {t:'move', id:'bk', x:50, y:46, z:3},
       {t:'reveal', id:'bk'},
       {t:'hand', id:'rh', x:58, y:42, side:'right', on:true},
       {t:'label', id:'k', text:'the snap exchange', x:50, y:88}
     ]},
-  { caption: "<b>Hold.</b> The new face registers and the hands go still. Don't decorate the change — land it and stop.",
+  { caption: "Pause on the <b>7♥</b> and hold the two cards square. Keep the ace hidden behind it.",
     beats: ["hold"], climax: true,
     actions: [
-      {t:'rot', id:'fc', deg:0},
       {t:'hi', id:'bk', on:true},
       {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'land it and stop', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]}
 ]};
 
 ANIMS.t145 = { steps: [
-  { caption: "Spin. A card — really a double (Exposed) — begins to <b>twirl in a continuous motion</b>. The spin is the cover and the effect in one.",
+  { caption: "Start a smooth twirl with the <b>A♠</b> in front and the 7♥ squared behind it. Keep the pair spinning through the change.",
     beats: ["the spin"],
     actions: [
-      {t:'card', id:'bk', x:48, y:50, face:'up', w:14, ghost:true},
-      {t:'card', id:'fc', x:50, y:46, face:'up', w:14, z:3},
+      {t:'card', id:'bk', rank:'7', suit:'♥', x:40, y:48, face:'up', w:14, ghost:true},
+      {t:'card', id:'fc', rank:'A', suit:'♠', x:50, y:46, face:'up', w:14, z:3},
       {t:'rot', id:'bk', deg:120},
       {t:'rot', id:'fc', deg:120},
       {t:'hand', id:'rh', x:62, y:40, side:'right', on:true},
-      {t:'label', id:'k', text:'the double spins', x:50, y:88}
+      {t:'label', id:'k', text:'Show the A♠', x:50, y:88}
     ]},
   { caption: "Exchange. Mid-spin, under the blur, <b>the faces exchange</b> — the front card rotates away to the back and its partner turns into view. The motion never stops, so there is no moment to catch.",
     beats: ["shapeshifter change"],
     actions: [
       {t:'rot', id:'bk', deg:300},
       {t:'rot', id:'fc', deg:300},
-      {t:'move', id:'fc', x:48, y:50, z:1},
+      {t:'move', id:'fc', x:50, y:46, z:1},
       {t:'move', id:'bk', x:50, y:46, z:3},
       {t:'reveal', id:'bk'},
       {t:'label', id:'k', text:'mid-spin exchange', x:50, y:88}
     ]},
-  { caption: "<b>Stop.</b> The spin dies on the new face, held still. A wobbly twirl kills the morph — the spin must look intentional, smooth, effortless.",
+  { caption: "Stop the spin with the <b>7♥</b> facing them. Keep the ace squared behind the seven.",
     beats: ["the stop"], climax: true,
     actions: [
       {t:'rot', id:'bk', deg:360},
       {t:'rot', id:'fc', deg:360},
       {t:'hi', id:'bk', on:true},
       {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'stop — new face', x:50, y:88}
+      {t:'label', id:'k', text:'Hold the 7♥ still', x:50, y:88}
     ]}
 ]};
 
 ANIMS.t146 = { steps: [
-  { caption: "Kiss Change — two cards face-up, held apart: the <b>A♠</b> and the <b>K♥</b>. Behind the ace rides a third card (Exposed view only) — the change is loaded before anything happens. (The faces are this run-through's; the article names none.)",
+  { caption: "Hold the <b>A♠ and K♥</b> face up, one in each hand. Keep a third card square behind the ace. Switch to Exposed view to see it.",
     beats: ["two cards"],
     actions: [
       {t:'card', id:'chg', rank:'Q', suit:'♦', x:42, y:48, face:'down', w:11, z:1, ghost:true},
@@ -7999,11 +8081,11 @@ ANIMS.t151 = { steps: [
 ]};
 
 ANIMS.t152 = { steps: [
-  { caption: "The deck sits in your left hand. The card that matters is the <b>bottom card</b> — the article names no card, so Exposed view simply tracks it, ghosted under the deck, from the first frame.",
+  { caption: "Hold the deck face down in your left hand with the <b>7♥</b> on the bottom. Follow the seven in Exposed view.",
     beats: ["setup"],
     actions: [
       {t:'packet', id:'deck', x:44, y:50, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'bot', x:44, y:61, face:'down', w:11, z:3, ghost:true},
+      {t:'card', id:'bot', rank:'7', suit:'♥', x:44, y:61, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:3, ghost:true},
       {t:'hand', id:'lh', x:32, y:56, side:'left', on:true},
       {t:'label', id:'k', text:'the bottom card — tracked (Exposed)', x:50, y:88}
     ]},
@@ -8074,10 +8156,10 @@ ANIMS.t153 = { steps: [
 ]};
 
 ANIMS.t154 = { steps: [
-  { caption: "One card in your right hand, face down — the article names no card; the lesson is purely <b>where the card ends up</b>: the extreme rear of the hand.",
+  { caption: "Start with the <b>7♥</b> face down in your right hand. Follow its path to the rear edge of the hand.",
     beats: ["setup"],
     actions: [
-      {t:'card', id:'c', x:50, y:48, face:'down', w:12},
+      {t:'card', id:'c', rank:'7', suit:'♥', x:50, y:48, face:'down', secret:{rank:'7', suit:'♥'}, w:12},
       {t:'hand', id:'rh', x:60, y:40, side:'right', on:true},
       {t:'label', id:'k', text:'one card — position is the lesson', x:50, y:88}
     ]},
@@ -8204,7 +8286,7 @@ ANIMS.t157 = { steps: [
       {t:'note', id:'b', text:'ten… and ten. Both counts believed.', x:50, y:24},
       {t:'label', id:'k', text:'both counts sold', x:50, y:88}
     ]},
-  { caption: "The send. <b>Three cards</b> are “sent” across — and in Exposed view you can see how: three cards are quietly palmed out of the first packet during the gesture (the article's method: false counts and a <b>hidden transfer</b>). In Audience view, nothing moves at all.",
+  { caption: "As you gesture, <b>palm three cards</b> from the first packet. Compare the two views to check what the spectator sees.",
     beats: ["the send"],
     actions: [
       {t:'repacket', id:'pa', cards:[{bulk:7}]},
@@ -8225,7 +8307,7 @@ ANIMS.t157 = { steps: [
 ]};
 
 ANIMS.t158 = { steps: [
-  { caption: "A small packet, counted as six. It is <b>not six</b> — three extra cards ride hidden with it, ghosted here in Exposed view. The article names no cards; only the count is real, so the packet is tracked by count alone.",
+  { caption: "Start with <b>nine cards</b>. You will count them as six. Follow the three extra cards in Exposed view.",
     beats: ["the setup"],
     actions: [
       {t:'packet', id:'pkt', x:38, y:50, w:13, cards:[{bulk:6}]},
@@ -8400,11 +8482,11 @@ ANIMS.t161 = { steps: [
 ] };
 
 ANIMS.t162 = { steps: [
-  { caption: "Sign. Their selection is <b>signed</b> — the article names no card, so it is tracked positionally: this face, with their signature on it, is the one that has to come back.",
+  { caption: "Ask them to sign the face of the <b>7♥</b>. Let them see the signature before you return the card.",
     beats: ["signed card"],
     actions: [
       {t:'packet', id:'deck', x:50, y:56, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:50, y:36, face:'up', w:12, z:5},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:36, face:'up', w:12, z:5},
       {t:'hi', id:'sel', on:true},
       {t:'label', id:'k', text:'their signed card', x:50, y:88}
     ]},
@@ -8426,9 +8508,9 @@ ANIMS.t162 = { steps: [
   { caption: "Throw. The <b>whole deck is thrown at the ceiling</b> — cards, wax and all, flat against it for one instant.",
     beats: ["the throw"],
     actions: [
-      {t:'move', id:'deck', x:50, y:18},
-      {t:'move', id:'sel', x:50, y:12},
-      {t:'move', id:'wax', x:50, y:12},
+      {t:'move', id:'deck', x:50, y:34},
+      {t:'move', id:'sel', x:50, y:25},
+      {t:'move', id:'wax', x:50, y:25},
       {t:'rot', id:'sel', deg:180},
       {t:'hand', id:'rh', on:false},
       {t:'label', id:'k', text:'the deck hits the ceiling', x:50, y:88}
@@ -8436,8 +8518,8 @@ ANIMS.t162 = { steps: [
   { caption: "Reveal. The deck falls — and <b>one card stays up there</b>: their signed card, stuck fast while fifty-one cards rain down around it.",
     climax: true,
     actions: [
-      {t:'move', id:'deck', x:50, y:74},
-      {t:'move', id:'wax', x:50, y:10},
+      {t:'move', id:'deck', x:50, y:59},
+      {t:'move', id:'wax', x:50, y:25, z:1},
       {t:'flip', id:'sel', to:'up'},
       {t:'hi', id:'sel', on:true},
       {t:'scale', id:'sel', s:1.08},
@@ -8579,7 +8661,7 @@ ANIMS.t164 = { steps: [
 ] };
 
 ANIMS.t166 = { steps: [
-  { caption: "Three Card Monte — find the <b>money card</b> among three: the queen (the display's own; the article allows a queen or an ace) and two losers. Every time you think you know, you're wrong.",
+  { caption: "Lay out three cards. Ask your spectator to follow the <b>queen</b> as you move the cards.",
     beats: ["follow the lady"],
     actions: [
       {t:'card', id:'x1', rank:'7', suit:'♣', x:30, y:50, face:'up', w:12},
@@ -8862,10 +8944,10 @@ ANIMS.t173 = (() => {
 })();
 
 ANIMS.t174 = { steps: [
-  { caption: "Sign. Their card is <b>signed and placed on the table</b> — no card is named in the article, so the signature is the identity: this exact card has to be the one found underneath.",
+  { caption: "Have them sign the face of the <b>7♥</b>. Place it face up on the table so everyone can see the signature.",
     beats: ["signed card"],
     actions: [
-      {t:'card', id:'c', x:50, y:45, face:'up', w:13},
+      {t:'card', id:'c', rank:'7', suit:'♥', x:50, y:45, face:'up', w:13},
       {t:'hi', id:'c', on:true},
       {t:'label', id:'k', text:'signed card — on the table', x:50, y:88}
     ]},
@@ -8880,7 +8962,7 @@ ANIMS.t174 = { steps: [
     beats: ["lapping"],
     actions: [
       {t:'palm', id:'c'},
-      {t:'move', id:'c', x:50, y:74, z:2},
+      {t:'move', id:'c', x:50, y:65, z:2},
       {t:'hand', id:'rh', x:58, y:34, side:'right', on:true},
       {t:'label', id:'k', text:'lapped under the table (Exposed)', x:50, y:88}
     ]},
@@ -8896,17 +8978,17 @@ ANIMS.t174 = { steps: [
 ]};
 
 ANIMS.t175 = { steps: [
-  { caption: "One card — <b>signed</b>, so it can't be confused with any other — is returned to the middle of the deck (tracked in Exposed). The whole sequence asks one question: how does it keep getting to the top?",
+  { caption: "Return the signed <b>7♥</b> to the middle. Follow that same card through all four appearances.",
     beats: ["the selection"],
     actions: [
       {t:'packet', id:'dk', x:50, y:57, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'amb', x:50, y:49, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'amb', rank:'7', suit:'♥', x:50, y:49, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:4, ghost:true},
       {t:'hand', id:'lh', x:36, y:60, side:'left', on:true},
       {t:'hand', id:'rh', x:64, y:60, side:'right', on:true},
       {t:'note', id:'b', text:'signed card — buried mid-deck (Exposed)', x:50, y:24},
       {t:'label', id:'k', text:'the ambitious card', x:50, y:88}
     ]},
-  { caption: "Rise one: it is shown on top. A <b>double lift</b> does the showing — the travel itself happened under the control (Exposed).",
+  { caption: "Control the seven to second from the top. Turn over the top two cards as one to show the <b>7♥</b>.",
     beats: ["double lift"],
     actions: [
       {t:'move', id:'amb', x:50, y:43, z:5},
@@ -8920,7 +9002,7 @@ ANIMS.t175 = { steps: [
     actions: [
       {t:'flip', id:'amb', to:'down'},
       {t:'remove', id:'amb'},
-      {t:'card', id:'amb', x:50, y:49, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'amb', rank:'7', suit:'♥', x:50, y:49, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:4, ghost:true},
       {t:'move', id:'amb', x:50, y:43, z:5},
       {t:'reveal', id:'amb'},
       {t:'flip', id:'amb', to:'up'},
@@ -8931,7 +9013,7 @@ ANIMS.t175 = { steps: [
     actions: [
       {t:'flip', id:'amb', to:'down'},
       {t:'remove', id:'amb'},
-      {t:'card', id:'amb', x:50, y:52, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'amb', rank:'7', suit:'♥', x:50, y:52, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:4, ghost:true},
       {t:'move', id:'amb', x:50, y:30, z:6},
       {t:'reveal', id:'amb'},
       {t:'flip', id:'amb', to:'up'},
@@ -8988,7 +9070,7 @@ ANIMS.t176 = { steps: [
 ]};
 
 ANIMS.t177 = { steps: [
-  { caption: "Display. A small packet — four cards, none of them named in the article, so only the count matters — shown <b>clearly in the hands</b>. The vanish is only as strong as this display is fair.",
+  { caption: "Show all <b>four cards</b> clearly. Let your spectator count them before you close the packet.",
     beats: ["display"],
     actions: [
       {t:'packet', id:'pkt', x:50, y:50, w:14, cards:[{bulk:4}]},
@@ -9032,25 +9114,25 @@ ANIMS.t177 = { steps: [
 ]};
 
 ANIMS.t178 = { steps: [
-  { caption: "Hands off. The deck goes into <b>their hands</b> — with their card, unnamed in the article and tracked here positionally in Exposed view, set at a depth the process controls: a <b>stack / spelling depth</b> makes their own actions land on it.",
+  { caption: "Set up a practice run. Ask them to remember the <b>7♥</b>. Place ten cards above it so the seven is eleventh from the top. Hand them the face-down deck.",
     beats: ["hands off","automatic process"],
     actions: [
       {t:'packet', id:'deck', x:48, y:52, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:48, y:44, face:'down', w:11, z:3, ghost:true},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:48, y:44, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:3, ghost:true},
       {t:'hand', id:'lh', x:34, y:58, side:'left', on:true},
       {t:'hand', id:'rh', x:62, y:44, side:'right', on:true},
-      {t:'label', id:'k', text:'deck in their hands · their card at depth (Exposed)', x:50, y:88}
+      {t:'label', id:'k', text:'7♥ eleventh from the top', x:50, y:88}
     ]},
-  { caption: "Guide. You only instruct — <b>spell, deal, or cut</b>. Here they deal a pile off the top, following a script that feels like free choices, not a recipe; the tracked card rides the remaining packet exactly where the process put it.",
+  { caption: "Ask them to spell <b>MAGIC TRICK</b> aloud, dealing one card face down for each letter. The space gets no card. Ten cards should be on the table.",
     beats: ["guided process"],
     actions: [
       {t:'remove', id:'deck'},
       {t:'packet', id:'dealt', x:28, y:50, w:12, cards:[{bulk:10}]},
       {t:'packet', id:'rest', x:66, y:50, w:13, cards:[{bulk:41}]},
       {t:'move', id:'sel', x:66, y:42},
-      {t:'label', id:'k', text:'they deal — you only talk', x:50, y:88}
+      {t:'label', id:'k', text:'M A G I C · T R I C K', x:50, y:88}
     ]},
-  { caption: "They reveal. <b>They turn over their own card</b> — found by their own hands, on your instructions they barely noticed following. Give them the credit: the method stays invisible precisely because the magic was “theirs”.",
+  { caption: "Have them turn over the <b>next card on the deck</b>. They’ve found the 7♥ themselves.",
     climax: true,
     actions: [
       {t:'reveal', id:'sel'},
@@ -9065,11 +9147,11 @@ ANIMS.t178 = { steps: [
 ]};
 
 ANIMS.t179 = { steps: [
-  { caption: "Control. Their selection — unnamed in the article, tracked positionally in Exposed view — is controlled to a <b>springy position</b> in the deck, loaded like a catapult and waiting for tension to let go.",
+  { caption: "Control the <b>7♥</b> to the position from which you will spring it. Exposed view tracks the card before release.",
     beats: ["control"],
     actions: [
       {t:'packet', id:'deck', x:46, y:54, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:52, y:46, face:'down', w:11, z:3, ghost:true},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:52, y:46, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:3, ghost:true},
       {t:'hand', id:'lh', x:32, y:58, side:'left', on:true},
       {t:'label', id:'k', text:'selection — at a springy position (Exposed)', x:50, y:88}
     ]},
@@ -9093,37 +9175,46 @@ ANIMS.t179 = { steps: [
     ]}
 ]};
 
+function caseLoadSteps() {
+  return [
+    {title:'Palm the ace', caption:'Use a right-hand top palm. The left hand sets the <b>other 51</b> down. The right hand keeps the ace.',
+      actions:[
+        {t:'palm', id:'ace'}, {t:'move', id:'ace', x:53, y:48, z:6},
+        {t:'hand', id:'rh', side:'right', x:53, y:43},
+        {t:'move', id:'deck', x:18, y:52},
+        {t:'label', id:'cue', text:'Left hand · set the deck down', x:50, y:89}
+      ]},
+    {title:'Place the case', caption:'Release the ace flat beneath your right hand. As that hand slides away, the left hand slides <b>the case over the card</b>.',
+      actions:[
+        {t:'hand', id:'lh', side:'left', x:70, y:33},
+        {t:'move', id:'ace', x:60, y:52, z:6},
+        {t:'move', id:'case', x:60, y:52, afterMs:820},
+        {t:'hand', id:'rh', x:42, y:37}, {t:'hand', id:'lh', x:70, y:49},
+        {t:'label', id:'cue', text:'Cover the card as the right hand leaves', x:50, y:89}
+      ]},
+    {title:'Lift the case', caption:'Ask them to name their card. Lift the case to show <b>one back</b>. Pause before you turn it over.',
+      actions:[
+        {t:'hand', id:'lh', on:false}, {t:'hand', id:'rh', on:false},
+        {t:'move', id:'case', x:84, y:43},
+        {t:'unpalm', id:'ace'}, {t:'label', id:'cue', text:'One card under the case', x:50, y:89}
+      ]},
+    {title:'Check the face', climax:true, caption:'Turn over the card. Check that the <b>A♠</b> made it all the way from the top of the deck.',
+      actions:[
+        {t:'flip', id:'ace', to:'up'}, {t:'hi', id:'ace', on:true},
+        {t:'label', id:'cue', text:'The selection', x:50, y:89}
+      ]}
+  ];
+}
+
 ANIMS.t180 = { steps: [
-  { caption: "Card Under Box — the card case sits on the table <b>from the start</b>, in view the whole time, and their card is selected. The article names no card, so Exposed view tracks the selection positionally.",
-    beats: ["case in play"],
-    actions: [
-      {t:'packet', id:'deck', x:40, y:54, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:40, y:36, face:'up', w:12, z:5},
-      {t:'hi', id:'sel', on:true},
-      {t:'card', id:'case', x:72, y:54, face:'down', w:15, z:6},
-      {t:'label', id:'k', text:'their card · the case, in view all along', x:50, y:88}
+  {title:'Start on top', caption:'Set the empty case on the right. Put the <b>A♠ face down on top</b> of the deck.',
+    actions:[
+      {t:'packet', id:'deck', x:33, y:52, w:13, cards:[{bulk:51}]},
+      {t:'card', id:'ace', rank:'A', suit:'♠', face:'down', secret:{rank:'A',suit:'♠'}, x:33, y:48, w:13, z:4},
+      {t:'card', id:'case', face:'down', x:83, y:52, w:16, z:5},
+      {t:'label', id:'cue', text:'Leave space beside the case', x:50, y:89}
     ]},
-  { caption: "Load. Their card is controlled and, on an <b>offbeat</b> — while attention is on the deck — palmed out and slid <b>under the case</b>. The case never looks touched. From here on, never look at it.",
-    beats: ["the load"],
-    actions: [
-      {t:'hi', id:'sel', on:false},
-      {t:'flip', id:'sel', to:'down'},
-      {t:'palm', id:'sel'},
-      {t:'move', id:'sel', x:72, y:54, z:2},
-      {t:'hand', id:'rh', x:54, y:40, side:'right', on:true},
-      {t:'label', id:'k', text:'loaded under the case (Exposed)', x:50, y:88}
-    ]},
-  { caption: "Reveal. Their card has vanished from the deck — so lift the case and let them discover it: <b>their card, underneath</b>, under a box that stayed in full view the entire time.",
-    climax: true,
-    actions: [
-      {t:'move', id:'case', x:72, y:28},
-      {t:'unpalm', id:'sel'},
-      {t:'flip', id:'sel', to:'up'},
-      {t:'scale', id:'sel', s:1.08},
-      {t:'hi', id:'sel', on:true},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'under the box — the whole time', x:50, y:88}
-    ]}
+  ...caseLoadSteps()
 ]};
 
 ANIMS.t181 = { steps: [
@@ -9181,35 +9272,40 @@ ANIMS.t181 = { steps: [
 ]};
 
 ANIMS.t182 = { steps: [
-  { caption: "Triumphant Cut — their card is shown and returned to the deck (the article names no card, so Exposed view tracks it <b>positionally</b>). What follows looks like the deck being hopelessly mixed, face-up into face-down.",
+  { caption: "Show the <b>7♥</b>. Keep it face up as you return it inside a face-down packet of 26 cards. Hold the other 25 cards separately.",
     beats: ["selection returned"],
     actions: [
       {t:'packet', id:'deck', x:50, y:54, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:50, y:30, face:'up', w:12, z:5},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:30, face:'up', w:12, z:5},
       {t:'hi', id:'sel', on:true},
       {t:'label', id:'k', text:'their card — remembered, returned', x:50, y:88}
     ]},
-  { caption: "Mix. Half the deck is turned face-up and shuffled into the face-down half — backs and faces everywhere. Their card goes back <b>reversed</b> against the rest (Exposed: it rides the face-down packet, facing the other way).",
+  { caption: "Turn the separate group of 25 face up. Show faces alongside backs to suggest a mix, but <b>keep the groups intact</b>. The 7♥ stays face up in the face-down packet.",
     beats: ["mix"],
     actions: [
       {t:'hi', id:'sel', on:false},
       {t:'remove', id:'deck'},
       {t:'remove', id:'sel'},
-      {t:'spread', x:6, y:36, count:25, dx:1.8, w:7.5, face:'up', prefix:'u'},
+      {t:'spread', x:6, y:36, count:25, dx:1.8, w:7.5, face:'up', prefix:'u', cards:[
+        {rank:'3', suit:'♥'},{rank:'J', suit:'♥'},{rank:'9', suit:'♥'},{rank:'Q', suit:'♣'},{rank:'J', suit:'♠'},
+        {rank:'K', suit:'♣'},{rank:'9', suit:'♣'},{rank:'2', suit:'♥'},{rank:'8', suit:'♥'},{rank:'A', suit:'♥'},
+        {rank:'6', suit:'♥'},{rank:'5', suit:'♥'},{rank:'3', suit:'♣'},{rank:'Q', suit:'♥'},{rank:'7', suit:'♠'},
+        {rank:'9', suit:'♠'},{rank:'2', suit:'♠'},{rank:'8', suit:'♦'},{rank:'3', suit:'♦'},{rank:'K', suit:'♦'},
+        {rank:'4', suit:'♣'},{rank:'Q', suit:'♠'},{rank:'6', suit:'♣'},{rank:'8', suit:'♠'},{rank:'6', suit:'♦'}]},
       {t:'packet', id:'fd', x:50, y:62, w:13, cards:[{bulk:26}]},
-      {t:'card', id:'sel', x:50, y:52, face:'down', w:11, z:5, ghost:true},
-      {t:'label', id:'k', text:'face-up into face-down — a genuine mess', x:50, y:88}
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:52, face:'up', w:11, z:5, ghost:true},
+      {t:'label', id:'k', text:'Keep the two groups separate', x:50, y:88}
     ]},
-  { caption: "Cut sequence. Theatrical cuts and turns work through the mess — packets lifted, turned, recombined. The cuts are the <b>theater</b>; nothing in them rights anything yet, and their card rides its packet throughout (Exposed).",
+  { caption: "Move the two groups past one another in a flourish. Keep the boundary between the groups as you bring them together.",
     beats: ["cut sequence"],
     actions: [
       {t:'move', id:'fd', x:38, y:62},
       {t:'move', id:'sel', x:38, y:52},
       {t:'hand', id:'rh', x:56, y:34, side:'right', on:true},
-      {t:'note', id:'b', text:'cuts and turns — pure theater', x:68, y:22},
+      {t:'note', id:'b', text:'Keep the break', x:68, y:22},
       {t:'label', id:'k', text:'cutting through the mess', x:50, y:88}
     ]},
-  { caption: "The righting. Inside the final square, a <b>half-pass / block transfer</b> turns the face-up block around as the deck is reassembled — every card ends facing the same way again, except one: their card stays reversed (Exposed: still facing the other way, now inside a uniform deck).",
+  { caption: "As you square the deck, turn over <b>only the group of 25</b> under cover. The seven stays face up inside the untouched group.",
     beats: ["half-pass"],
     actions: [
       {t:'remove', id:'u0'},
@@ -9243,14 +9339,13 @@ ANIMS.t182 = { steps: [
       {t:'unnote', id:'b'},
       {t:'label', id:'k', text:'rights itself — one card stays reversed (Exposed)', x:50, y:88}
     ]},
-  { caption: "Spread the deck: <b>every card face-down except one</b> — their selection, face-up in the middle, the only card the triumph left reversed. The mess was real; so was the recovery.",
+  { caption: "Spread the cards. The <b>7♥</b> is the only face-up card.",
     climax: true,
     actions: [
       {t:'remove', id:'deck'},
       {t:'spread', x:3, y:54, count:51, dx:1.85, w:7.5, face:'down', prefix:'s'},
-      {t:'move', id:'sel', x:50, y:46, z:5},
+      {t:'move', id:'sel', x:50, y:44, z:65},
       {t:'reveal', id:'sel'},
-      {t:'flip', id:'sel', to:'up'},
       {t:'scale', id:'sel', s:1.1},
       {t:'hand', id:'rh', on:false},
       {t:'label', id:'k', text:'all face-down — except their card', x:50, y:88}
@@ -9421,42 +9516,29 @@ ANIMS.t186 = { steps: [
 ]};
 
 ANIMS.t187 = { steps: [
-  { caption: "Case in play. The card case sits <b>in view from the start</b> — the flat prop at the right — and their card is selected. No card is named in the article, so the selection is tracked positionally from here on.",
-    beats: ["case in play"],
-    actions: [
-      {t:'packet', id:'deck', x:40, y:54, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:40, y:36, face:'up', w:12, z:5},
-      {t:'hi', id:'sel', on:true},
-      {t:'card', id:'case', x:72, y:54, face:'down', w:15, z:6},
-      {t:'label', id:'k', text:'their card · the case, in view all along', x:50, y:88}
+  {title:'Hold a break', caption:'Have them return the A♠. Keep the gap <b>above the ace</b>. The diagram separates the packets to show the gap.',
+    actions:[
+      {t:'packet', id:'upper', x:19, y:47, w:12, cards:[{bulk:25}]},
+      {t:'packet', id:'deck', x:54, y:51, w:13, cards:[{bulk:26}]},
+      {t:'card', id:'ace', rank:'A', suit:'♠', face:'down', secret:{rank:'A',suit:'♠'}, x:54, y:46, w:13, z:4},
+      {t:'card', id:'case', face:'down', x:83, y:52, w:16, z:5},
+      {t:'label', id:'gap', text:'gap', x:36, y:48},
+      {t:'label', id:'cue', text:'The ace starts the lower packet', x:50, y:89}
     ]},
-  { caption: "Control. Their card is controlled to a <b>stealable position</b> — face down on top of the deck, where a palm can take it without a wasted motion.",
-    beats: ["control"],
-    actions: [
-      {t:'hi', id:'sel', on:false},
-      {t:'flip', id:'sel', to:'down'},
-      {t:'move', id:'sel', x:40, y:44},
-      {t:'label', id:'k', text:'controlled — stealable, on top', x:50, y:88}
+  {title:'Make the first cut', caption:'Move the bottom 13 to the top. The <b>ace stays below the break</b> with 13 cards underneath it.',
+    actions:[
+      {t:'repacket', id:'deck', cards:[{bulk:13}]},
+      {t:'repacket', id:'upper', cards:[{bulk:38}]},
+      {t:'label', id:'cue', text:'Keep the gap above the ace', x:50, y:89}
     ]},
-  { caption: "Load. On an <b>offbeat</b>, while attention is on the deck, the card is palmed out and slid <b>under the case</b> — Exposed view shows it arriving underneath the prop that never moved. From here on, never look at the case.",
-    beats: ["the load"],
-    actions: [
-      {t:'palm', id:'sel'},
-      {t:'move', id:'sel', x:72, y:54, z:2},
-      {t:'hand', id:'rh', x:52, y:40, side:'right', on:true},
-      {t:'label', id:'k', text:'loaded under the case (Exposed)', x:50, y:88}
+  {title:'Finish the undercut', caption:'Lift all 14 cards below the gap to the top. The <b>ace is now on top</b>. Ask for room to spread the deck.',
+    actions:[
+      {t:'unlabel', id:'gap'}, {t:'remove', id:'upper'},
+      {t:'repacket', id:'deck', cards:[{bulk:51}]},
+      {t:'move', id:'deck', x:33, y:52}, {t:'move', id:'ace', x:33, y:48},
+      {t:'label', id:'cue', text:'Ready for the top palm', x:50, y:89}
     ]},
-  { caption: "Reveal. Their card has vanished from the deck — so lift the case and let them discover it: <b>their card, underneath</b>, under a box that stayed in full view the entire time.",
-    climax: true,
-    actions: [
-      {t:'move', id:'case', x:72, y:28},
-      {t:'unpalm', id:'sel'},
-      {t:'flip', id:'sel', to:'up'},
-      {t:'scale', id:'sel', s:1.08},
-      {t:'hi', id:'sel', on:true},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'under the box — the whole time', x:50, y:88}
-    ]}
+  ...caseLoadSteps()
 ]};
 
 ANIMS.t188 = { steps: [
@@ -9517,51 +9599,43 @@ ANIMS.t188 = { steps: [
 ] };
 
 ANIMS.t189 = { steps: [
-  { caption: "They name any card — say the <b>J♣</b>. Genuinely free choice, no force: the deck is ordinary, and so is the naming. (The article names no example; the jack is this run-through's.)",
-    beats: ["name any card"],
-    actions: [
-      {t:'packet', id:'dk', x:50, y:54, w:13, cards:[{bulk:29},{rank:'J', suit:'♣', face:'down'},{bulk:22}]},
-      {t:'hand', id:'rh', x:63, y:44, side:'right', on:true},
-      {t:'note', id:'b', text:'free choice — no force', x:50, y:24},
-      {t:'label', id:'k', text:'name any card', x:50, y:88}
+  {title:'Ask for a card', caption:'Have them name a card. Here it is the <b>J♣</b>. Put the deck behind an upright folder.',
+    actions:[
+      {t:'packet', id:'deck', x:50, y:48, w:13, cards:[{bulk:29},{rank:'J', suit:'♣', face:'down'},{bulk:22}]},
+      {t:'label', id:'cue', text:'They name the J♣', x:50, y:88}
     ]},
-  { caption: "The set. A faro, a cut — an innocent handling — and inside it the named card is <b>located</b>: the deck is split right at the J♣ (Exposed view shows it riding the top of the lower half).",
-    beats: ["the set"],
-    actions: [
-      {t:'remove', id:'dk'},
-      {t:'packet', id:'lo', x:45, y:56, w:13, cards:[{bulk:29},{rank:'J', suit:'♣', face:'down'}]},
-      {t:'packet', id:'hi2', x:59, y:50, w:13, cards:[{bulk:22}]},
-      {t:'unnote', id:'b'},
-      {t:'label', id:'k', text:'located — split at the named card', x:50, y:88}
+  {title:'Find the jack', caption:'Behind the screen, find the jack. Split just above it and hold both packets backs up. Here 22 cards were above it.',
+    actions:[
+      {t:'palm', id:'deck'}, {t:'repacket', id:'deck', cards:[{bulk:29}]},
+      {t:'move', id:'deck', x:30, y:52},
+      {t:'packet', id:'cover', x:70, y:52, w:13, cards:[{bulk:22}]}, {t:'palm', id:'cover'},
+      {t:'card', id:'jack', rank:'J', suit:'♣', x:30, y:43, face:'down', w:13, z:4, ghost:true, secret:{rank:'J',suit:'♣'}},
+      {t:'label', id:'cue', text:'Behind the screen · jack on the left', x:50, y:88}
     ]},
-  { caption: "As the halves come back together, the J♣ is <b>secretly reversed</b> — it now sits face-up inside the face-down deck (Exposed view shows its face in the stack). The deck looks, and handles, completely normal.",
-    beats: ["hidden reverse"],
-    actions: [
-      {t:'remove', id:'lo'},
-      {t:'remove', id:'hi2'},
-      {t:'packet', id:'dk', x:50, y:54, w:13, cards:[{bulk:29},{rank:'J', suit:'♣', face:'up'},{bulk:22}]},
-      {t:'label', id:'k', text:'the stranger is set — reversed inside', x:50, y:88}
+  {title:'Turn over the jack', caption:'With the deck still hidden, turn <b>only the jack</b> face up on the left packet.',
+    actions:[
+      {t:'flip', id:'jack', to:'up'}, {t:'label', id:'cue', text:'One face · 51 backs', x:50, y:88}
     ]},
-  { caption: "Spread the deck: fifty-one backs, and <b>one card faces the other way</b>. Lift it out — it is the named card, <b>the J♣</b>. Naming must feel unrestricted; procedure kills the miracle, so there is almost no procedure.",
-    climax: true,
-    actions: [
-      {t:'remove', id:'dk'},
-      {t:'spread', x:3, y:52, count:52, dx:1.7, w:7, face:'down', prefix:'sp'},
-      {t:'remove', id:'sp22'},
-      {t:'card', id:'rev', rank:'J', suit:'♣', x:40, y:45, face:'up', w:9, z:5},
-      {t:'hi', id:'rev', on:true},
-      {t:'scale', id:'rev', s:1.1},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'the named card — the only stranger', x:50, y:88}
+  {title:'Cover the jack', caption:'Put the 22 cards back on top, <b>backs up</b>. Square the deck behind the folder.',
+    actions:[
+      {t:'move', id:'cover', x:30, y:43, z:6}, {t:'label', id:'cue', text:'22 above · 29 below', x:50, y:88}
+    ]},
+  {title:'Spread', climax:true, caption:'Bring the deck out and spread it. Look for <b>one face among the backs</b>.',
+    actions:[
+      {t:'remove', id:'deck'}, {t:'remove', id:'cover'},
+      {t:'spread', prefix:'first', x:5, y:53, dx:1.45, w:8, face:'down', count:22},
+      {t:'spread', prefix:'last', x:54, y:53, dx:1.45, w:8, face:'down', count:29},
+      {t:'move', id:'jack', x:45, y:48, w:14, z:40}, {t:'reveal', id:'jack'}, {t:'hi', id:'jack', on:true},
+      {t:'label', id:'cue', text:'J♣ · the only face', x:50, y:88}
     ]}
 ]};
 
 ANIMS.t190 = { steps: [
-  { caption: "Control. The selection is returned to the <b>middle of the deck</b> — tracked here as the separate card in Exposed view. From the front, it's just lost.",
+  { caption: "Return the <b>7♥</b> to the middle. Exposed view shows which card will rise.",
     beats: ["control"],
     actions: [
       {t:'packet', id:'d', x:50, y:56, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:50, y:49, face:'down', w:11, z:4, ghost:true},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:50, y:49, face:'down', secret:{rank:'7', suit:'♥'}, w:11, z:4, ghost:true},
       {t:'hand', id:'lh', x:36, y:58, side:'left', on:true},
       {t:'hand', id:'rh', x:64, y:58, side:'right', on:true},
       {t:'note', id:'b', text:'selection buried mid-deck (Exposed)', x:50, y:26},
@@ -9570,19 +9644,21 @@ ANIMS.t190 = { steps: [
   { caption: "Rise. A <b>hidden finger or tilt drives the card upward</b>. From the front it rises by itself — the deck hand never moves.",
     beats: ["the rise"],
     actions: [
-      {t:'move', id:'sel', x:50, y:33, z:6},
-      {t:'note', id:'b', text:'driven up from behind — the deck hand stays still', x:50, y:26},
+      {t:'reveal', id:'sel'},
+      {t:'move', id:'sel', x:50, y:43, z:6},
+      {t:'note', id:'b', text:'Keep the deck still', x:76, y:48},
       {t:'label', id:'k', text:'rising…', x:50, y:88}
     ]},
   { caption: "Hold. Let it climb slowly and stop on its own. <b>The deck hand stays still</b> — any wobble gives the method away.",
     climax: true,
     actions: [
-      {t:'scale', id:'sel', s:1.05},
-      {t:'note', id:'b', text:'slow climb, then stillness', x:50, y:26},
+      {t:'move', id:'sel', x:50, y:31},
+      {t:'note', id:'b', text:'Pause here', x:76, y:48},
       {t:'label', id:'k', text:'it rises on its own', x:50, y:88}
     ]},
-  { caption: "Take. Draw the card out and show its face — a strong ambitious phase, because the rise happened in the open.",
+  { caption: "Draw the card clear and turn it around. Hold the <b>7♥</b> where everyone can see it.",
     actions: [
+      {t:'move', id:'sel', x:70, y:38, w:14},
       {t:'flip', id:'sel', to:'up'},
       {t:'hi', id:'sel', on:true},
       {t:'unnote', id:'b'},
@@ -9636,11 +9712,11 @@ ANIMS.t191 = { steps: [
 ]};
 
 ANIMS.t192 = { steps: [
-  { caption: "Sign. The selection is <b>signed and controlled</b> — and the sealed envelope sits in view the whole time. Familiarity kills suspicion: the envelope should feel ordinary.",
+  { caption: "Ask them to sign the <b>7♥</b>. Keep the envelope on the right in view throughout.",
     beats: ["signed · sealed"],
     actions: [
       {t:'packet', id:'d', x:38, y:54, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'sel', x:38, y:39, face:'up', w:12},
+      {t:'card', id:'sel', rank:'7', suit:'♥', x:38, y:39, face:'up', w:12},
       {t:'card', id:'env', x:74, y:50, face:'down', w:15},
       {t:'hand', id:'lh', x:29, y:58, side:'left', on:true},
       {t:'hi', id:'sel', on:true},
@@ -9726,19 +9802,19 @@ ANIMS.t193 = { steps: [
 ] };
 
 ANIMS.t194 = { steps: [
-  { caption: "Prediction Sandwich — two face-up mates are displayed (the two jacks here; the article allows jokers or mates). Their card has been selected and shown — the article names no card, so it is tracked <b>positionally</b>. A prediction can name it, or the sandwich itself can be the prediction.",
+  { caption: "Show the <b>J♠ and J♥</b> face up. Ask them to remember their selection, here the <b>7♦</b>.",
     beats: ["the mates"],
     actions: [
       {t:'packet', id:'deck', x:50, y:62, w:13, cards:[{bulk:49}]},
       {t:'card', id:'j1', rank:'J', suit:'♠', x:40, y:34, face:'up', w:12, z:5},
       {t:'card', id:'j2', rank:'J', suit:'♥', x:60, y:34, face:'up', w:12, z:5},
-      {t:'card', id:'sel', x:50, y:48, face:'up', w:11, z:5},
+      {t:'card', id:'sel', rank:'7', suit:'♦', secret:{rank:'7', suit:'♦'}, x:50, y:48, face:'up', w:11, z:5},
       {t:'hi', id:'j1', on:true},
       {t:'hi', id:'j2', on:true},
       {t:'hi', id:'sel', on:true},
       {t:'label', id:'k', text:'two mates displayed · their card chosen', x:50, y:88}
     ]},
-  { caption: "Selection. Their card is returned and <b>lost in the deck</b> — fairly buried, as far as anyone can tell. The mates wait face-up on the table, nowhere near it.",
+  { caption: "Control the 7♦ to the top as you return it face down. Leave the jacks face up on the table.",
     beats: ["lost in the deck"],
     actions: [
       {t:'hi', id:'j1', on:false},
@@ -9752,19 +9828,19 @@ ANIMS.t194 = { steps: [
     beats: ["the load"],
     actions: [
       {t:'palm', id:'sel'},
-      {t:'move', id:'sel', x:50, y:36, z:4},
+      {t:'move', id:'sel', x:50, y:36, z:6},
       {t:'move', id:'j1', x:42, y:36},
       {t:'move', id:'j2', x:58, y:36},
       {t:'hand', id:'rh', x:64, y:28, side:'right', on:true},
       {t:'label', id:'k', text:'loaded between the mates (Exposed)', x:50, y:88}
     ]},
-  { caption: "Open the mates apart — and trapped between them is <b>their card</b>, caught mid-deck by two cards that never touched it. Clean display of the sandwich: <b>let it sit</b> before you move on.",
+  { caption: "Separate the jacks and turn over the card between them. Give everyone time to see the <b>7♦</b>.",
     climax: true,
     actions: [
       {t:'unpalm', id:'sel'},
       {t:'flip', id:'sel', to:'up'},
-      {t:'move', id:'j1', x:38, y:40},
-      {t:'move', id:'j2', x:62, y:40},
+      {t:'move', id:'j1', x:35, y:40},
+      {t:'move', id:'j2', x:65, y:40},
       {t:'scale', id:'sel', s:1.1},
       {t:'hi', id:'sel', on:true},
       {t:'hand', id:'rh', on:false},
@@ -9773,83 +9849,114 @@ ANIMS.t194 = { steps: [
 ]};
 
 ANIMS.t195 = { steps: [
-  { caption: "Start. Hold the deck in your right hand, face-down — fingers on the outer short edge, thumb on the inner short edge. <b>A light grip from above</b>, not a tight fist.",
-    beats: ["start grip"],
+  { title: 'Grip lightly', caption: 'Hold the deck face down in your right hand. Put your thumb on the near short edge and fingers on the far short edge. Cup your empty left palm underneath.',
+    beats: ['start grip'],
     actions: [
-      {t:'packet', id:'rh', x:56, y:46, w:13, cards:[{bulk:52}]},
-      {t:'hand', id:'rh', x:64, y:39, side:'right', on:true, grip:'light grip from above'},
-      {t:'hand', id:'lh', x:40, y:58, side:'left', on:true},
-      {t:'label', id:'k', text:'right hand holds the deck', x:50, y:88}
+      {t:'packet', id:'stock', x:67, y:43, w:15, cards:[{bulk:52}]},
+      {t:'hand', id:'right', x:82, y:43, side:'right'},
+      {t:'hand', id:'left', x:33, y:57, side:'left'},
+      {t:'label', id:'k', text:'Start with an empty left palm', x:50, y:88}
     ]},
-  { caption: "Peel. Bring the left hand up and use the left thumb to <b>drag a small packet — about 5 to 15 cards — off the top</b> into the left palm.",
-    beats: ["peel packets"],
+  { title: 'Peel the first group', caption: 'With your left thumb, pull <b>5 to 15 cards from the top</b> into your left palm. Here eight cards come away together.',
+    beats: ['peel'],
     actions: [
-      {t:'repacket', id:'rh', cards:[{bulk:44}]},
-      {t:'packet', id:'lh', x:40, y:53, w:12, cards:[{bulk:8}]},
-      {t:'label', id:'k', text:'peel · drop · peel · drop', x:50, y:88}
+      {t:'repacket', id:'stock', cards:[{bulk:44}]},
+      {t:'packet', id:'first', x:67, y:43, w:15, z:4, cards:[{bulk:8}]},
+      {t:'move', id:'first', x:33, y:53},
+      {t:'hand', id:'left', x:18, y:53, side:'left'},
+      {t:'label', id:'k', text:'The first group becomes the bottom', x:50, y:88}
     ]},
-  { caption: "Repeat. Keep peeling small packets into the left hand until the right hand is empty. <b>Small packets mix better</b> than one big peel — and the order really does change.",
-    beats: ["peel packets"],
+  { title: 'Cover the first group', caption: 'Peel another small group and drop it <b>on top of</b> the first. The example adds ten, giving you 18 in the left hand.',
+    beats: ['peel'],
     actions: [
-      {t:'repacket', id:'rh', cards:[{bulk:12}]},
-      {t:'repacket', id:'lh', cards:[{bulk:40}]},
-      {t:'label', id:'k', text:'almost across', x:50, y:88}
+      {t:'repacket', id:'stock', cards:[{bulk:34}]},
+      {t:'packet', id:'second', x:67, y:43, w:15, z:5, cards:[{bulk:10}]},
+      {t:'move', id:'second', x:34, y:49},
+      {t:'label', id:'k', text:'8 + 10 = 18 on the left', x:50, y:88}
     ]},
-  { caption: "Square. Tap the edges neat. One pass is a light mix — <b>do the whole shuffle two or three times</b> for a normal mix. This is a real shuffle; false versions come later.",
-    climax: true,
+  { title: 'Empty the right hand', caption: 'Repeat at a steady pace. Here 12 cards, then 10, then the last 12 land on top. <b>Empty your right hand.</b> You can vary the sizes without counting.',
+    beats: ['repeat'],
     actions: [
-      {t:'remove', id:'rh'},
-      {t:'repacket', id:'lh', cards:[{bulk:52}]},
-      {t:'move', id:'lh', x:50, y:50},
-      {t:'hand', id:'rh', x:64, y:39, side:'right', on:true, grip:''},
-      {t:'hand', id:'rh', on:false},
-      {t:'hand', id:'lh', on:false},
-      {t:'label', id:'k', text:'squared — shuffle complete', x:50, y:88}
+      {t:'remove', id:'stock'},
+      {t:'packet', id:'last', x:67, y:43, w:15, z:3, cards:[{bulk:12}]},
+      {t:'packet', id:'fourth', x:67, y:43, w:15, z:4, cards:[{bulk:10}]},
+      {t:'packet', id:'third', x:67, y:43, w:15, z:5, cards:[{bulk:12}]},
+      {t:'move', id:'third', x:33, y:47, z:6},
+      {t:'move', id:'fourth', x:67, y:43},
+      {t:'move', id:'fourth', x:34, y:45, z:7},
+      {t:'move', id:'last', x:67, y:43},
+      {t:'move', id:'last', x:33, y:43, z:8},
+      {t:'hand', id:'right', x:67, y:43, side:'right'},
+      {t:'label', id:'k', text:'All 52 in the left hand', x:50, y:88}
+    ]},
+  { title: 'Square and repeat', caption: 'Tap the edges flush. The <b>last group is now on top</b>. Return the deck to your right hand for another pass.',
+    beats: ['square'], climax:true,
+    actions: [
+      {t:'remove', id:'first'}, {t:'remove', id:'second'},
+      {t:'remove', id:'third'}, {t:'remove', id:'fourth'},
+      {t:'repacket', id:'last', cards:[{bulk:52}]},
+      {t:'move', id:'last', x:67, y:43},
+      {t:'hand', id:'right', x:82, y:43, side:'right'},
+      {t:'hand', id:'left', x:33, y:57, side:'left'},
+      {t:'label', id:'k', text:'Ready for another pass', x:50, y:88}
     ]}
 ]};
 
 ANIMS.t196 = { steps: [
-  { caption: "Split. Place the deck on the table and cut it into <b>two roughly equal halves</b>, side by side, long edges toward you. Aim for even halves — uneven splits still work, but look messier.",
-    beats: ["split"],
+  { title: 'Split the cards', caption: 'Practise slowly with six cards. Lay out two halves of three, face down. Their <b>long edges face you</b> at the bottom of the screen.',
+    beats: ['split'],
     actions: [
-      {t:'packet', id:'l', x:38, y:52, w:13, cards:[{bulk:26}]},
-      {t:'packet', id:'r', x:62, y:52, w:13, cards:[{bulk:26}]},
-      {t:'hand', id:'lh', x:30, y:58, side:'left', on:true},
-      {t:'hand', id:'rh', x:70, y:58, side:'right', on:true},
-      {t:'label', id:'k', text:'two equal halves', x:50, y:88}
+      {t:'card', id:'l1', x:31, y:51, w:18, z:1, deg:90, face:'down'},
+      {t:'card', id:'l2', x:31, y:49, w:18, z:3, deg:90, face:'down'},
+      {t:'card', id:'l3', x:31, y:47, w:18, z:5, deg:90, face:'down'},
+      {t:'card', id:'r1', x:69, y:51, w:18, z:2, deg:90, face:'down'},
+      {t:'card', id:'r2', x:69, y:49, w:18, z:4, deg:90, face:'down'},
+      {t:'card', id:'r3', x:69, y:47, w:18, z:6, deg:90, face:'down'},
+      {t:'label', id:'k', text:'Three on each side', x:50, y:88}
     ]},
-  { caption: "Grip. A <b>thumb on the inner corner</b> of each half — the corners that face each other — with fingers resting on the outer edges to steady the packets.",
-    beats: ["grip"],
+  { title: 'Place your thumbs', caption: 'Put a thumb on each of the <b>two near corners facing each other</b>. Steady the outer edges with your fingers. Lift the inner corners a little.',
+    beats: ['grip'],
     actions: [
-      {t:'hand', id:'lh', x:33, y:44, side:'left', on:true, grip:'thumb on the inner corner'},
-      {t:'hand', id:'rh', x:67, y:44, side:'right', on:true, grip:'thumb on the inner corner'},
-      {t:'label', id:'k', text:'thumbs on the inner corners', x:50, y:88}
+      {t:'hand', id:'left', x:43, y:63, side:'left'},
+      {t:'hand', id:'right', x:57, y:63, side:'right'},
+      {t:'label', id:'k', text:'Thumbs here · fingers outside', x:50, y:88}
     ]},
-  { caption: "Riffle. Bend the thumbs up slightly so the corners lift, and release the cards in a rapid <b>alternate stream</b> — a few from the left, a few from the right, left, right — weaving together. The weave does not need to be perfectly card-alternating; close is fine.",
-    beats: ["riffle"],
+  { title: 'Release from the bottom', caption: 'Bring the inner ends close. Let the <b>bottom card on the left</b> fall, then the bottom card on the right. Only their ends overlap. Keep the rest lifted.',
+    beats: ['riffle'],
     actions: [
-      {t:'move', id:'l', x:45, y:50},
-      {t:'move', id:'r', x:55, y:50},
-      {t:'rot', id:'l', deg:5},
-      {t:'rot', id:'r', deg:-5},
-      {t:'note', id:'b', text:'left, right, left, right…', x:50, y:24},
-      {t:'label', id:'k', text:'riffle — cards interweave', x:50, y:88}
+      {t:'hand', id:'left', on:false}, {t:'hand', id:'right', on:false},
+      {t:'move', id:'l1', x:40, y:62},
+      {t:'move', id:'r1', x:69, y:51},
+      {t:'move', id:'r1', x:60, y:57},
+      {t:'label', id:'k', text:'Left, then right · keep holding the rest', x:50, y:88}
     ]},
-  { caption: "Push. When all the cards have fallen, push the two woven halves <b>into each other</b> until they form one block. Pushing before the riffle finishes causes jams and bent corners — wait for the last card.",
-    beats: ["push"],
+  { title: 'Finish the weave', caption: 'Release the next cards, then the last ones. The diagram separates the layers so you can see the weave. With a full deck, a few cards can fall together.',
+    beats: ['riffle'],
     actions: [
-      {t:'remove', id:'l'},
-      {t:'remove', id:'r'},
-      {t:'packet', id:'d', x:50, y:50, w:13, cards:[{bulk:52}]},
-      {t:'unnote', id:'b'},
-      {t:'label', id:'k', text:'pushed flush — one block', x:50, y:88}
+      {t:'move', id:'l2', x:40, y:52},
+      {t:'move', id:'r2', x:69, y:49},
+      {t:'move', id:'r2', x:60, y:47},
+      {t:'move', id:'l3', x:31, y:47},
+      {t:'move', id:'l3', x:40, y:42},
+      {t:'move', id:'r3', x:69, y:47},
+      {t:'move', id:'r3', x:60, y:37},
+      {t:'label', id:'k', text:'Wait for the last card on both sides', x:50, y:88}
     ]},
-  { caption: "Square. Neaten the edges — that is <b>one complete riffle shuffle</b>. Two or three in a row is a thorough mix; one, performed while you claim the deck is well mixed, is a tell.",
-    climax: true,
+  { title: 'Push together', caption: 'Once <b>both thumbs have released every card</b>, push the ends toward each other. If a corner catches, ease the halves apart and try again.',
+    beats: ['push'],
     actions: [
-      {t:'hand', id:'lh', on:false},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'squared · one complete riffle shuffle', x:50, y:88}
+      {t:'move', id:'l1', x:49, y:54}, {t:'move', id:'r1', x:51, y:52},
+      {t:'move', id:'l2', x:49, y:50}, {t:'move', id:'r2', x:51, y:48},
+      {t:'move', id:'l3', x:49, y:46}, {t:'move', id:'r3', x:51, y:44},
+      {t:'label', id:'k', text:'Push gently from both ends', x:50, y:88}
+    ]},
+  { title: 'Square the deck', caption: 'Tap the edges flush. Repeat with more cards when you can release the corners without bending them.',
+    beats: ['square'], climax:true,
+    actions: [
+      {t:'move', id:'l1', x:50, y:50}, {t:'move', id:'r1', x:50, y:50},
+      {t:'move', id:'l2', x:50, y:50}, {t:'move', id:'r2', x:50, y:50},
+      {t:'move', id:'l3', x:50, y:50}, {t:'move', id:'r3', x:50, y:50},
+      {t:'label', id:'k', text:'One complete riffle shuffle', x:50, y:88}
     ]}
 ]};
 
@@ -10241,7 +10348,7 @@ ANIMS.t203 = { steps: [
 ]};
 
 ANIMS.t204 = { steps: [
-  { caption: "Load. The force card — the article names none, so it is tracked positionally — starts <b>under the deck</b>, loaded before the spread even begins. Exposed view shows it riding underneath.",
+  { caption: "Place the force card <b>under the deck</b> before you start the spread. In Exposed view, follow it underneath the other cards.",
     beats: ["the load"],
     actions: [
       {t:'packet', id:'deck', x:50, y:52, w:13, cards:[{bulk:51}]},
@@ -10654,28 +10761,32 @@ ANIMS.t211 = { steps: [
 ]};
 
 ANIMS.t212 = { steps: [
-  { caption: "Start. The deck sits in the left hand; the right index is ready to drive the fan.",
+  { caption: "Start with <b>seven cards</b> in your left hand, faces toward the audience. Practice on a small packet so you can read each corner.",
     beats: ["build the fan"],
     actions: [
-      {t:'packet', id:'d', x:46, y:54, w:12, cards:[{bulk:52}]},
+      {t:'packet', id:'d', x:46, y:54, w:12, cards:[{rank:'A', suit:'♠', face:'up'},{rank:'3', suit:'♥', face:'up'},{rank:'6', suit:'♣', face:'up'},{rank:'9', suit:'♦', face:'up'},{rank:'2', suit:'♠', face:'up'},{rank:'8', suit:'♥', face:'up'},{rank:'4', suit:'♣', face:'up'}]},
       {t:'hand', id:'lh', x:36, y:58, side:'left', on:true},
       {t:'hand', id:'rh', x:61, y:47, side:'right', on:true},
-      {t:'label', id:'k', text:'deck in the left hand', x:50, y:88}
+      {t:'label', id:'k', text:'Seven-card practice packet', x:50, y:88}
     ]},
-  { caption: "Drive. The right index pushes the cards into an <b>even arc</b>, faces toward the audience.",
+  { caption: "Push with your right index finger to open the cards into an <b>even arc</b>.",
     beats: ["arc"],
     actions: [
       {t:'remove', id:'d'},
-      {t:'fan', x:50, y:56, count:52, spread:140, startDeg:-70, radius:15, w:8, face:'up', prefix:'f'},
+      {t:'hand', id:'lh', x:43, y:71, side:'left', on:true},
+      {t:'hand', id:'rh', x:82, y:56, side:'right', on:true},
+      {t:'fan', x:50, y:62, count:7, spread:120, startDeg:-60, radius:27, w:16, face:'up', prefix:'f', cards:[
+        {rank:'A', suit:'♠'},{rank:'3', suit:'♥'},{rank:'6', suit:'♣'},{rank:'9', suit:'♦'},{rank:'2', suit:'♠'},
+        {rank:'8', suit:'♥'},{rank:'4', suit:'♣'}]},
       {t:'label', id:'k', text:'even index-driven fan', x:50, y:88}
     ]},
-  { caption: "Shape. Adjust until the indexes are readable and the spacing is uniform. <b>Readable beats huge</b> — a tight clean fan outperforms a messy wide one.",
+  { caption: "Look for gaps or covered corners. Adjust the pressure until you can read <b>all seven indexes</b> along the arc.",
     beats: ["shape"],
     actions: [
-      {t:'note', id:'b', text:'indexes readable · spacing uniform', x:50, y:24},
-      {t:'label', id:'k', text:'readable, not just wide', x:50, y:88}
+      {t:'note', id:'b', text:'Check each corner', x:50, y:18},
+      {t:'label', id:'k', text:'All seven indexes visible', x:50, y:88}
     ]},
-  { caption: "Close. A soft squeeze brings the fan back to a squared deck — <b>quietly</b>.",
+  { caption: "Squeeze gently to close the packet. Add more cards once you can open and close the small fan smoothly.",
     climax: true,
     actions: [
       {t:'remove', id:'f0'},
@@ -10685,52 +10796,7 @@ ANIMS.t212 = { steps: [
       {t:'remove', id:'f4'},
       {t:'remove', id:'f5'},
       {t:'remove', id:'f6'},
-      {t:'remove', id:'f7'},
-      {t:'remove', id:'f8'},
-      {t:'remove', id:'f9'},
-      {t:'remove', id:'f10'},
-      {t:'remove', id:'f11'},
-      {t:'remove', id:'f12'},
-      {t:'remove', id:'f13'},
-      {t:'remove', id:'f14'},
-      {t:'remove', id:'f15'},
-      {t:'remove', id:'f16'},
-      {t:'remove', id:'f17'},
-      {t:'remove', id:'f18'},
-      {t:'remove', id:'f19'},
-      {t:'remove', id:'f20'},
-      {t:'remove', id:'f21'},
-      {t:'remove', id:'f22'},
-      {t:'remove', id:'f23'},
-      {t:'remove', id:'f24'},
-      {t:'remove', id:'f25'},
-      {t:'remove', id:'f26'},
-      {t:'remove', id:'f27'},
-      {t:'remove', id:'f28'},
-      {t:'remove', id:'f29'},
-      {t:'remove', id:'f30'},
-      {t:'remove', id:'f31'},
-      {t:'remove', id:'f32'},
-      {t:'remove', id:'f33'},
-      {t:'remove', id:'f34'},
-      {t:'remove', id:'f35'},
-      {t:'remove', id:'f36'},
-      {t:'remove', id:'f37'},
-      {t:'remove', id:'f38'},
-      {t:'remove', id:'f39'},
-      {t:'remove', id:'f40'},
-      {t:'remove', id:'f41'},
-      {t:'remove', id:'f42'},
-      {t:'remove', id:'f43'},
-      {t:'remove', id:'f44'},
-      {t:'remove', id:'f45'},
-      {t:'remove', id:'f46'},
-      {t:'remove', id:'f47'},
-      {t:'remove', id:'f48'},
-      {t:'remove', id:'f49'},
-      {t:'remove', id:'f50'},
-      {t:'remove', id:'f51'},
-      {t:'packet', id:'done', x:50, y:52, w:12, cards:[{bulk:52}]},
+      {t:'packet', id:'done', x:50, y:52, w:12, cards:[{rank:'A', suit:'♠', face:'up'},{rank:'3', suit:'♥', face:'up'},{rank:'6', suit:'♣', face:'up'},{rank:'9', suit:'♦', face:'up'},{rank:'2', suit:'♠', face:'up'},{rank:'8', suit:'♥', face:'up'},{rank:'4', suit:'♣', face:'up'}]},
       {t:'unnote', id:'b'},
       {t:'hand', id:'lh', on:false},
       {t:'hand', id:'rh', on:false},
@@ -10803,40 +10869,38 @@ ANIMS.t214 = { steps: [
 ]};
 
 ANIMS.t215 = { steps: [
-  { caption: "Pick one move — <b>only one focus</b> per block: a waterfall, a cut, one thing.",
-    beats: ["deliberate practice"],
-    actions: [
-      {t:'deck', id:'d', x:50, y:50, n:52},
-      {t:'label', id:'k', text:'one move only', x:50, y:88}
+  {title:'Choose one move', caption:'Hold the deck in your left hand. Grip the <b>top half</b> at the short ends with your right hand.',
+    actions:[
+      {t:'packet', id:'lower', x:36, y:52, w:14, cards:[{bulk:26}]},
+      {t:'packet', id:'upper', x:36, y:52, w:14, z:4, cards:[{bulk:26}]},
+      {t:'hand', id:'lh', x:21, y:57, side:'left'}, {t:'hand', id:'rh', x:49, y:43, side:'right'},
+      {t:'label', id:'cue', text:'Lift and replace', x:50, y:88}
     ]},
-  { caption: "Slow reps — correct positions <b>before tempo</b>; form first, always.",
-    beats: ["slow reps"],
-    actions: [
-      {t:'hand', id:'rh', x:58, y:42, side:'right', on:true},
-      {t:'move', id:'d', x:50, y:47},
-      {t:'label', id:'k', text:'form first', x:50, y:88}
+  {title:'Go slowly', caption:'Lift the upper packet to the right. <b>Pause</b>, then return it to the same spot. Watch the edges meet.',
+    actions:[
+      {t:'move', id:'upper', x:66, y:46}, {t:'hand', id:'rh', x:79, y:37},
+      {t:'move', id:'upper', x:36, y:52, afterMs:1800}, {t:'hand', id:'rh', x:49, y:43},
+      {t:'label', id:'cue', text:'Slow · check the edges', x:50, y:88}
     ]},
-  { caption: "Tempo — speed up <b>only while form holds</b>; the moment it breaks, slow back down.",
-    beats: ["tempo"],
-    actions: [
-      {t:'move', id:'d', x:50, y:50},
-      {t:'scale', id:'d', s:1.03},
-      {t:'label', id:'k', text:'speed while form holds', x:50, y:88}
+  {title:'Shorten the pause', caption:'Repeat at a quicker tempo. Return to the <b>last clean tempo</b> if the edges separate.',
+    actions:[
+      {t:'move', id:'upper', x:66, y:46}, {t:'hand', id:'rh', x:79, y:37},
+      {t:'move', id:'upper', x:36, y:52, afterMs:850}, {t:'hand', id:'rh', x:49, y:43},
+      {t:'label', id:'cue', text:'Quicker · same landing', x:50, y:88}
     ]},
-  { caption: "Film — record the last set <b>from the front</b>; your eyes forgive, the lens doesn't.",
-    beats: ["film"],
-    actions: [
-      {t:'note', id:'b', text:'record the last set — from the front', x:50, y:26},
-      {t:'label', id:'k', text:'film the last set', x:50, y:88}
+  {title:'Film a set', caption:'Film from the front. Freeze the video with the packets apart. Are <b>both packets level</b>?',
+    actions:[
+      {t:'move', id:'upper', x:66, y:46}, {t:'hand', id:'rh', x:79, y:37},
+      {t:'label', id:'cue', text:'Check both packets', x:50, y:88}
     ]},
-  { caption: "Combo — end with <b>two or three moves you already own</b>. Ten clean minutes beat thirty messy ones.",
-    climax: true,
-    actions: [
-      {t:'unnote', id:'b'},
-      {t:'hand', id:'lh', x:40, y:55, side:'left', on:true},
-      {t:'move', id:'d', x:50, y:52},
-      {t:'scale', id:'d', s:1},
-      {t:'label', id:'k', text:'owned combo · session done', x:50, y:88}
+  {title:'Connect two moves', climax:true, caption:'Return the packet. Then slide <b>one top card</b> to the right with your left thumb. Square up and repeat.',
+    actions:[
+      {t:'repacket', id:'upper', cards:[{bulk:25}]},
+      {t:'card', id:'single', x:66, y:46, w:14, face:'down', z:5},
+      {t:'move', id:'upper', x:36, y:52}, {t:'move', id:'single', x:36, y:52},
+      {t:'hand', id:'rh', x:49, y:43},
+      {t:'move', id:'single', x:44, y:52, afterMs:1000}, {t:'hand', id:'rh', x:63, y:42},
+      {t:'label', id:'cue', text:'Replace · push off one card', x:50, y:88}
     ]}
 ]};
 
@@ -10897,63 +10961,55 @@ ANIMS.t216 = { steps: [
     ]}
 ]};
 
-ANIMS.t217 = { steps: [
-  { caption: "Sybil Cut, advanced timing — multi-packet finger choreography, and an honest one: there is <b>no secret</b> in this scene, only transfers to master. Split the deck into <b>five clear packets</b>.",
-    beats: ["split"],
-    actions: [
-      {t:'packet', id:'p1', x:18, y:50, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'p2', x:34, y:44, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'p3', x:50, y:50, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'p4', x:66, y:44, w:11, cards:[{bulk:11}]},
-      {t:'packet', id:'p5', x:82, y:50, w:11, cards:[{bulk:11}]},
-      {t:'hand', id:'lh', x:26, y:60, side:'left', on:true},
-      {t:'hand', id:'rh', x:74, y:34, side:'right', on:true},
-      {t:'label', id:'k', text:'five packets — clear and separate', x:50, y:88}
-    ]},
-  { caption: "Isolate. Learn <b>each transfer on its own</b> before linking anything — one packet's path, repeated, until it needs no looking at. Collisions mean the previous transfer is not finished; that is information, not failure.",
-    beats: ["isolated transfers"],
-    actions: [
-      {t:'move', id:'p2', x:42, y:38},
-      {t:'note', id:'b', text:'one transfer — in isolation', x:50, y:22},
-      {t:'label', id:'k', text:'isolate each transfer first', x:50, y:88}
-    ]},
-  { caption: "Path. Memorize the <b>transfer order</b> — say it out loud if needed — and run the full path at <b>metronome-slow</b> tempo until collisions stop. Packet integrity first; the path is the lesson.",
-    beats: ["the path"],
-    actions: [
-      {t:'move', id:'p1', x:26, y:56},
-      {t:'move', id:'p2', x:34, y:44},
-      {t:'move', id:'p3', x:58, y:56},
-      {t:'move', id:'p4', x:74, y:38},
-      {t:'move', id:'p5', x:88, y:56},
-      {t:'unnote', id:'b'},
-      {t:'note', id:'b', text:'metronome-slow — no collisions', x:50, y:22},
-      {t:'label', id:'k', text:'the path, at tempo zero', x:50, y:88}
-    ]},
-  { caption: "Link. Only now raise the speed, transfer chained to transfer, <b>keeping packet integrity</b> at every join. If a collision appears, the tempo went up before the link was ready — slow down.",
-    beats: ["link"],
-    actions: [
-      {t:'move', id:'p1', x:18, y:50},
-      {t:'move', id:'p3', x:50, y:50},
-      {t:'move', id:'p5', x:82, y:50},
-      {t:'rot', id:'p2', deg:6},
-      {t:'rot', id:'p4', deg:-6},
-      {t:'unnote', id:'b'},
-      {t:'label', id:'k', text:'linked — speed comes last', x:50, y:88}
-    ]},
-  { caption: "Assemble and square — a <b>stable final square</b> is the mastery mark: every packet home, no collisions, tempo earned rather than grabbed. Precision over speed, every time.",
-    climax: true,
-    actions: [
-      {t:'remove', id:'p1'},
-      {t:'remove', id:'p2'},
-      {t:'remove', id:'p3'},
-      {t:'remove', id:'p4'},
-      {t:'remove', id:'p5'},
-      {t:'packet', id:'deck', x:50, y:51, w:13, cards:[{bulk:52}]},
-      {t:'hand', id:'lh', on:false},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'sybil sequence complete — squared clean', x:50, y:88}
-    ]}
-]};
+// Table-assisted rehearsals share the same right-to-left pickup order.
+// A is always the original top. Each moving packet lands above the previous one.
+function sybilTiming(sizes) {
+  const names = 'ABCDE'.slice(0, sizes.length);
+  const base = names.at(-1);
+  const steps = [{
+    title:'Set the packets',
+    caption:'Starting at the top, place <b>'+[...names.slice(0,-1)].join(', ')+'</b> on the table from left to right. Hold '+base+' in your left palm.',
+    actions:[
+      ...sizes.flatMap((n,i) => {
+        const held = names[i] === base;
+        const x = held ? 22 : 42 + 45*i/(sizes.length-2);
+        return [
+          {t:'packet', id:names[i], cards:[{bulk:n}], x, y:held ? 57 : 43, w:11, z:sizes.length-i},
+          {t:'label', id:'tag'+names[i], text:names[i], x, y:held ? 34 : 21}
+        ];
+      }),
+      {t:'hand', id:'lh', side:'left', x:10, y:60},
+      {t:'hand', id:'rh', side:'right', x:87, y:67},
+      {t:'label', id:'order', text:'Left palm · '+base, x:50, y:88}
+    ]
+  }];
+  for (let i=sizes.length-2; i>=0; i--) {
+    const id = names[i], beat = sizes.length-1-i;
+    steps.push({
+      title:'Beat '+beat+' · '+id+' on '+names[i+1],
+      caption:'Lift '+id+' by its short ends with your right hand. Place it <b>on '+names[i+1]+'</b> in your left palm. Release before reaching again.',
+      actions:[
+        {t:'unlabel', id:'tag'+id},
+        {t:'move', id, x:22, y:57},
+        {t:'hand', id:'rh', x:33, y:49},
+        {t:'label', id:'tag'+base, text:id, x:22, y:34},
+        {t:'label', id:'order', text:'Top to bottom · '+[...names.slice(i)].join(' · '), x:50, y:88}
+      ]
+    });
+  }
+  steps.push({
+    title:'Square and check', climax:true,
+    caption:'Square the deck. Check that <b>A is back on top</b>. Repeat slowly, giving each transfer the same time.',
+    actions:[
+      ...[...names].map(id => ({t:'remove', id})), {t:'unlabel', id:'tag'+base},
+      {t:'hand', id:'lh', on:false}, {t:'hand', id:'rh', on:false},
+      {t:'packet', id:'deck', x:50, y:48, w:14, cards:[{bulk:52}]},
+      {t:'label', id:'order', text:'Original order restored', x:50, y:88}
+    ]
+  });
+  return {steps};
+}
+ANIMS.t217 = sybilTiming([10,10,10,11,11]);
 
 ANIMS.t218 = { steps: [
   { caption: "Lift — the <b>upper packet clears the deck</b>; the lower half waits below.",
@@ -10988,47 +11044,36 @@ ANIMS.t218 = { steps: [
 ]};
 
 ANIMS.t219 = { steps: [
-  { caption: "Load. Build <b>light tension in the fingers</b> — energy, then stillness. The packet is ready to travel.",
-    beats: ["snap"],
-    actions: [
-      {t:'packet', id:'d', x:50, y:52, w:13, cards:[{bulk:52}]},
-      {t:'hand', id:'lh', x:38, y:56, side:'left', on:true},
-      {t:'hand', id:'rh', x:62, y:44, side:'right', on:true},
-      {t:'label', id:'k', text:'build tension · release', x:50, y:88}
+  {title:'Grip the top portion', caption:'Hold the deck in your left hand. Grip the top portion by the <b>short ends</b> with your right hand.',
+    actions:[
+      {t:'packet', id:'d', x:34, y:53, w:13, cards:[{bulk:52}]},
+      {t:'hand', id:'lh', x:20, y:59, side:'left'}, {t:'hand', id:'rh', x:47, y:43, side:'right'},
+      {t:'label', id:'k', text:'Keep the lower packet steady', x:50, y:88}
     ]},
-  { caption: "Path. The packet travels a <b>short, decided line</b> — no wandering, no wind-up.",
-    beats: ["release"],
-    actions: [
+  {title:'Lift and separate', caption:'Lift 22 cards together. Move them <b>to the right</b> without tilting the packet.',
+    actions:[
       {t:'repacket', id:'d', cards:[{bulk:30}]},
-      {t:'move', id:'d', x:40, y:57},
-      {t:'packet', id:'shot', x:67, y:37, w:12, cards:[{bulk:22}]},
-      {t:'label', id:'k', text:'snap into place', x:50, y:88}
+      {t:'packet', id:'shot', x:34, y:53, w:13, z:3, cards:[{bulk:22}]},
+      {t:'move', id:'shot', x:50, y:47}, {t:'hand', id:'rh', x:63, y:37},
+      {t:'label', id:'k', text:'Lift and move right', x:50, y:88}
     ]},
-  { caption: "Stop. The packet arrives with a <b>crisp halt</b> — the snap is optional; the stop is not. No bounce, no fix-up.",
-    beats: ["stop"],
-    actions: [
-      {t:'move', id:'shot', x:57, y:45},
-      {t:'hi', id:'shot', on:true},
-      {t:'label', id:'k', text:'crisp halt', x:50, y:88}
+  {title:'Hold the stop', caption:'Stop with a card-width gap. <b>Hold still for one beat.</b> Check for bounce.',
+    actions:[
+      {t:'move', id:'shot', x:60, y:47}, {t:'hand', id:'rh', x:73, y:37},
+      {t:'hi', id:'shot', on:true}, {t:'label', id:'k', text:'Hold for one beat', x:50, y:88}
     ]},
-  { caption: "Hold. <b>Stillness after impact sells the move.</b> Practice silent accuracy first; add the snap only when the stop is reliable.",
-    climax: true,
-    actions: [
-      {t:'hi', id:'shot', on:false},
-      {t:'remove', id:'shot'},
-      {t:'repacket', id:'d', cards:[{bulk:52}]},
-      {t:'move', id:'d', x:50, y:50},
-      {t:'hand', id:'lh', on:false},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'hot shot complete', x:50, y:88}
+  {title:'Return and square', climax:true, caption:'Bring the right packet <b>back on top</b>. Square up and repeat.',
+    actions:[
+      {t:'hi', id:'shot', on:false}, {t:'move', id:'shot', x:34, y:53},
+      {t:'hand', id:'rh', x:47, y:43}, {t:'label', id:'k', text:'Return to the starting position', x:50, y:88}
     ]}
 ]};
 
 ANIMS.t220 = { steps: [
-  { caption: "Balance. A single card, <b>centered over its support point</b> — a fingertip, or the deck's surface.",
+  { caption: "Balance the <b>7♥</b> on a fingertip or the top of the deck. Watch how the center stays in place while the indexes turn.",
     beats: ["spin"],
     actions: [
-      {t:'card', id:'c', x:50, y:44, face:'up', w:13},
+      {t:'card', id:'c', rank:'7', suit:'♥', x:50, y:44, face:'up', w:13},
       {t:'hand', id:'rh', x:58, y:53, side:'right', on:true},
       {t:'note', id:'b', text:'centered over the support point', x:50, y:24},
       {t:'label', id:'k', text:'card balanced for spin', x:50, y:88}
@@ -11056,45 +11101,7 @@ ANIMS.t220 = { steps: [
     ]}
 ]};
 
-ANIMS.t221 = { steps: [
-  { caption: "Two-Hand Sybil Intro — a short multi-packet sequence shared across <b>both hands</b>, the bridge into full sybil work. No secret here either: just a path to memorize. Split into <b>three packets</b>, each with a clear owner — left hand, bridge, right hand.",
-    beats: ["split"],
-    actions: [
-      {t:'packet', id:'a', x:30, y:52, w:12, cards:[{bulk:17}]},
-      {t:'packet', id:'b', x:50, y:46, w:12, cards:[{bulk:17}]},
-      {t:'packet', id:'c', x:70, y:52, w:12, cards:[{bulk:18}]},
-      {t:'hand', id:'lh', x:22, y:60, side:'left', on:true},
-      {t:'hand', id:'rh', x:78, y:60, side:'right', on:true},
-      {t:'label', id:'k', text:'three packets — clear ownership per hand', x:50, y:88}
-    ]},
-  { caption: "Name. <b>Call each transfer out loud</b> as you make it — A across, B over, C home — until the path is automatic and your mouth can stop. Naming is not a crutch; it is how the path gets memorized.",
-    beats: ["name the path"],
-    actions: [
-      {t:'move', id:'a', x:42, y:56},
-      {t:'note', id:'b', text:'“A across… B over… C home…”', x:50, y:24},
-      {t:'label', id:'k', text:'call each transfer until it is automatic', x:50, y:88}
-    ]},
-  { caption: "Metronome. <b>One transfer per beat</b> — no rushing the easy ones, no pausing on the hard ones. Square nothing yet: the deck only comes together at the end of the phrase. If you cannot do it slowly, you cannot do it quickly.",
-    beats: ["metronome"],
-    actions: [
-      {t:'move', id:'a', x:30, y:52},
-      {t:'move', id:'b', x:58, y:42},
-      {t:'move', id:'c', x:62, y:56},
-      {t:'unnote', id:'b'},
-      {t:'label', id:'k', text:'one transfer per beat', x:50, y:88}
-    ]},
-  { caption: "Assemble. Square the deck <b>only at the end of the phrase</b> — a clean final deck, arrived at on the beat. That tidy ending is the whole bridge: from here, the full sybil is just more packets on the same discipline.",
-    climax: true,
-    actions: [
-      {t:'remove', id:'a'},
-      {t:'remove', id:'b'},
-      {t:'remove', id:'c'},
-      {t:'packet', id:'deck', x:50, y:51, w:13, cards:[{bulk:52}]},
-      {t:'hand', id:'lh', on:false},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'two-hand sequence complete — squared at the end', x:50, y:88}
-    ]}
-]};
+ANIMS.t221 = sybilTiming([17,17,18]);
 
 ANIMS.t222 = { steps: [
   { caption: "Ends — pressure <b>only on the short ends</b>; the long edges stay out of it.",
@@ -11523,14 +11530,14 @@ ANIMS.t232 = { steps: [
       {t:'scale', id:'d', s:0.93},
       {t:'label', id:'k', text:'brick → even bow', x:50, y:88}
     ]},
-  { caption: "Jam on the catch — <b>catch later</b>, softer palm, and do not clamp early.",
+  { caption: "If the catch jams, set the receiving hand early. <b>Keep your palm open until the last card lands</b>, then square the deck.",
     beats: ["jam"],
     actions: [
       {t:'hand', id:'lh', x:40, y:58, side:'left', on:true},
       {t:'scale', id:'d', s:1},
-      {t:'label', id:'k', text:'jam → catch later', x:50, y:88}
+      {t:'label', id:'k', text:'Ready early · close after the last card', x:50, y:88}
     ]},
-  { caption: "The rule — <b>one variable per set of reps</b>, so you know what helped. Random thrashing engraves bad form; systematic beats stubborn.",
+  { caption: "Change <b>one thing at a time</b>. Repeat the same move and check whether the spray, clump or jam improves.",
     climax: true,
     actions: [
       {t:'move', id:'d', x:44, y:54},
@@ -11538,33 +11545,28 @@ ANIMS.t232 = { steps: [
     ]}
 ]};
 
-ANIMS.t233 = { steps: [
-  { caption: "New decks — <b>stiff</b>; they tend to spray or refuse a deep bow.",
-    beats: ["condition"],
-    actions: [
-      {t:'deck', id:'d', x:50, y:50, n:52},
-      {t:'note', id:'b', text:'new deck: stiff', x:50, y:26},
-      {t:'label', id:'k', text:'stiff', x:50, y:88}
-    ]},
-  { caption: "Broken-in — the same grip <b>bows and streams more easily</b>; the deck has learned the move with you.",
-    beats: ["condition"],
-    actions: [
-      {t:'note', id:'b', text:'broken-in: bows easily', x:50, y:26},
-      {t:'label', id:'k', text:'broken-in', x:50, y:88}
-    ]},
-  { caption: "Humidity — cards can <b>cling</b>; the release needs a cleaner ease, and dry air changes it again.",
-    beats: ["condition"],
-    actions: [
-      {t:'note', id:'b', text:'humid: cards cling', x:50, y:26},
-      {t:'label', id:'k', text:'cling', x:50, y:88}
-    ]},
-  { caption: "Match — <b>practice deck ≈ performance deck</b>, and re-check the bow after any deck change. Switching mid-learning feels like starting over, because it almost is.",
-    climax: true,
-    actions: [
-      {t:'unnote', id:'b'},
-      {t:'label', id:'k', text:'train on the deck you will use', x:50, y:88}
-    ]}
-]};
+ANIMS.t233 = (() => {
+  // Eight cards sampled from a stream. Use the same cards to compare spacing.
+  const stream = (points, start = false) => points.map(([x,y],i) => ({
+    t:start ? 'card' : 'move', id:'sample'+i, x, y, w:7, face:'down', z:i+1
+  }));
+  const even = Array.from({length:8}, (_,i) => [15+10*i, 64-4*i]);
+  const label = text => ({t:'label', id:'cue', text, x:50, y:88});
+  return {steps:[
+    {title:'Check for spray', caption:'A stiff deck may resist the bend. Look for <b>cards scattering sideways</b>. Try less pressure over a soft surface.',
+      actions:[
+        ...stream([[15,56],[24,36],[34,64],[46,44],[55,60],[68,32],[75,54],[85,37]],true),
+        label('Spray · cards leave the path')
+      ]},
+    {title:'Look for even gaps', caption:'A broken-in deck often releases more evenly. Check that <b>one card follows the next</b> along a steady path.',
+      actions:[...stream(even),label('Even release · regular gaps')]},
+    {title:'Look for clumps', caption:'Damp cards can stick. Look for <b>groups separated by gaps</b>. Try a dry deck without changing your grip.',
+      actions:[...stream([[15,64],[18,63],[21,62],[47,51],[50,50],[76,40],[79,39],[82,38]]),
+        label('Clumps · long gaps between groups')]},
+    {title:'Check your own deck', climax:true, caption:'Test the deck you plan to use. Try a low spring. Check for <b>even gaps</b> before you try a higher arc.',
+      actions:[...stream(even),label('Keep the height low and compare')]}
+  ]};
+})();
 
 ANIMS.t234 = { steps: [
   { caption: "Rung 1 — the <b>two-handed spring</b>, owned. Nothing here starts until this is boring.",
@@ -11867,93 +11869,85 @@ ANIMS.t240 = { steps: [
 
 
 ANIMS.t160 = { steps: [
-  { caption: "Setup. Your force card — the A♠ — sits on <b>top of the face-down deck</b>. Exposed view can see it; the audience sees only a deck.",
-    beats: ["force on top"],
+  { title: 'Start with the ace', caption: 'Use seven cards. Start with all seven face down and the <b>A♠</b> on top. Exposed view lays out the packet from top to bottom, reading left to right. The spectator keeps it squared.',
+    beats: ['force on top'],
     actions: [
-      {t:'deck', id:'d', x:50, y:52, n:52},
-      {t:'card', id:'f', rank:'A', suit:'♠', x:50, y:40, face:'down', w:12, z:3, secret:{rank:'A', suit:'♠'}},
-      {t:'hi', id:'f', on:true},
-      {t:'label', id:'k', text:'force card on top', x:50, y:88} ] },
-  { caption: "First cut. They cut a packet, turn it <b>face-up</b>, and place it back on the deck. Let them handle the cuts.",
-    beats: ["first cut"],
-    actions: [
-      {t:'hi', id:'f', on:false},
-      {t:'hand', id:'rh', x:68, y:38, side:'right', on:true},
-      {t:'packet', id:'up1', x:50, y:42, w:14, z:5, cards:[{bulk:11}, {rank:'8', suit:'♣', face:'up'}]},
-      {t:'move', id:'f', x:50, y:47, z:3},
-      {t:'label', id:'k', text:'face-up packet back on the deck', x:50, y:88} ] },
-  { caption: "Deeper cut. They cut <b>deeper</b> — through the face-up block into face-down cards — turn that whole packet face-up, and place it on top.",
-    beats: ["deeper cut"],
-    actions: [
-      {t:'remove', id:'up1'},
-      {t:'packet', id:'up2', x:50, y:40, w:14, z:5, cards:[{rank:'8', suit:'♣', face:'down'}, {bulk:13}, {rank:'9', suit:'♦', face:'up'}]},
-      {t:'move', id:'f', x:50, y:49, z:3},
-      {t:'label', id:'k', text:'deeper packet face-up on top', x:50, y:88} ] },
-  { caption: "Reveal. Spread to the <b>first face-down card</b> under the face-up cards: the A♠ — the original top card, forced. Your job was only the starting position and the reveal.",
-    beats: ["force revealed"],
-    climax: true,
-    actions: [
-      {t:'remove', id:'up2'},
-      {t:'remove', id:'d'},
-      {t:'hand', id:'rh', on:false},
-      {t:'spread', x:14, y:50, dx:12, w:10, face:'up', prefix:'fu', cards:[{rank:'9', suit:'♦'}, {rank:'5', suit:'♣'}, {rank:'J', suit:'♥'}]},
-      {t:'move', id:'f', x:50, y:50, z:6},
-      {t:'flip', id:'f', to:'up'},
-      {t:'hi', id:'f', on:true},
-      {t:'spread', x:62, y:50, dx:12, w:10, face:'down', prefix:'dn', count:2},
-      {t:'label', id:'k', text:'first face-down = force card A♠', x:50, y:88} ] }
-] };
-
-ANIMS.t165 = { steps: [
-  { caption: "Your force card — the article names none, so Exposed view tracks it positionally, ghosted on <b>top</b> of the face-down deck. That starting position is your whole job; everything after it is theirs.",
-    beats: ["force on top"],
-    actions: [
-      {t:'packet', id:'deck', x:50, y:52, w:13, cards:[{bulk:51}]},
-      {t:'card', id:'force', x:50, y:42, face:'down', w:11, z:5, ghost:true},
-      {t:'label', id:'k', text:'force card on top (Exposed)', x:50, y:88}
+      {t:'card', id:'ace', rank:'A', suit:'♠', face:'down', secret:{rank:'A',suit:'♠'}, x:11, y:50, w:11, z:7},
+      {t:'card', id:'eight', rank:'8', suit:'♣', face:'down', secret:{rank:'8',suit:'♣'}, x:24, y:50, w:11, z:6},
+      {t:'card', id:'jack', rank:'J', suit:'♥', face:'down', secret:{rank:'J',suit:'♥'}, x:37, y:50, w:11, z:5},
+      {t:'card', id:'five', rank:'5', suit:'♣', face:'down', secret:{rank:'5',suit:'♣'}, x:50, y:50, w:11, z:4},
+      {t:'card', id:'nine', rank:'9', suit:'♦', face:'down', secret:{rank:'9',suit:'♦'}, x:63, y:50, w:11, z:3},
+      {t:'card', id:'four', rank:'4', suit:'♠', face:'down', secret:{rank:'4',suit:'♠'}, x:76, y:50, w:11, z:2},
+      {t:'card', id:'king', rank:'K', suit:'♦', face:'down', secret:{rank:'K',suit:'♦'}, x:89, y:50, w:11, z:1},
+      {t:'label', id:'k', text:'Top → bottom · all seven face down', x:50, y:84}
     ]},
-  { caption: "Script, first cut: <b>“Cut about half… turn it face-up on top.”</b> They do — and turning that packet over buries your force card, now face-up, at the very bottom of the face-up block.",
-    beats: ["first cut"],
+  { title: 'Turn a small packet', caption: 'They lift the top two together, turn the packet over and replace it. The 8♣ faces up on top. The ace is <b>face up underneath</b> it.',
+    beats: ['first cut'],
     actions: [
-      {t:'remove', id:'deck'},
-      {t:'packet', id:'bot', x:50, y:62, w:13, cards:[{bulk:26}]},
-      {t:'packet', id:'up1', x:50, y:38, w:13, cards:[{bulk:25, face:'up'}]},
-      {t:'reveal', id:'force'},
-      {t:'flip', id:'force', to:'up'},
-      {t:'move', id:'force', x:50, y:50},
-      {t:'hand', id:'rh', x:64, y:36, side:'right', on:true},
-      {t:'label', id:'k', text:'first cut — turned face-up on top', x:50, y:88}
+      {t:'move', id:'ace', x:24, y:42, z:6}, {t:'flip', id:'ace', to:'up'},
+      {t:'move', id:'eight', x:11, y:42, z:7}, {t:'flip', id:'eight', to:'up'},
+      {t:'label', id:'k', text:'Two face up · five face down', x:50, y:84}
     ]},
-  { caption: "Script, second cut: <b>“Now cut deeper… turn that face-up too.”</b> They cut through the face-up block into the face-down cards below and flip the whole packet — which turns your force card face-down again, just under the new face-up cards. And through both cuts, <b>you do not touch the deck</b>.",
-    beats: ["deeper cut","hands off"],
+  { title: 'Cut deeper', caption: 'They lift <b>both face-up cards plus some face-down cards</b>. Here they take three more, making five together. Keep the lifted packet in order.',
+    beats: ['deeper cut'],
     actions: [
-      {t:'remove', id:'bot'},
-      {t:'remove', id:'up1'},
-      {t:'packet', id:'rest', x:50, y:64, w:13, cards:[{bulk:16}]},
-      {t:'packet', id:'mid', x:50, y:54, w:13, cards:[{bulk:25}]},
-      {t:'packet', id:'topup', x:50, y:34, w:13, cards:[{bulk:10, face:'up'}]},
-      {t:'flip', id:'force', to:'down'},
-      {t:'move', id:'force', x:50, y:44},
-      {t:'label', id:'k', text:'deeper cut — your hands never touched it', x:50, y:88}
+      {t:'move', id:'eight', x:11, y:37}, {t:'move', id:'ace', x:24, y:37},
+      {t:'move', id:'jack', x:37, y:37}, {t:'move', id:'five', x:50, y:37},
+      {t:'move', id:'nine', x:63, y:37},
+      {t:'move', id:'four', x:76, y:61}, {t:'move', id:'king', x:89, y:61},
+      {t:'label', id:'k', text:'Lift five together · leave two', x:50, y:84}
     ]},
-  { caption: "Find. Spread the deck and stop at the <b>first face-down card</b> under the face-up cards: the original top card of the deck — your force, delivered by their own two cuts.",
-    beats: ["the find"], climax: true,
+  { title: 'Turn the whole packet', caption: 'They turn all five over as one and put them back. The three extra cards turn face up. The first two turn back down, <b>ace first</b>.',
+    beats: ['second turnover'],
     actions: [
-      {t:'remove', id:'topup'},
-      {t:'spread', x:16, y:20, dx:6.5, dy:0, w:8, face:'up', prefix:'fu', count:10},
-      {t:'move', id:'force', x:50, y:48, z:6},
-      {t:'flip', id:'force', to:'up'},
-      {t:'hi', id:'force', on:true},
-      {t:'scale', id:'force', s:1.1},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'first face-down card: the force', x:50, y:88}
+      {t:'move', id:'nine', x:11, y:44, z:7}, {t:'flip', id:'nine', to:'up'},
+      {t:'move', id:'five', x:24, y:44, z:6}, {t:'flip', id:'five', to:'up'},
+      {t:'move', id:'jack', x:37, y:44, z:5}, {t:'flip', id:'jack', to:'up'},
+      {t:'move', id:'ace', x:50, y:53, z:4}, {t:'flip', id:'ace', to:'down'},
+      {t:'move', id:'eight', x:63, y:53, z:3}, {t:'flip', id:'eight', to:'down'},
+      {t:'move', id:'four', x:76, y:53}, {t:'move', id:'king', x:89, y:53},
+      {t:'label', id:'k', text:'Three faces · then the ace face down', x:50, y:84}
     ]},
-  { caption: "Sell it. <b>Credit them for every choice</b> — they cut, they turned, they cut deeper. The method was never a secret move mid-stream; it was the cut procedure itself, and the stronger the “you did everything” frame, the stronger the force.",
-    beats: ["sell it"],
+  { title: 'Stop on the first back', caption: 'They spread past the 9♦, 5♣ and J♥. Slide out the <b>first face-down card</b> and leave it face down.',
+    beats: ['find the boundary'],
     actions: [
-      {t:'label', id:'k', text:'“you did everything”', x:50, y:88}
+      {t:'move', id:'nine', x:11, y:46}, {t:'move', id:'five', x:26, y:46},
+      {t:'move', id:'jack', x:41, y:46},
+      {t:'move', id:'ace', x:60, y:56, w:14},
+      {t:'move', id:'eight', x:79, y:46},
+      {t:'move', id:'four', x:82, y:48}, {t:'move', id:'king', x:85, y:50},
+      {t:'label', id:'k', text:'First back', x:60, y:83}
+    ]},
+  { title: 'Reveal the ace', caption: 'Turn the isolated card over. It’s the original top card, the <b>A♠</b>. Try other cut sizes. Only the second cut needs to be deeper.',
+    beats: ['reveal'], climax:true,
+    actions: [
+      {t:'flip', id:'ace', to:'up'}, {t:'hi', id:'ace', on:true},
+      {t:'label', id:'k', text:'The original top card', x:60, y:84}
     ]}
 ]};
+
+// The spectator script rehearses the same cuts, with pauses before each turn.
+ANIMS.t165 = {
+  check: {
+    question: 'They lift only the face-up cards for the second cut. What do you say before they turn them?',
+    choices: ['“Take a few face-down cards with those.”', '“Turn that packet over now.”', '“Put one face-up card back.”'],
+    why: 'The second packet needs new cards from below the first cut. Those cards create the row of faces above the ace.'
+  },
+  steps: [
+    { title: 'Hand them the cards', caption: 'Hand them seven face-down cards with the <b>A♠</b> on top. Say, “You’ll do all the cutting. I’ll try to predict where you stop.”',
+      actions: ANIMS.t160.steps[0].actions },
+    { title: 'Ask for a small cut', caption: '“Lift a few cards from the top. Turn them over together and put them back.” They lift two here. <b>Keep your hands away.</b>',
+      actions: ANIMS.t160.steps[1].actions },
+    { title: 'Check the depth', caption: '“Now lift a bigger packet. Take all the face-up cards and some face-down ones too.” Pause. If they stopped too early, ask them to take a few more <b>before they turn</b>.',
+      actions: ANIMS.t160.steps[2].actions },
+    { title: 'Ask for one turn', caption: '“Turn that whole packet over once. Put it on top.” In this example they turn five together. Watch for the 9♦ on top.',
+      actions: ANIMS.t160.steps[3].actions },
+    { title: 'Let them find the card', caption: '“Spread from the top until you see a back. Slide just that card out, face down.” Now say, “I think that’s the ace of spades.”',
+      actions: ANIMS.t160.steps[4].actions },
+    { title: 'Let them reveal it', caption: '“You made both cuts. Please turn over your card.” Pause on the <b>A♠</b> and give them credit for both choices.',
+      climax:true, actions: ANIMS.t160.steps[5].actions }
+  ]
+};
 
 ANIMS.t172 = { steps: [
   { caption: "Business-Card Prophecy — the prediction is <b>written on a business card</b> and kept in view from the start. It names the A♠. There is only one A♠ in play: in Exposed view it sits on top of the deck, ready to be forced.",

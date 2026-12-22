@@ -116,9 +116,9 @@ ANIMS.t206.check = {
 };
 
 ANIMS.t215.check = {
-  question: 'Your waterfall looks clean slowly but breaks apart when you speed up. What should you do next?',
-  choices: ['Return to the last clean tempo', 'Repeat at full speed until it works', 'Add a cut before the waterfall'],
-  why: 'Isolate the move at a pace where the positions hold. Film a set from the front and check the release before increasing speed again.'
+  question: 'The packet lands square slowly but the edges separate when you speed up. What should you do next?',
+  choices: ['Return to the last clean tempo', 'Repeat at full speed until it works', 'Add a push-off before the return'],
+  why: 'Isolate the move at a pace where the positions hold. Film a set from the front and check the landing before increasing speed again.'
 };
 
 ANIMS.t38.check = {
@@ -221,4 +221,52 @@ ANIMS.t173.check = {
   question: "How many cards stay undealt after you find all four matches?",
   choices: ["Eight", "Twelve", "Four"],
   why: "Four predictions leave 48 cards. Four groups of ten use 40, leaving eight."
+};
+
+ANIMS.t221.check = {
+  question: "The bottom packet C is in your left palm. Which goes on it first?",
+  choices: ["B", "A", "A and then B"],
+  why: "Start with the middle packet. Adding A last restores the original top card."
+};
+
+ANIMS.t217.check = {
+  question: "You have just placed C on D. What is the next transfer?",
+  choices: ["B on C", "A on C", "D on B"],
+  why: "Work backward through the table packets. D, C, B, A returns them to their starting order above E."
+};
+
+ANIMS.t219.check = {
+  question: "Your packet bounces when you stop. What should you change first?",
+  choices: ["Shorten the path and relax the grip", "Hit the lower packet harder", "Release the packet before the stop"],
+  why: "A shorter path makes it easier to stop the packet while keeping it level."
+};
+
+ANIMS.t232.check = {
+  question: "When should the receiving hand be ready?",
+  choices: ["Before the first card leaves", "Only after the last card leaves", "Halfway through the stream"],
+  why: "Set the hand early. Keep the palm open until the final card lands, then square."
+};
+
+ANIMS.t180.check = {
+  question: "What hides the ace just before the case slides over it?",
+  choices: ["Your right hand", "The rest of the deck", "Your left elbow"],
+  why: "Let the ace lie flat under the right hand. Slide the case into place as the right hand moves away."
+};
+
+ANIMS.t187.check = {
+  question: "Where must the selection be when you begin the palm?",
+  choices: ["On top of the deck", "On the bottom", "Just below the top card"],
+  why: "The second undercut puts the entire packet below the break on top, with the selection first."
+};
+
+ANIMS.t189.check = {
+  question: "Which move makes the jack face the opposite way?",
+  choices: ["Turning over the jack alone", "Cutting above the jack", "Weaving the packets together"],
+  why: "A cut changes the position. You must physically turn the jack over behind the screen."
+};
+
+ANIMS.t233.check = {
+  question: "You see clusters of cards with long gaps between them. How can you check whether the deck is a factor?",
+  choices: ["Try a dry deck at the same height and pressure", "Raise the arc and squeeze harder", "Change both your grip and your release"],
+  why: "Keep the grip and height constant so you can tell what changes when you switch decks."
 };

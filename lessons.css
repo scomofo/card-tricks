@@ -179,6 +179,7 @@ button{border:0;background:none;color:inherit;padding:0}
 [data-anim="t250"] .pfront:before{font-size:23cqi;top:4cqi;left:4cqi}
 .pback,.pdeck,.ppacket:not(.has-cards),.pmini-back{background:#fffdf4 url(assets/back.svg) center/100% 100% no-repeat;border:0}
 .pback:after{display:none}
+.animplayer[data-anim="t87"] :is(.pcard:not([data-object="cov"]) .pback,.pmini-back){filter:hue-rotate(218deg)}
 .animplayer[data-anim="t19"] :is(.pcard:not([data-object="odd"]) .pback,.pmini-back,.pdeck,.ppacket:not(.has-cards)){filter:hue-rotate(218deg)}
 .pdeck,.ppacket:not(.has-cards){
   box-shadow:0 1px #ccc5b4,0 2px white,0 3px #b8b2a6,0 4px #e0ded1,0 5px #b8b2a6,
@@ -389,8 +390,8 @@ button{border:0;background:none;color:inherit;padding:0}
 .exposed .ppacket:has(.positions) .n{display:none}
 .animplayer[data-anim="t10"][data-step="7"] :is(.pghost,.pbot){display:none}
 .ppacket:has(.positions) .pbot{font-size:clamp(10px,2cqi,16px);right:50%;translate:50% 0;top:auto;bottom:calc(100% + 1.7cqi)}
-.animplayer[data-anim="t10"]:not(.exposed) .spread-card.phi{filter:none;transform:translate(-50%,-50%)}
-.animplayer[data-anim="t10"]:not(.exposed) .spread-card.phi .pface{box-shadow:0 1px 1px #0003,0 .38cqi .4cqi #0002,0 1.1cqi 2.3cqi #00190d50}
+.animplayer:is([data-anim="t10"],[data-anim="t203"]):not(.exposed) .spread-card.phi{filter:none;transform:translate(-50%,-50%)}
+.animplayer:is([data-anim="t10"],[data-anim="t203"]):not(.exposed) .spread-card.phi .pface{box-shadow:0 1px 1px #0003,0 .38cqi .4cqi #0002,0 1.1cqi 2.3cqi #00190d50}
 /* Keep the distinguishing backs in view while exposing both identical aces. */
 .animplayer[data-anim="t19"].exposed .pcard .pghost{inset:35% 14%;opacity:1;border-width:1px;border-radius:4px}
 .animplayer.has-secrets:not(.exposed) :is(.plabel,.pnote,.pgrip){visibility:hidden}
@@ -444,3 +445,36 @@ body:has(dialog[open],.modal-overlay.open){overflow:hidden}
 #setList h2{margin:0 20px;color:var(--ink);font:550 24px/1.2 Fraunces,serif;letter-spacing:-.025em}
 #setList p{margin:8px 20px 0;color:var(--muted);font-size:15px}
 @media print{#trickSet{display:none!important}}
+/* Keep private card counts and the naming pause out of the audience's way. */
+.animplayer[data-anim="t1"] .pdeck .n,
+.animplayer[data-anim="t1"][data-step="1"] [data-object="sel"],
+.animplayer:is([data-anim="t4"],[data-anim="t5"]):not(.exposed) .n{display:none}
+.animplayer[data-anim="t1"].exposed:is([data-step="4"],[data-step="5"]) .facedown .pinner{transform:rotateY(180deg)}
+.animplayer[data-anim="t195"][data-step="3"] .ppacket:not([data-object="stock"]) .n,
+.animplayer[data-anim="t195"][data-step="4"] .ppacket .n{display:none}
+
+/* The learner sees the full order. The spectator sees only the top of each packet. */
+.animplayer:is([data-anim="t160"],[data-anim="t165"]) .facedown .pghost{inset:32% 8%;border-radius:4px;border-width:1px}
+.animplayer:is([data-anim="t160"],[data-anim="t165"]):not(.exposed):is([data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"]) .pcard{
+  left:50%!important;top:50%!important;width:18%!important
+}
+.animplayer:is([data-anim="t160"],[data-anim="t165"]):not(.exposed)[data-step="3"] .pcard{left:33%!important;top:40%!important}
+.animplayer:is([data-anim="t160"],[data-anim="t165"]):not(.exposed)[data-step="3"] :is([data-object="four"],[data-object="king"]){left:67%!important;top:60%!important}
+
+/* Keep the prop distinguishable from the card hidden under it. */
+.animplayer:is([data-anim="t180"],[data-anim="t187"]) [data-object="case"] .pback{
+  background:#843833;color:#fff7d5;border:3px double currentColor;display:grid;place-items:center
+}
+.animplayer:is([data-anim="t180"],[data-anim="t187"]) [data-object="case"] .pback:before{
+  content:"CASE";font:700 19cqi Inter,sans-serif
+}
+.animplayer:is([data-anim="t89"],[data-anim="t180"],[data-anim="t187"]):not(.exposed) .n,
+.animplayer:is([data-anim="t215"],[data-anim="t217"],[data-anim="t221"],[data-anim="t219"]) .ppacket .n{display:none}
+
+/* The spectator sees the folder while the cards are behind it. */
+.animplayer:is([data-anim="t95"],[data-anim="t189"]):not(.exposed):is([data-step="2"],[data-step="3"],[data-step="4"]) .stage:after{
+  content:"Privacy screen";position:absolute;inset:27% 26% 18%;display:grid;place-items:center;
+  color:#5a3b20;font:600 3cqi Inter,sans-serif;border-radius:4px;
+  background:linear-gradient(90deg,#d7ad78,#e8c699 49.5%,#cb9e6b 50%,#e7c08e);
+  box-shadow:0 1.3cqi 2cqi #08211570;clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,50% 88%,0 100%)
+}
