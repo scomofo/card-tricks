@@ -21,7 +21,7 @@ Follow the [beginner path](http://localhost:8000/#start-here-path/t206) or the [
 1. Read the goal. Press **Play** or select a numbered step to see that move. Use the arrow keys to step through the handling. Space plays or pauses when focus is on the page.
 2. Slow down a difficult transition. The speed selector runs from 0.5× to 2×. **Loop** repeats just the current step. **Replay step at ¼ speed** shows it once. The player respects the device’s reduced motion setting.
 3. Where available, switch from **Exposed** to **Audience** to hide teaching overlays on the table. Expand the table to leave the written explanation out of view. Escape returns to the lesson.
-4. Use **Method** for the full instructions. One written instruction can span multiple animation steps. **Photos** opens an expandable board on 150 lessons. The other 100 use **Frames** drawn from the current animation.
+4. Use **Method** for the full instructions. One written instruction can span multiple animation steps. **Photos** opens an expandable board on 148 lessons. The other 102 use **Frames** drawn from the current animation.
 5. Answer the question below the demo. The 61 multiple-choice checks include the entire beginner path. The other lessons ask you to predict the next move, reveal the answer and replay it.
 6. Record one thing to try next in **Notes**. Save a bookmark to revisit the lesson in **Practice Studio**, or mark it learned when you can perform and explain it.
 

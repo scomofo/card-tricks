@@ -67,3 +67,49 @@ test('the reversal practice turns the named card over before showing it publicly
   assert.equal(show.actions.filter(a => a.t === 'spread').reduce((n,a) => n+a.count,0),51);
   assert.ok(show.actions.some(a => a.t === 'reveal' && a.id === 'jack'));
 });
+
+test('the false-cut overview reconstructs all five packets in order', () => {
+  const [start, , gather, square] = ANIMS.t37.steps;
+  const packets = start.actions.filter(a => a.t === 'packet');
+  assert.equal(packets.map(a => a.exposedLabel).join(''), 'ABCDE');
+  assert.equal(packets.reduce((n,a) => n+a.cards[0].bulk,0), 52);
+  const base = packets.at(-1);
+  const moves = gather.actions.filter(a => a.t === 'move');
+  assert.equal(moves.map(a => a.id).join(''), 'DCBA');
+  assert.ok(moves.slice(1).every(a => a.afterMs >= 720));
+  let z = base.z;
+  for (const move of moves) {
+    assert.deepEqual([move.x,move.y],[base.x,base.y]);
+    const packet = packets.find(a => a.id === move.id);
+    assert.ok(packet.z > z);
+    z = packet.z;
+  }
+  assert.equal(square.actions.find(a => a.id === base.id && a.t === 'repacket').cards[0].bulk, 52);
+});
+
+test('the fold first halves the width, then the height, keeping the ace index intact', () => {
+  const css = read('lessons.css').split('\n').filter(line => line.includes('[data-anim="t90"]'));
+  const steps = ANIMS.t90.steps;
+  assert.ok(steps[1].actions.some(a => a.t === 'palm' && a.id === 'c'));
+  assert.ok(!steps.some(s => s.actions.some(a => a.t === 'scale')));
+  assert.ok(css.some(line => line.includes('[data-step="2"]') && line.includes('inset(0 50% 0 0)')));
+  for (const step of [3,4]) {
+    assert.ok(css.some(line => line.includes('[data-step="'+step+'"]') && line.includes('inset(0 50% 50% 0)')));
+  }
+});
+
+test('the packet vanish shows four distinct backs before and after the concealment', () => {
+  const [display,close,hide,empty,show] = ANIMS.t177.steps;
+  const actions = (s,t) => s.actions.filter(a => a.t === t);
+  const cards = actions(display,'card');
+  assert.equal(cards.length,4);
+  assert.ok(cards.every((a,i) => a.face === 'down' && (!i || a.x - cards[i-1].x > a.w)));
+  const ids = cards.map(a => a.id);
+  assert.equal(new Set(ids).size,4);
+  assert.equal(new Set(actions(close,'move').map(a => a.x)).size,1);
+  assert.deepEqual(actions(hide,'palm').map(a => a.id),ids);
+  assert.equal(actions(empty,'unpalm').length,0);
+  assert.deepEqual(actions(show,'unpalm').map(a => a.id),ids);
+  const place = a => [a.id,a.x,a.y];
+  assert.deepEqual(actions(show,'move').map(place),cards.map(place));
+});

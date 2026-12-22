@@ -422,6 +422,18 @@ button{border:0;background:none;color:inherit;padding:0}
 .animplayer[data-anim="t118"][data-step="1"] [data-object="mlow"] .n{top:80%}
 /* Label the two-card piles once while they are in dense rows. */
 .animplayer[data-anim="t78"]:is([data-step="1"],[data-step="2"],[data-step="3"]) .ppacket .n{display:none}
+/* The exposed letters travel with each packet during the false cut. */
+[data-anim="t37"] .pbot{right:50%;top:50%;translate:50% -50%}
+[data-anim="t37"][data-step="3"] .ppacket .n{display:none}
+/* Keep the index full size as the right half, then the lower half, folds behind it. */
+[data-anim="t90"][data-step="2"] .pcard{clip-path:inset(0 50% 0 0)}
+[data-anim="t90"]:is([data-step="3"],[data-step="4"]) .pcard{clip-path:inset(0 50% 50% 0)}
+@media (prefers-reduced-motion:no-preference){
+  [data-anim="t90"].exposed:not(.noanim)[data-step="2"] .pcard{animation:fold-long calc(.72s * var(--motion-scale,1)) ease-out}
+  [data-anim="t90"].exposed:not(.noanim)[data-step="3"] .pcard{animation:fold-short calc(.72s * var(--motion-scale,1)) ease-out}
+}
+@keyframes fold-long{from{clip-path:inset(0)}to{clip-path:inset(0 50% 0 0)}}
+@keyframes fold-short{from{clip-path:inset(0 50% 0 0)}to{clip-path:inset(0 50% 50% 0)}}
 /* Follow the possible positions from the top of a face-down packet. */
 .positions{display:none;position:absolute;top:115%;left:50%;translate:-50% 0;width:83cqi;gap:.25cqi;font-size:clamp(9px,2.45cqi,16px);font-variant-numeric:tabular-nums}
 .exposed .positions{display:flex}

@@ -1965,62 +1965,36 @@ ANIMS.t36 = { steps: [
 ]};
 ;
 ANIMS.t37 = { steps: [
-  { caption: "Sybil Cut — split the deck into <b>five packets</b>. Exposed view marks the deck's original top card and bottom card (the two ghosts): the whole lesson of this false cut is where they end up.",
-    beats: ["split"],
-    actions: [
-      {t:'packet', id:'a', x:22, y:48, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'b', x:38, y:42, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'c', x:54, y:48, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'d', x:70, y:42, w:11, cards:[{bulk:10}]},
-      {t:'packet', id:'e', x:86, y:48, w:11, cards:[{bulk:10}]},
-      {t:'card', id:'top', x:22, y:40, face:'down', w:10, z:5, ghost:true},
-      {t:'card', id:'bot', x:86, y:56, face:'down', w:10, z:5, ghost:true},
-      {t:'hand', id:'lh', x:32, y:60, side:'left', on:true},
-      {t:'hand', id:'rh', x:62, y:34, side:'right', on:true},
-      {t:'label', id:'k', text:'five packets — markers on the end cards', x:50, y:88}
+  {title:'Track five packets', caption:'This diagram tracks packet order in a <b>false cut</b>. Divide a face-down deck from the top into five packets. A starts on top and E on the bottom.',
+    actions:[
+      {t:'packet', id:'A', exposedLabel:'A', x:14, y:44, w:11, z:5, cards:[{bulk:10}]},
+      {t:'packet', id:'B', exposedLabel:'B', x:32, y:44, w:11, z:4, cards:[{bulk:10}]},
+      {t:'packet', id:'C', exposedLabel:'C', x:50, y:44, w:11, z:3, cards:[{bulk:10}]},
+      {t:'packet', id:'D', exposedLabel:'D', x:68, y:44, w:11, z:2, cards:[{bulk:11}]},
+      {t:'packet', id:'E', exposedLabel:'E', x:86, y:44, w:11, z:1, cards:[{bulk:11}]},
+      {t:'label', id:'k', text:'Top to bottom · A B C D E', x:50, y:88}
     ]},
-  { caption: "Pick the packets up, display them, <b>twirl them</b> between your fingers in a flowing sequence — it looks like the most thorough mixing imaginable. Learn it slowly, packet by packet; speed is the last thing you add.",
-    beats: ["twirl"],
-    actions: [
-      {t:'move', id:'a', x:30, y:56},
-      {t:'move', id:'top', x:30, y:48},
-      {t:'move', id:'b', x:48, y:38},
-      {t:'move', id:'c', x:64, y:56},
-      {t:'move', id:'d', x:80, y:40},
-      {t:'move', id:'e', x:88, y:52},
-      {t:'move', id:'bot', x:88, y:60},
-      {t:'rot', id:'a', deg:10},
-      {t:'rot', id:'c', deg:-8},
-      {t:'label', id:'k', text:'packets dancing — finish each transfer', x:50, y:88}
+  {title:'Follow the middle', caption:'Watch B and D as the packets separate. Pause and name the packet that must land on E first. Try again in Audience view with the letters hidden.',
+    actions:[
+      {t:'move', id:'B', x:32, y:29, deg:-10},
+      {t:'move', id:'D', x:68, y:29, deg:10},
+      {t:'move', id:'C', x:50, y:55},
+      {t:'label', id:'k', text:'Which packet goes on E first?', x:50, y:88}
     ]},
-  { caption: "The sequence is <b>constructed</b> so every packet lands back exactly where it started. The choreography is elaborate precisely so nobody suspects the simple truth underneath it.",
-    beats: ["the construction"],
-    actions: [
-      {t:'move', id:'a', x:22, y:48},
-      {t:'move', id:'top', x:22, y:40},
-      {t:'move', id:'b', x:38, y:42},
-      {t:'move', id:'c', x:54, y:48},
-      {t:'move', id:'d', x:70, y:42},
-      {t:'move', id:'e', x:86, y:48},
-      {t:'move', id:'bot', x:86, y:56},
-      {t:'rot', id:'a', deg:0},
-      {t:'rot', id:'c', deg:0},
-      {t:'label', id:'k', text:'every packet home again', x:50, y:88}
+  {title:'Rebuild from the bottom', caption:'Keep E still. Put <b>D on E</b>, then add C, B and finally A. Keep each packet face down without changing its internal order.',
+    actions:[
+      {t:'move', id:'D', x:86, y:44, deg:0},
+      {t:'move', id:'C', x:86, y:44, afterMs:750},
+      {t:'move', id:'B', x:86, y:44, deg:0, afterMs:750},
+      {t:'move', id:'A', x:86, y:44, afterMs:750},
+      {t:'label', id:'k', text:'Add D, C, B, A in turn', x:50, y:88}
     ]},
-  { caption: "Reassemble into one squared deck — and Exposed view delivers the verdict: the marked top card is still on top, the marked bottom card still on the bottom. <b>It's a false cut: pure choreography, and the deck order never changes.</b>",
-    climax: true,
-    actions: [
-      {t:'remove', id:'a'},
-      {t:'remove', id:'b'},
-      {t:'remove', id:'c'},
-      {t:'remove', id:'d'},
-      {t:'remove', id:'e'},
-      {t:'packet', id:'deck', x:50, y:51, w:13, cards:[{bulk:50}]},
-      {t:'move', id:'top', x:50, y:43},
-      {t:'move', id:'bot', x:50, y:59},
-      {t:'hand', id:'lh', on:false},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'squared · order intact — it was false', x:50, y:88}
+  {title:'Check the whole deck', climax:true, caption:'Square the deck. Spread it and compare <b>all five groups</b> with their starting order. The end cards alone cannot tell you if two middle packets traded places.',
+    actions:[
+      {t:'remove', id:'A'}, {t:'remove', id:'B'}, {t:'remove', id:'C'}, {t:'remove', id:'D'},
+      {t:'repacket', id:'E', cards:[{bulk:52}]},
+      {t:'move', id:'E', x:50, y:44},
+      {t:'label', id:'k', text:'Check A B C D E from the top', x:50, y:88}
     ]}
 ]};
 ;
@@ -5475,34 +5449,27 @@ ANIMS.t89 = { steps: [
 ;
 
 ANIMS.t90 = { steps: [
-  { caption: "The card sits <b>in the palm</b> — face-in or face-out, the hand soft and natural around it.",
-    beats: ["in the hand"],
-    actions: [
-      {t:'card', id:'c', rank:'A', suit:'♠', x:50, y:48, face:'up', w:14},
-      {t:'hi', id:'c', on:true},
-      {t:'hand', id:'rh', x:59, y:50, side:'right', on:true},
-      {t:'label', id:'k', text:'card in palm', x:50, y:88}
+  {title:'Use a spare card', caption:'Practise the <b>two creases</b> in the open with a spare card. Folding leaves a permanent mark. Hold the card upright with the short ends at the top and bottom.',
+    actions:[
+      {t:'card', id:'c', rank:'A', suit:'♠', x:50, y:48, face:'up', w:20},
+      {t:'hand', id:'rh', x:65, y:50, side:'right', on:true},
+      {t:'label', id:'k', text:'Start with a spare card', x:50, y:88}
     ]},
-  { caption: "First fold — a <b>lengthwise crease</b>, made under cover of the hand; the palm hides the work.",
-    beats: ["palm","fold 1"],
-    actions: [
-      {t:'palm', id:'c'},
-      {t:'scale', id:'c', s:0.68},
-      {t:'hi', id:'c', on:false},
-      {t:'label', id:'k', text:'fold 1 · lengthwise', x:50, y:88}
+  {title:'Bring the long edges together', caption:'Bring the right long edge behind the left long edge. Press along the fold. You should have a strip <b>half as wide</b> and just as tall.',
+    actions:[
+      {t:'palm', id:'c'}, {t:'hand', id:'rh', x:54, y:50},
+      {t:'label', id:'k', text:'Fold lengthwise · half the width', x:50, y:88}
     ]},
-  { caption: "Second fold — <b>widthwise</b>. The card is now a compact quarter-packet: invisible bulk in a soft hand.",
-    beats: ["fold 2"],
-    actions: [
-      {t:'scale', id:'c', s:0.42},
-      {t:'label', id:'k', text:'quartered', x:50, y:88}
+  {title:'Bring the short ends together', caption:'Fold the lower end behind the upper end. Check that all four layers line up. The packet now covers <b>one quarter</b> of the original area.',
+    actions:[
+      {t:'hand', id:'rh', x:54, y:40},
+      {t:'label', id:'k', text:'Fold across · half the height', x:50, y:88}
     ]},
-  { caption: "Load it — <b>pocket, wallet, or a sealed envelope</b> — and let it wait; it unfolds later in an impossible place. Keep the hand soft: a tight fist telegraphs the fold.",
-    climax: true,
-    actions: [
-      {t:'move', id:'c', x:76, y:68},
-      {t:'hand', id:'rh', x:74, y:62, side:'right', on:true},
-      {t:'label', id:'k', text:'loaded', x:50, y:88}
+  {title:'Carry the folded card', climax:true, caption:'Repeat under the cover of your hand. Keep the fingers relaxed as you take the folded card to your pocket. Check in a mirror for any exposed corner.',
+    actions:[
+      {t:'move', id:'c', x:80, y:72},
+      {t:'hand', id:'rh', x:82, y:63},
+      {t:'label', id:'k', text:'Check for exposed corners', x:50, y:88}
     ]}
 ]};
 ;
@@ -9071,46 +9038,36 @@ ANIMS.t176 = { steps: [
 ]};
 
 ANIMS.t177 = { steps: [
-  { caption: "Show all <b>four cards</b> clearly. Let your spectator count them before you close the packet.",
-    beats: ["display"],
-    actions: [
-      {t:'packet', id:'pkt', x:50, y:50, w:14, cards:[{bulk:4}]},
-      {t:'hand', id:'lh', x:38, y:44, side:'left', on:true},
-      {t:'hand', id:'rh', x:62, y:44, side:'right', on:true},
-      {t:'label', id:'k', text:'four cards — clearly in the hands', x:50, y:88}
+  {title:'Show four backs', caption:'Spread four cards face down between your hands. Leave a gap between the backs so your spectator can count all four.',
+    actions:[
+      ...[26,42,58,74].map((x,i) => ({t:'card', id:'d'+i, x, y:48, w:12, z:i+1, face:'down'})),
+      {t:'hand', id:'lh', x:15, y:49, side:'left'}, {t:'hand', id:'rh', x:85, y:49, side:'right'},
+      {t:'label', id:'k', text:'Count four backs', x:50, y:88}
     ]},
-  { caption: "Vanish. A squeeze for cover, and the whole packet is <b>ditched to the pocket</b> in one motion — Exposed view shows all four cards landing there, ghosted, while the hands stay in sight.",
-    beats: ["the ditch"],
-    actions: [
-      {t:'remove', id:'pkt'},
-      {t:'card', id:'d0', x:84, y:68, face:'down', w:11, z:2, ghost:true},
-      {t:'card', id:'d1', x:84, y:68, face:'down', w:11, z:3, ghost:true},
-      {t:'card', id:'d2', x:84, y:68, face:'down', w:11, z:4, ghost:true},
-      {t:'card', id:'d3', x:84, y:68, face:'down', w:11, z:5, ghost:true},
-      {t:'hand', id:'rh', x:82, y:58, side:'right', on:true},
-      {t:'label', id:'k', text:'ditched to the pocket (Exposed)', x:50, y:88}
+  {title:'Square the packet', caption:'Square the cards in your left hand. Cover them with your right hand, ready to take the whole packet in your right palm.',
+    actions:[
+      ...[0,1,2,3].map(i => ({t:'move', id:'d'+i, x:40, y:48})),
+      {t:'hand', id:'lh', x:30, y:48}, {t:'hand', id:'rh', x:49, y:48},
+      {t:'label', id:'k', text:'Square all four together', x:50, y:88}
     ]},
-  { caption: "Empty. Both hands are shown <b>empty</b> — opened, turned, nothing to hide behind. One clean vanish beats three muddy ones, and this one was clean.",
-    climax: true,
-    actions: [
-      {t:'hand', id:'lh', x:40, y:48, side:'left', on:true},
-      {t:'hand', id:'rh', x:60, y:48, side:'right', on:true},
-      {t:'label', id:'k', text:'hands empty', x:50, y:88}
+  {title:'Leave the cards in your pocket', caption:'Keep your left hand closed as if it holds the packet. Look at that hand as you lower your right hand and let the cards slide into your open pocket.',
+    actions:[
+      ...[0,1,2,3].flatMap(i => [{t:'palm', id:'d'+i}, {t:'move', id:'d'+i, x:82, y:62}]),
+      {t:'hand', id:'rh', x:80, y:54},
+      {t:'label', id:'k', text:'Right pocket · all four cards', x:50, y:88}
     ]},
-  { caption: "Optional reproduction: the same four cards — the very elements Exposed view watched into the pocket — come back out of it. A vanish with a return ticket, when you want one.",
-    beats: ["reproduction"],
-    actions: [
-      {t:'reveal', id:'d0'},
-      {t:'reveal', id:'d1'},
-      {t:'reveal', id:'d2'},
-      {t:'reveal', id:'d3'},
-      {t:'move', id:'d0', x:50, y:48},
-      {t:'move', id:'d1', x:50, y:48},
-      {t:'move', id:'d2', x:50, y:48},
-      {t:'move', id:'d3', x:50, y:48},
-      {t:'hand', id:'lh', on:false},
-      {t:'hand', id:'rh', on:false},
-      {t:'label', id:'k', text:'reproduced — from the pocket', x:50, y:88}
+  {title:'Show empty hands', climax:true, caption:'Bring the empty right hand back. Open the left hand slowly, then show both palms. In Audience view, check when the cards disappear.',
+    actions:[
+      {t:'hand', id:'lh', x:40, y:48}, {t:'hand', id:'rh', x:60, y:48},
+      {t:'label', id:'k', text:'Hands empty', x:50, y:88}
+    ]},
+  {title:'Optional return', caption:'Reach into the same pocket, bring back the packet and spread all four cards for a final count.',
+    actions:[
+      {t:'hand', id:'rh', x:80, y:54},
+      ...[0,1,2,3].map(i => ({t:'unpalm', id:'d'+i})),
+      ...[26,42,58,74].map((x,i) => ({t:'move', id:'d'+i, x, y:48, ...(i===0 ? {afterMs:850} : {})})),
+      {t:'hand', id:'lh', x:15, y:49}, {t:'hand', id:'rh', x:85, y:49},
+      {t:'label', id:'k', text:'Four backs again', x:50, y:88}
     ]}
 ]};
 
