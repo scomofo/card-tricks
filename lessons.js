@@ -32,8 +32,6 @@
   document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
 
   const paneButtons = [...document.querySelectorAll('[data-pane]')];
-  const lessonIds = [...document.querySelectorAll('article.trick')].map(a => a.id)
-    .sort((a,b) => a.slice(1) - b.slice(1));
   const title = art => art.querySelector('h3').textContent.trim();
   const pressed = (button, value) => button.setAttribute('aria-pressed', String(value));
   let article, player;
@@ -306,7 +304,31 @@
   }
   paneButtons.forEach(button => button.onclick = () => selectPane(button.dataset.pane));
 
-  function showLesson(art) {
+  function updateTravel(art, {group, index, prefix, previous, next}) {
+    const home = byId('lessonHome');
+    home.href = group ? '#' + group.id : '#library';
+    home.lastChild.textContent = group ? 'Back to ' + group.title.toLowerCase() : 'All lessons';
+    byId('categoryLink').hidden = !!group;
+    byId('categoryLink').nextElementSibling.toggleAttribute('hidden', !!group);
+    byId('lessonNumber').textContent = group ? (index+1) + ' of ' + group.ids.length :
+      'Lesson ' + art.id.slice(1).padStart(2,'0');
+    for (const [id, adjacent, label] of [['prevLesson',previous,'Previous'], ['nextLesson',next,'Next']]) {
+      const link = byId(id);
+      if (adjacent) {
+        link.href = prefix + adjacent;
+        link.querySelector('span').textContent = label + ' · ' + title(byId(adjacent));
+      } else {
+        const end = id === 'nextLesson';
+        link.href = group ? '#' + group.id : end ? '#self-working' : '#library';
+        link.querySelector('span').textContent = group ? home.lastChild.textContent :
+          end ? 'Ten self-working tricks' : 'Lesson library';
+      }
+    }
+    document.querySelectorAll('.return').forEach(link => link.href = prefix + art.id);
+  }
+  function showLesson(location) {
+    const art = byId(location.id);
+    updateTravel(art, location);
     if (article === art) return;
     if (article) {
       player.pause();
@@ -318,11 +340,9 @@
       }
     }
     article = art;
-    const index = lessonIds.indexOf(art.id);
     const lesson = title(art);
     document.title = lesson + ' · Sleight School';
     byId('lessonTitle').textContent = lesson;
-    byId('lessonNumber').textContent = 'Lesson ' + String(index+1).padStart(2,'0');
     byId('categoryLink').textContent = art.closest('section').querySelector('h2').firstChild.textContent.trim();
     byId('objective').textContent = art.querySelector('.lede').textContent;
     const badge = art.querySelector('.badge');
@@ -370,18 +390,6 @@
     syncState();
     selectPane('sequence');
     renderCheck(ANIMS[art.id].check);
-    for (const [id, offset] of [['prevLesson', -1], ['nextLesson', 1]]) {
-      const link = byId(id), adjacent = byId(lessonIds[index + offset]);
-      const label = link.querySelector('span');
-      if (adjacent) {
-        link.href = '#' + adjacent.id;
-        label.textContent = (offset < 0 ? 'Previous' : 'Next') + ' · ' + title(adjacent);
-      } else {
-        link.href = offset > 0 ? '#self-working' : '#library';
-        label.textContent = offset > 0 ? 'Ten self-working tricks' : 'Lesson library';
-      }
-    }
-    document.querySelectorAll('.return').forEach(link => link.href = '#' + art.id);
   }
   boardZoom.querySelector('button').onclick = () => boardZoom.close();
   boardZoom.onclick = event => { if (event.target === boardZoom) boardZoom.close(); };
@@ -405,7 +413,7 @@
       player?.pause();
       document.title = (library ? 'Lesson library' : 'Practice') + ' · Sleight School';
     } else {
-      showLesson(byId(lessonIds.includes(hash) ? hash : 't1'));
+      showLesson(syllabus.locate(hash));
       document.title = title(article) + ' · Sleight School';
     }
     if (resource) byId(hash).scrollIntoView({behavior:'instant'});

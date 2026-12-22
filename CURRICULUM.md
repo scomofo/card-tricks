@@ -9,12 +9,14 @@
 3. Try the check below the demo without looking back. If you miss it, use the explanation to choose one thing to practise and write it in **Notes**.
 4. Perform the sequence without prompts. When a secret move is involved, explain what the audience sees and what actually happens. Check the sightline with the angle mirror.
 5. Revisit bookmarked moves in **Practice Studio**. Use **Today’s 5** or a challenge deck from **Lessons** to mix in new material.
-6. Complete Cardistry Study before Advanced Flourishes and the one-hand spring ladder before a performance spring.
+6. Complete Cardistry Study before Advanced Flourishes. Learn the three-packet table drill in [lesson 221](https://scomofo.github.io/card-tricks/#t221) before adding two packets in [lesson 217](https://scomofo.github.io/card-tricks/#t217). Follow the one-hand spring ladder before a performance spring.
+
+For a short routine, open **Tools → Five-minute set**. Set aside the thirteen cards for Spelling Bee in the listed order. Use the remaining cards for Key Card Principle and Down Under Deal, then bring out the spelling packet. Select the same set in **Practice Studio** to rehearse the transitions.
 
 ## Challenge decks
 
-- Week 1 foundations (beginner-path tags)
-- Self-workers only
+- **Beginner practice pool** includes all beginner lessons and the ten guided lessons. Choose **Beginner path** for the ten in order.
+- **Self-workers only** covers 32 tricks across the school. Choose **Ten self-working tricks** in Practice Studio for the smaller set below.
 - Cardistry foundations
 - One-hand spring lab
 - Forces lab

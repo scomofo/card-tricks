@@ -1,3 +1,4 @@
+const syllabus = createSyllabus(document);
 document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
 
 
@@ -33,13 +34,20 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   try { notes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}'); } catch(e){ notes = {}; }
   try { acts = JSON.parse(localStorage.getItem(KEY_ACTS) || '[]'); } catch(e){ acts = []; }
 
-  // Initialize Default Acts if empty
+  const fiveMinuteSet = syllabus.paths.get('five-minute-set').ids;
+  // Only migrate the original preset. Leave reordered and personalized acts intact.
   if (!acts.length) {
     acts = [
-      { id: 'jordan-5min', title: "Jordan's 5-Minute Casual Set", tricks: ['t1', 't48', 't38'] },
+      { id: 'jordan-5min', title: "Jordan's 5-Minute Casual Set", tricks: fiveMinuteSet.slice() },
       { id: 'table-miracles', title: "Close-up Table Miracles", tricks: ['t12', 't19', 't13'] }
     ];
-    try { localStorage.setItem(KEY_ACTS, JSON.stringify(acts)); } catch(e){}
+    saveActs();
+  } else {
+    const preset = acts.find(act => act.id === 'jordan-5min' && act.title === "Jordan's 5-Minute Casual Set");
+    if (preset && JSON.stringify(preset.tricks) === '["t1","t48","t38"]') {
+      preset.tricks = fiveMinuteSet.slice();
+      saveActs();
+    }
   }
 
   function saveLearned(){ try{ localStorage.setItem(KEY_LEARNED, JSON.stringify(learned)); }catch(e){} }
@@ -52,8 +60,8 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
   function refresh() {
     lessonBoxes.forEach(function(box){ box.checked = learned.includes(box.dataset.trick); });
-    document.querySelectorAll('nav.toc ol a[href^="#"], #start-here-path a').forEach(function(a){
-      a.classList.toggle('done', learned.includes(a.hash.slice(1)));
+    document.querySelectorAll('nav.toc ol a[href^="#"], a[data-lesson]').forEach(function(a){
+      a.classList.toggle('done', learned.includes(a.dataset.lesson || a.hash.slice(1)));
     });
     var total = lessonIds.size, n = learned.length;
     var fill = getEl('pfill'), text = getEl('ptext');
@@ -119,7 +127,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   const diffFilter = getEl('diffFilter'), catFilter = getEl('catFilter');
   const statusFilter = getEl('statusFilter'), sortBy = getEl('sortBy');
   const searchInput = getEl('searchInput'), catalog = document.querySelector('nav.toc ol');
-  const library = Array.from(document.querySelectorAll('article.trick'), art => {
+  const library = syllabus.ids.map(getEl).map(art => {
     const category = getTrickCategory(art);
     const title = getTrickTitle(art);
     const item = document.createElement('li');
@@ -133,7 +141,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     const text = [title, art.querySelector('.lede')?.textContent,
       art.querySelector('.steps')?.textContent].join(' ').toLowerCase();
     return {art, item, title, category, text, difficulty: getTrickDifficulty(art)};
-  }).sort((a,b) => a.art.id.slice(1) - b.art.id.slice(1));
+  });
   for (const name of new Set(library.map(entry => entry.category))) {
     catFilter.add(new Option(name, name));
   }
@@ -197,8 +205,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
       const tag = button.dataset.challenge;
       const matches = library.map(entry => entry.art).filter(art => {
         const tags = art.dataset.tags.split(' ');
-        return tag === 'cardistry-foundations' ?
-          tags.includes('cardistry') && !tags.includes('ohs') : tags.includes(tag);
+        return tags.includes(tag);
       });
       resetFilters(new Set(matches), button.querySelector('h3').textContent);
       location.hash = 'library';
@@ -359,6 +366,8 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
       currentStudioDeck = articles.filter(function(a){ return learned.indexOf(a.id) < 0; });
     } else if (type === 'bookmarked') {
       currentStudioDeck = articles.filter(function(a){ return bookmarks.indexOf(a.id) >= 0; });
+    } else if (syllabus.paths.has(type)) {
+      currentStudioDeck = syllabus.paths.get(type).ids.map(getEl);
     } else if (type === 'self-workers') {
       currentStudioDeck = articles.filter(a => getEl('self-workers').contains(a));
     } else if (type === 'foundations') {
@@ -504,8 +513,9 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   if (getEl('studioJumpToArticleBtn')) getEl('studioJumpToArticleBtn').addEventListener('click', function(){
     var art = currentStudioDeck[currentStudioIndex];
     if (art) {
+      const path = syllabus.paths.get(getEl('studioDeckSelect').value);
       closeStudio();
-      location.hash = art.id;
+      location.hash = path ? path.id + '/' + art.id : art.id;
       window.scrollTo(0,0);
     }
   });
@@ -873,23 +883,18 @@ document.addEventListener('DOMContentLoaded', () => {
   "use strict";
 
   // --- Tag inference from title/section ---
-  const starters = new Set(Array.from(document.querySelectorAll('#start-here-path a'), a => a.hash.slice(1)));
   function inferTags(art) {
-    var id = art.id || "";
     var title = (art.querySelector("h3") && art.querySelector("h3").textContent || "").toLowerCase();
-    var tags = [];
+    var tags = syllabus.groups(art);
     var sec = art.closest("section");
     var secId = sec && sec.id || "";
     var secText = (sec && sec.querySelector("h2") && sec.querySelector("h2").textContent || "").toLowerCase();
 
-    if (/force|cut-deeper|10–20|10-20|classic force|riffle force|hindu.*force|under-the-spread/.test(title)) tags.push("force");
+    if (/force|cut-deeper|under-the-spread/.test(title)) tags.push("force");
     if (/control|break|pass|palm|side steal|cull|top change|double lift|glide|peek/.test(title)) tags.push("control");
     if (/shuffle|faro|riffle|overhand|hindu shuffle|wash|bridge/.test(title)) tags.push("shuffle");
-    if (/self-worker|spell|mathematical|si stebbins|key card|21 card|do as i|princess/.test(title) || secId === "self-workers" || /self-worker/.test(secText)) tags.push("self-worker");
     if (secId === "cardistry" || /cardistry|fan|spring|waterfall|sybil|flourish|scissor|helicopter|lepaul|biddle grip|mechanic/.test(title) || /flourish/.test(secText)) tags.push("cardistry");
     if (secId === "one-hand-spring" || /^ohs:|one-hand spring|one hand spring/.test(title)) tags.push("ohs");
-    if (/beginner|easy/.test((art.querySelector(".badge") || {}).className || "") || art.querySelector(".badge.easy")) tags.push("beginner-path");
-    if (starters.has(id)) tags.push("beginner-path");
     return [...new Set(tags)];
   }
 
@@ -931,7 +936,7 @@ document.addEventListener('DOMContentLoaded', () => {
       var msg = "";
       if (tags.indexOf("ohs") >= 0) msg = defaults.ohs;
       else if (tags.indexOf("cardistry") >= 0) msg = defaults.cardistry;
-      else if (tags.indexOf("force") >= 0) msg = defaults.force;
+      else if (tags.includes("force") && !tags.includes("self-worker")) msg = defaults.force;
       else if (tags.indexOf("control") >= 0) msg = defaults.control;
       if (!msg) return;
       var box = document.createElement("div");

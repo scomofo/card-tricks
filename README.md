@@ -14,13 +14,15 @@ python3 -m http.server 8000
 
 Start at [Key Card Principle](http://localhost:8000/#t1), try [Mechanic’s Grip](http://localhost:8000/#t206) or [browse the library](http://localhost:8000/#library). Lesson links use stable hashes from `#t1` to `#t250`.
 
+Follow the [beginner path](http://localhost:8000/#start-here-path/t206) or the [five-minute set](http://localhost:8000/#five-minute-set/t1) to keep **Next** and **Previous** in practice order. The path stays in the link when you reload. A plain lesson link returns to the full syllabus.
+
 ## Practise a lesson
 
 1. Read the goal. Press **Play** or select a numbered step to see that move. Use the arrow keys to step through the handling. Space plays or pauses when focus is on the page.
 2. Slow down a difficult transition. The speed selector runs from 0.5× to 2×. **Loop** repeats just the current step. **Replay step at ¼ speed** shows it once. The player respects the device’s reduced motion setting.
 3. Where available, switch from **Exposed** to **Audience** to hide teaching overlays on the table. Expand the table to leave the written explanation out of view. Escape returns to the lesson.
-4. Use **Method** for the full instructions. One written instruction can span multiple animation steps. **Photos** opens an expandable board on 231 lessons. Nine revised lessons and the ten new self-working tricks use **Frames** drawn from the current animation.
-5. Answer the question below the demo. The 35 multiple-choice checks include the entire beginner path. The other lessons ask you to predict the next move, reveal the answer and replay it.
+4. Use **Method** for the full instructions. One written instruction can span multiple animation steps. **Photos** opens an expandable board on 148 lessons. The other 102 use **Frames** drawn from the current animation.
+5. Answer the question below the demo. The 61 multiple-choice checks include the entire beginner path. The other lessons ask you to predict the next move, reveal the answer and replay it.
 6. Record one thing to try next in **Notes**. Save a bookmark to revisit the lesson in **Practice Studio**, or mark it learned when you can perform and explain it.
 
 **Lessons** includes search, filters, Today’s 5 and challenge decks. **Tools** includes the ten-lesson beginner path, angle mirror, act builder, practice tracker and cheat sheets. See [the curriculum](CURRICULUM.md) and [practice milestones](PRACTICE.md).
@@ -39,6 +41,7 @@ Deploy the static files together, preserving the paths of `assets/` and `boards/
 | `anims.js` | Scene definitions and player engine |
 | `lessons.js`, `lessons.css` | Lesson navigation, playback controls, card faces, responsive table and recall practice |
 | `checks.js` | Additional lesson questions, loaded after the scene definitions |
+| `syllabus.js` | Study order, guided links and challenge membership |
 | `app.js`, `styles.css` | Library filters, progress, notes and practice tools |
 | `board-guides.js`, [boards](boards/README.md) | Photo references and missing-image handling |
 | `assets/` | Table art, card backs, icons and local Inter, Fraunces and Caveat fonts with their OFL licenses |

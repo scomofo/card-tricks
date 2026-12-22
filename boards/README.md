@@ -10,6 +10,6 @@ Method: textless photorealistic panel photos generated per step, captioned by ty
 
 Lessons t241 through t250 use **Frames** generated directly from the animation and have no PNG boards.
 
-The reader offers 231 boards in **Photos**. Select an image to enlarge it. If loading fails, follow **Method** or replay the animation.
+The reader offers 148 boards in **Photos**. Select an image to enlarge it. If loading fails, follow **Method** or replay the animation.
 
-The original PNGs for t2, t3, t4, t5, t10, t11, t12, t13 and t19 document older sequences. Their figures in `index.html` carry `data-reference="frames" hidden`. For those lessons, **Frames** renders a still and caption for each current animation step. Keep these attributes until the replacement photos match the new method and card positions.
+The other 92 PNGs are retained as earlier references. Their figures in `index.html` carry `data-reference="frames" hidden`. For those lessons, **Frames** renders a still and caption for each current animation step. Keep these attributes until the replacement photos match the new method and card positions.
