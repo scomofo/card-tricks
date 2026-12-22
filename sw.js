@@ -1,4 +1,4 @@
-const CACHE = 'sleight-school-v5';
+const CACHE = 'sleight-school-v6';
 const ASSETS = [
   './', './index.html', './styles.css', './lessons.css', './anims.js',
   './checks.js', './app.js', './board-guides.js', './lessons.js', './manifest.json',
