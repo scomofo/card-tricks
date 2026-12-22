@@ -43,6 +43,7 @@ two method phases into one step.
 
 ```js
 { caption: "HTML string — what happens, in the article's terms. <b>bold</b> the key fact.",
+  title: "Cut at the break",             // optional short instruction in the step list
   beats: ["technique tag", "…"],        // optional; the site's technique vocabulary
   climax: true,                          // exactly one step per pilot scene: the reveal
   actions: [ /* see below */ ] }
@@ -53,8 +54,9 @@ exists from step 1, with its identity, even if the audience never learns it.
 
 ## Actions
 
-Coordinates: `x`/`y` are % of the stage (stage is 16:10). Card width `w` is %
-of stage width; default 9.5. `z` sets z-index.
+Stage coordinates `x` and `y` are percentages. The responsive table changes
+aspect ratio on phones. Card width `w` defaults to 9.5% of stage width.
+`z` sets the stacking order.
 
 ### Long-standing actions (unchanged semantics)
 
@@ -66,8 +68,8 @@ of stage width; default 9.5. `z` sets z-index.
 | `fan` | `x, y, count\|cards, spread?, startDeg?, radius?, w?, face?, prefix?` | arc of cards; `cards:[{id?,rank,suit,face}]` |
 | `spread` | `x, y, count\|cards, dx?, dy?, w?, face?, prefix?, stagger?` | row of cards |
 | `hand` | `id?, x, y, side?, emoji?, on?` | hand glyph; `on:false` hides |
-| `move` | `id, x, y, z?, w?, deg?, scale?` | animate element to a new position |
-| `flip` | `id, to:'up'\|'down'` | turn a card over |
+| `move` | `id, x, y, z?, w?, deg?, scale?, afterMs?` | animate element to a new position |
+| `flip` | `id, to:'up'\|'down', afterMs?` | turn a card over |
 | `hi` | `id, on` | gold highlight |
 | `scale` | `id, s` | explicit scale |
 | `rot` | `id, deg` | rotate |
@@ -76,6 +78,14 @@ of stage width; default 9.5. `z` sets z-index.
 | `note` | `id, text, x, y` | cream note box (updates in place by id) |
 | `unnote` | `id` | hide a note |
 | `remove` | `id` | remove an element |
+
+**Spacing moves and flips.** To deal one card at a time or leave a pause
+for a prediction, set `afterMs` on a `move` or `flip` to start a new beat
+that many milliseconds after the previous beat starts. The first beat starts
+immediately. For example, t250 deals its first card, then moves each of
+the next three with `afterMs:550`. Times scale with playback speed. Keep
+the full sequence within the step's playback time. Seeking past the step,
+rendering a reference frame and reduced motion all skip the delays.
 
 ### Pilot extensions (the teaching layer)
 
@@ -91,7 +101,17 @@ of stage width; default 9.5. `z` sets z-index.
 The packet renders as a real stack of mini-cards: the top card's face shows
 when its `face` is `'up'`; the count badge shows the true total. In Exposed
 view, a face-down top card shows a ghost of its identity, and a face-down
-bottom card gets a `bottom: K♠` tag.
+bottom card gets a `bottom: K♠` tag. Use the optional `exposedLabel` on a
+`packet` or `repacket` to replace this tag with a specific teaching cue.
+For example, t10 tracks the position of the nine of hearts after each gather.
+This cue replaces the default top and bottom identities. An optional
+`exposedRange:[8,14]` highlights possible positions from the top, inclusive.
+Keep these cues consistent with the packet’s declared contents.
+
+**Dealing across columns.** Set `deal:{column:0,columns:3,x:50,y:50}` on a
+`spread` to interleave it with the other columns from a common starting point.
+Use consecutive zero-based column numbers and the same stagger on each spread.
+The settled cards stay at the coordinates of each spread.
 
 **`repacket`** — `{t:'repacket', id, cards}` re-declares an existing packet's
 composition (cards dealt away, packets merged/split by remove + create).
@@ -130,20 +150,30 @@ glyph naming the grip (`"mechanic's grip"`, `'dealing grip'`,
 `grip:''` to clear it. Only name a grip when the article names or clearly
 implies it, and only where the grip is part of the lesson.
 
-**Climax.** `climax:true` on the reveal step styles its caption gold.
-Exactly one per pilot scene.
+**Climax.** Mark the reveal with `climax:true` exactly once per pilot scene.
 
 ## Player behaviour (for scene authors)
 
-- The player replays history instantly and animates only the current step;
-  creations and state changes (`palm`, `repacket`, …) apply first, then
-  `move`/`flip`/`hi`/`rot`/`scale` animate. A card can be created and palmed
-  in the same step without ever flashing in Audience view.
-- Scenes using any secret-layer feature get an **Audience | Exposed**
-  toggle in the controls. Every player gets prev/next/restart, a loop-step
-  button, speed buttons, and a **↺¼ replay** button that replays the current
-  step with all transitions stretched ~4× (quarter speed).
-- `prefers-reduced-motion` still disables animation globally.
+- The reader in `lessons.js` builds the step list and timeline from
+  `ANIMS.tNN.steps`. The separate **Method** panel retains the article’s
+  instructions. Select a step to replay its transition from a settled
+  starting position. Test both forward and backward jumps.
+- The engine in `anims.js` reconstructs previous steps instantly. Creations
+  and concealment apply before the first paint. Consecutive moves of one
+  card can unfold in sequence. A reveal following a move waits for that move.
+- Scenes with secret content open in **Exposed** view. Check the table in
+  **Audience** view too. A hidden card should stay concealed during a seek,
+  a loop and a quarter-speed replay. Reduced motion shows each settled step.
+- A lesson can include a `check` with `question`, three distinct `choices`
+  (correct answer first) and `why`. The reader shuffles the choices.
+  Without a check the reader prompts recall of the next step.
+- If revised actions no longer match the original board, mark its figure
+  `data-reference="frames" hidden` to show a still of each step instead.
+  Verify that captions make sense when read alongside those stills.
+- For a new lesson without a photo board, put `data-reference="frames"` on
+  its `.meta` element. The self-working collection also reads `data-cards`
+  for the number of cards needed and `data-preview` for the one-based step
+  to show in the gallery. Pick a step that reads well in Audience view.
 
 ## Authoring rules
 
@@ -157,6 +187,10 @@ Exactly one per pilot scene.
    backs are only for cards that genuinely don't matter.
 4. **Card conservation** (validator-enforced for pilots):
    - R1: an identity is never in two places at once.
+     Chicago Opener (t19) uses a second physical A♠ from a red deck. Only
+     its setup action `{t:'card', id:'odd', rank:'A', suit:'♠', duplicate:true, …}`
+     gets a distinct identity. Keep that element alive through the final
+     reveal. Normal rank and suit checks apply to every other card.
    - R2: an identity removed in an earlier step never reappears on a
      different element. Transfers happen within a single step
      (remove + re-create, or `repacket` + create).

@@ -175,7 +175,11 @@ function validateScene(tid, anim) {
           break;
         }
         case 'card': {
-          const idn = ident(a.rank, a.suit);
+          // Chicago Opener starts with a physical extra A♠ from a red deck.
+          // Only that setup card gets its own identity. Its moves keep the same id.
+          const oddAce = tid === 't19' && isSetup && a.id === 'odd' &&
+            a.rank === 'A' && a.suit === '♠' && a.duplicate === true;
+          const idn = oddAce ? 'A|♠|red' : ident(a.rank, a.suit);
           createEl(a.id, {
             secret: !!(a.secret || a.ghost),
             identities: idn ? [{ idn, hidden: a.face === 'down' || !!a.secret }] : [],
