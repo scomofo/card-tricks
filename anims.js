@@ -1996,43 +1996,48 @@ ANIMS.t37 = { steps: [
 ]};
 ;
 ANIMS.t38 = { steps: [
-  { caption: "Spelling Bee. Thirteen cards are arranged <b>3-8-7-A-Q-6-4-2-J-K-10-9-5</b> — the order is memorized with the story: \"387 years ago, a queen, 64 years old, had 2 sons, Jack and King. Jack worked until 10, but King worked a 9 to 5.\"",
+  { title: 'Stack the packet',
+    caption: 'Take one card of each rank. Stack them face down from the top in this order <b>3–8–7–A–Q–6–4–2–J–K–10–9–5</b>.',
     beats: ["the stack"],
     actions: [
       {t:'packet', id:'pkt', x:50, y:52, w:14, cards:[{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'},{rank:'2', suit:'♠', face:'down'},{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'},{rank:'A', suit:'♠', face:'down'},{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'}]},
       {t:'hand', id:'lh', x:36, y:58, side:'left', on:true},
       {t:'note', id:'b', text:'the stack, top→bottom: 3-8-7-A-Q-6-4-2-J-K-10-9-5 (Exposed)', x:50, y:24},
-      {t:'label', id:'k', text:'thirteen cards · story order', x:50, y:88}
+      {t:'label', id:'k', text:'Thirteen cards in order', x:50, y:88}
     ]},
-  { caption: "Hold the packet face-down. <b>A false shuffle at the start sells that it's mixed.</b> It isn't — the story order is untouched.",
-    beats: ["false shuffle"],
+  { title: 'Keep the order',
+    caption: 'Check that the three is on top and the five is on the bottom. <b>Keep the packet in order.</b>',
     actions: [
-      {t:'move', id:'pkt', x:55, y:47},
-      {t:'note', id:'b', text:'false shuffle — the order never changes', x:50, y:24},
-      {t:'label', id:'k', text:'looks mixed · is not', x:50, y:88}
+      {t:'move', id:'pkt', x:45, y:50},
+      {t:'note', id:'b', text:'3 on top · 5 on the bottom', x:50, y:24},
+      {t:'label', id:'k', text:'Keep the packet face down', x:50, y:88}
     ]},
-  { caption: "Spell the first rank: <b>A-C-E</b> — moving one card from top to bottom for each letter. When the last letter lands, the next card on top is the Ace. Set it aside.",
+  { title: 'Spell ACE',
+    caption: 'Move the three, eight and seven underneath for A, C and E. Turn over the <b>next card</b>. Set the ace aside.',
     beats: ["the spell"],
     actions: [
+      {t:'unnote', id:'b'},
       {t:'repacket', id:'pkt', cards:[{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'},{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'},{rank:'2', suit:'♠', face:'down'},{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'}]},
       {t:'card', id:'hit1', rank:'A', suit:'♠', x:74, y:42, face:'up', w:11},
       {t:'label', id:'k', text:'A-C-E → the Ace', x:50, y:88}
     ]},
-  { caption: "<b>T-W-O</b> — three more letters, three more cards to the bottom, and the Two is waiting on top. Every rank from Ace to King is spelled the same way.",
+  { title: 'Spell TWO',
+    caption: 'Move the queen, six and four underneath for T, W and O. Turn over the <b>two</b> and set it beside the ace.',
     beats: ["the spell"],
     actions: [
       {t:'repacket', id:'pkt', cards:[{rank:'4', suit:'♠', face:'down'},{rank:'6', suit:'♠', face:'down'},{rank:'Q', suit:'♠', face:'down'},{rank:'7', suit:'♠', face:'down'},{rank:'8', suit:'♠', face:'down'},{rank:'3', suit:'♠', face:'down'},{rank:'5', suit:'♠', face:'down'},{rank:'9', suit:'♠', face:'down'},{rank:'10', suit:'♠', face:'down'},{rank:'K', suit:'♠', face:'down'},{rank:'J', suit:'♠', face:'down'}]},
       {t:'card', id:'hit2', rank:'2', suit:'♠', x:80, y:54, face:'up', w:11},
       {t:'label', id:'k', text:'T-W-O → the Two', x:50, y:88}
     ]},
-  { caption: "Repeat through all thirteen — <b>every single one hits</b>. No sleight of hand anywhere: just positions and counts. Pace the spell; rushing turns a miracle into a procedure.",
+  { title: 'Continue in English',
+    caption: 'Keep spelling up to KING. Cycle the packet as many times as you need. <b>Set each revealed card aside</b> before the next word.',
     climax: true,
     actions: [
       {t:'hi', id:'hit1', on:true},
       {t:'hi', id:'hit2', on:true},
-      {t:'note', id:'b', text:'no sleight of hand — just positions and counts', x:50, y:24},
+      {t:'note', id:'b', text:'Next word · THREE', x:50, y:24},
       {t:'hand', id:'lh', on:false},
-      {t:'label', id:'k', text:'every one hits', x:50, y:88}
+      {t:'label', id:'k', text:'One move for every letter', x:50, y:88}
     ]}
 ]};
 

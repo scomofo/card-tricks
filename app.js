@@ -33,13 +33,20 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
   try { notes = JSON.parse(localStorage.getItem(KEY_NOTES) || '{}'); } catch(e){ notes = {}; }
   try { acts = JSON.parse(localStorage.getItem(KEY_ACTS) || '[]'); } catch(e){ acts = []; }
 
-  // Initialize Default Acts if empty
+  const fiveMinuteSet = Array.from(document.querySelectorAll('#five-minute-set ol a'), a => a.hash.slice(1));
+  // Only migrate the original preset. Leave reordered and personalized acts intact.
   if (!acts.length) {
     acts = [
-      { id: 'jordan-5min', title: "Jordan's 5-Minute Casual Set", tricks: ['t1', 't48', 't38'] },
+      { id: 'jordan-5min', title: "Jordan's 5-Minute Casual Set", tricks: fiveMinuteSet.slice() },
       { id: 'table-miracles', title: "Close-up Table Miracles", tricks: ['t12', 't19', 't13'] }
     ];
-    try { localStorage.setItem(KEY_ACTS, JSON.stringify(acts)); } catch(e){}
+    saveActs();
+  } else {
+    const preset = acts.find(act => act.id === 'jordan-5min' && act.title === "Jordan's 5-Minute Casual Set");
+    if (preset && JSON.stringify(preset.tricks) === '["t1","t48","t38"]') {
+      preset.tricks = fiveMinuteSet.slice();
+      saveActs();
+    }
   }
 
   function saveLearned(){ try{ localStorage.setItem(KEY_LEARNED, JSON.stringify(learned)); }catch(e){} }

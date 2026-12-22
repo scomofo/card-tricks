@@ -120,3 +120,9 @@ ANIMS.t215.check = {
   choices: ['Return to the last clean tempo', 'Repeat at full speed until it works', 'Add a cut before the waterfall'],
   why: 'Isolate the move at a pace where the positions hold. Film a set from the front and check the release before increasing speed again.'
 };
+
+ANIMS.t38.check = {
+  question: 'You move the three on A and the eight on C. The seven is on top. What happens on E?',
+  choices: ['Move the seven underneath, then show the next card', 'Turn over the seven', 'Set the seven aside and start TWO'],
+  why: 'Each letter moves a card to the bottom. The ace starts fourth, so the third move exposes it on top.'
+};
