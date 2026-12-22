@@ -104,15 +104,15 @@ ANIMS.t196.check = {
 };
 
 ANIMS.t203.check = {
-  question: 'You glimpse the bottom card, the selection goes on top, and someone cuts once. Dealing from the top, when will you see the selection?',
-  choices: ['Immediately after the key', 'Immediately before the key', 'At the very bottom'],
-  why: 'The cut brings the old bottom directly above the old top. Deal one card at a time and pause when you reach your key.'
+  question: 'After one cut you deal a face-up row from left to right. Which card is the selection?',
+  choices: ['The card just right of the key', 'The card just left of the key', 'The first card in the row'],
+  why: 'The cut puts the key directly above the selection. When you deal from the top, their card follows the key immediately.'
 };
 
 ANIMS.t206.check = {
-  question: 'With the deck in your left palm, which fingers steady its right long edge as your thumb pushes a card across?',
+  question: 'With the deck in your left palm, which fingers of your left hand do you lower slightly to let the top card slide right?',
   choices: ['Middle and ring fingers', 'Index and middle fingers', 'Ring finger and pinky'],
-  why: 'Rest the middle and ring fingers lightly along that edge. Check that your thumb can slide one card across without the rest of the deck shifting.'
+  why: 'Your left middle and ring fingers steady the right edge. Lower their tips just enough for your left thumb to slide one card across.'
 };
 
 ANIMS.t215.check = {
@@ -125,4 +125,76 @@ ANIMS.t38.check = {
   question: 'You move the three on A and the eight on C. The seven is on top. What happens on E?',
   choices: ['Move the seven underneath, then show the next card', 'Turn over the seven', 'Set the seven aside and start TWO'],
   why: 'Each letter moves a card to the bottom. The ace starts fourth, so the third move exposes it on top.'
+};
+
+ANIMS.t39.check = {
+  question: 'They peek at a queen and move 12 cards from the bottom to the top. What do they do next?',
+  choices: ['Set one aside, deal 12 and turn up the twelfth', 'Deal 12 and turn up the twelfth', 'Stop at the first match between rank and count'],
+  why: 'The queen is thirteenth from the top. One card set aside plus twelve dealt reaches it. Earlier matches can happen by chance.'
+};
+
+ANIMS.t46.check = {
+  question: 'You moved the bottom 5♣ to the top. Where should the selected 7♥ be before the second cut?',
+  choices: ['Immediately below the break', 'Immediately above the break', 'On the bottom'],
+  why: 'The second cut lifts every card below the gap as a block. Its first card, the 7♥, becomes the top card.'
+};
+
+ANIMS.t48.check = {
+  question: 'You pocket the 6♠ and show four cards. Where is the 7♥ your spectator remembers?',
+  choices: ['On your left thigh with the originals', 'In your pocket', 'Among the four on the table'],
+  why: 'You switched all five cards below the table. The visible seven is the 7♦. The 7♥ stayed with the other originals.'
+};
+
+ANIMS.t61.check = {
+  question: 'You land on the K♦ with only the 6♣ to its right. Where do you stop?',
+  choices: ['On the K♦', 'On the 6♣', 'On the K♠ after wrapping around'],
+  why: 'A king requires five places. If the full jump would go past the end of the row, stay on the current card.'
+};
+
+ANIMS.t169.check = {
+  question: 'The aces are at positions 1, 14, 27 and 40. You lifted only 12 cards for the first pile. Where is the next ace?',
+  choices: ['Second in the remaining deck', 'On top of the remaining deck', 'At the bottom of the first pile'],
+  why: 'Card 13 is still on top of the deck, covering the ace at 14. Move that extra card under the first pile to complete the packet of 13.'
+};
+
+ANIMS.t176.check = {
+  question: 'You want the K♥ to come out thirteenth in the drill. How many cards should you place above it?',
+  choices: ['12 cards', '11 cards', '13 cards'],
+  why: 'The king itself counts as card 13. Put 12 cards above it, deal those 12 and turn over the next card.'
+};
+
+ANIMS.t201.check = {
+  question: 'They choose 19. After dealing 19 cards onto one pile, which card from the top of that pile do you turn over?',
+  choices: ['The tenth', 'The ninth', 'The nineteenth'],
+  why: 'Add 1 and 9 to get 10. The nine cards dealt after the 5♦ now sit on top of it, so the tenth card is the 5♦.'
+};
+
+ANIMS.t94.check = {
+  question: 'They deal three cards face up and stop. Which card should they set aside for your top change?',
+  choices: ['The fourth card, face down', 'The third card, face up', 'The fourth card, face up'],
+  why: 'Keep the next card unseen. If they see its face before the exchange, they can tell that the ace is a different card.'
+};
+
+ANIMS.t95.check = {
+  question: 'You find the 9♦ in a face-up deck and set it face up on the table. What do you turn over?',
+  choices: ['The other 51 cards together', 'The nine and the other 51 cards', 'Only the top half of the 51 cards'],
+  why: 'Leave the nine face up. Turn the rest face down before putting the nine between the two halves.'
+};
+
+ANIMS.t104.check = {
+  question: 'Three hands receive one card each per round. The middle hand gets card 2. Which four positions complete it?',
+  choices: ['5, 8, 11 and 14', '4, 6, 8 and 10', '6, 9, 12 and 15'],
+  why: 'Deal left, middle, right. Every third card after the second goes to the middle, provided the top 15 stay in order.'
+};
+
+ANIMS.t105.check = {
+  question: 'They name the 6♥ and choose nine. All four suit cards are diamonds. In what order do you write the slips?',
+  choices: ['Diamonds, 6♥, 9', '6♥, 9, diamonds', 'Diamonds, 9, 6♥'],
+  why: 'You know the suit in advance. Write each of the other answers immediately after hearing it, then mix the folded slips.'
+};
+
+ANIMS.t120.check = {
+  question: 'You started with five cards and took two singles. How many cards are above the bottom buckle now?',
+  choices: ['Two', 'Four', 'One'],
+  why: 'Three cards remain in the left hand. Buckle the bottom one and take the two above it together on “three”. The last single goes on “four”.'
 };
