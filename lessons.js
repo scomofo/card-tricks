@@ -3,6 +3,9 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const paths = {
+    person: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2q0-5 8-5t8 5v2',
+    tree: 'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',
+    chat: 'M3 3h18v14H9l-6 4zM8 8h8m-8 4h5',
     book: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15',
     timer: 'M9 2h6m-3 0v3m6 2 2-2m-8 4v5m8-1a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',
     tools: 'M3 8h18v12H3zM8 8V4h8v4M3 13h18m-10-1v2h2v-2Z',
@@ -173,7 +176,7 @@
       if (byId('tools').open) byId('tools').open = false;
       if (table.classList.contains('expanded')) expand(false);
     }
-    if (!player || byId('reader').hidden || document.querySelector('.modal-overlay.open') || boardZoom.open ||
+    if (!player || byId('reader').hidden || document.querySelector('.modal-overlay.open') || document.querySelector('dialog[open]') ||
         e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,select,textarea,summary')) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
@@ -222,7 +225,8 @@
       const reveal = document.createElement('button');
       const replay = document.createElement('button');
       const another = document.createElement('button');
-      let index = 0;
+      const missedCheck = SchoolProgress.get(article.id).gaps.find(g => g.kind === 'check' && g.step);
+      let index = missedCheck?.step >= 2 && missedCheck.step <= steps.length ? missedCheck.step - 2 : 0;
       function ask() {
         prompt.innerHTML = '<strong>Step ' + (index+1) + '</strong> · ' + steps[index].caption;
         feedback.textContent = '';
@@ -258,7 +262,7 @@
       recalled.textContent = 'I remembered';
       missed.textContent = 'I missed it';
       for (const b of [recalled, missed]) b.onclick = () => {
-        SchoolProgress.record(article.id, 'check', b === recalled, 'Revisit step ' + (index + 2) + '.');
+        SchoolProgress.record(article.id, 'check', b === recalled, 'Revisit step ' + (index + 2) + '.', {step:index + 2});
         recalled.disabled = missed.disabled = true;
         b.className = b === recalled ? 'correct' : 'retry';
       };
@@ -371,6 +375,7 @@
     const art = byId(location.id);
     updateTravel(art, location);
     if (article === art) {
+      renderCheck(ANIMS[art.id].check);
       selectPane('sequence');
       return;
     }
@@ -437,7 +442,7 @@
   }
   boardZoom.querySelector('button').onclick = () => boardZoom.close();
   boardZoom.onclick = event => { if (event.target === boardZoom) boardZoom.close(); };
-  let searchRequested = false;
+  let searchRequested = false, pendingStep;
   function clearTraining() {
     dispose?.();
     dispose = null;
@@ -446,6 +451,7 @@
   function route() {
     if (table.classList.contains('expanded')) expand(false);
     if (boardZoom.open) boardZoom.close();
+    Coach.close();
     clearTraining();
     pause();
     hands?.destroy();
@@ -455,20 +461,28 @@
     const library = hash === 'library';
     const set = hash === 'self-working';
     const today = hash === 'today';
+    const skills = hash === 'skills', profile = hash === 'profile';
+    byId('skills').hidden = !skills;
+    byId('profile').hidden = !profile;
+    byId('openSkills').toggleAttribute('data-active', skills);
+    byId('openProfile').toggleAttribute('data-active', profile);
     const resource = byId(hash)?.closest('#resources');
-    const inCourse = !set && !library && !today && !resource;
-    const interactive = mode === 'practise' || mode === 'perform' || mode === 'watch' && current.id === 't1';
+    const inCourse = !set && !library && !today && !resource && !skills && !profile;
+    const interactive = mode === 'practise' || mode === 'perform' || mode === 'simulate' || mode === 'watch' && current.id === 't1';
     byId('trickSet').hidden = !set;
     byId('library').hidden = !library;
     byId('resources').hidden = !resource;
     byId('today').hidden = !today;
     byId('course').hidden = !inCourse;
     byId('training').hidden = !inCourse || !interactive;
+    byId('practiceCoach').hidden = mode !== 'practise';
     byId('reader').hidden = !inCourse || interactive;
     byId('openToday').toggleAttribute('data-active', today);
     byId('openLibrary').toggleAttribute('data-active', library || set);
     lessonRoute = inCourse ? current : null;
-    if (today) School.today();
+    if (skills) dispose = SkillTree.mount(byId('skills'), {syllabus, progress:SchoolProgress});
+    else if (profile) dispose = Profiles.mount(byId('profile'));
+    else if (today) School.today();
     else if (set) {
       showSet();
       document.title = byId('setHeading').textContent + ' · Sleight School';
@@ -478,21 +492,40 @@
       const restart = () => {
         if (interactive) {
           clearTraining();
-          dispose = School.exercise(current, mode, dealPips);
+          dispose = School.exercise(current, mode, dealPips, restart);
         } else { pause(); player.goto(0); }
         window.scrollTo({top:0,behavior:'instant'});
       };
       School.navigation(current, mode, restart);
       if (interactive) {
         restart();
+        byId('practiceCoach').onclick = () => {
+          const retry = SchoolProgress.get(current.id).retryStep;
+          const index = ANIMS[current.id].steps[retry-1] ? retry-1 : 0;
+          Coach.open(current, index, step => {
+            pendingStep = {id:current.id, step};
+            location.hash = School.lessonUrl(current, 'learn');
+          });
+        };
       } else {
         showLesson(current);
         narration = createNarration(current.id,player,byId('narrate'),byId('spokenLine'));
+        byId('angles').querySelector('summary').textContent = Hands.hasInstructor?.(current.id) ? 'Instructor & hand angles' : 'Compare hand angles';
         hands = Hands.mount(byId('hands'),current.id,{
           steps:player.anim.steps, go:i => { narration.stop(); player.goto(i); }, pause
         });
         audience(mode === 'watch');
+        if (pendingStep?.id === current.id && mode === 'learn') player.goto(pendingStep.step);
+        pendingStep = null;
         School.plan(current);
+        byId('askCoach').onclick = () => {
+          pause();
+          Coach.open(current, player.i, step => {
+            selectPane('sequence');
+            player.goto(step);
+            table.scrollIntoView({block:'center'});
+          });
+        };
         if (mode === 'watch') {
           player.setLoop(false);
           player.goto(0);
@@ -504,6 +537,7 @@
     else window.scrollTo({top:0,behavior:'instant'});
     if (library && searchRequested) byId('searchInput').focus();
     searchRequested = false;
+    window.SchoolEffects?.enter();
   }
   document.addEventListener('school-progress', () => {
     if (lessonRoute && !byId('reader').hidden) School.plan(lessonRoute);

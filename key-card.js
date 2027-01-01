@@ -62,7 +62,7 @@ if (typeof window !== 'undefined') window.SchoolCards = SchoolCards;
 // Preserve the chosen packet for the explanation, then deal a new one for practice.
 if (typeof window !== 'undefined')
   window.KeyCard = {
-    mount(container, { record, study, perform, phase }, startInPractice) {
+    mount(container, { record, progress, study, perform, phase }, startInPractice) {
       const root = document.createElement('div');
       root.className = 'key-table';
       root.innerHTML = `
@@ -96,13 +96,13 @@ if (typeof window !== 'undefined')
         fanFn,
         spectator = true;
       const suits = ['spades', 'hearts', 'clubs', 'diamonds'];
-      function fresh() {
+      function fresh(order) {
         run++;
         cards.replaceChildren();
         labels.replaceChildren();
         let pool = Array.from({ length: 40 }, (_, i) => i);
-        pack = Array.from({ length: 10 }, () => {
-          const n = pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+        pack = Array.from({ length: 10 }, (_, i) => {
+          const n = order ? order[i] : pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
             rank = (n % 10) + 1,
             suit = Math.floor(n / 10);
           const el = document.createElement('button');
@@ -112,7 +112,7 @@ if (typeof window !== 'undefined')
             face(rank, suit) +
             '</span></span></span>';
           cards.append(el);
-          return { el, name: (rank === 1 ? 'ace' : rank) + ' of ' + suits[suit] };
+          return { el, n, name: (rank === 1 ? 'ace' : rank) + ' of ' + suits[suit] };
         });
       }
       function place(c, x, y, w, z = 1, up = false, angle = 0, press = null, label = '') {
@@ -193,9 +193,9 @@ if (typeof window !== 'undefined')
         fanFn?.();
       }
       narrow.addEventListener('change', resize);
-      function prepare(c) {
+      function prepare(c, depth = 3 + Math.floor(Math.random() * 5)) {
         chosen = c;
-        const packet = SchoolCards.cutPacket(pack, c, 3 + Math.floor(Math.random() * 5));
+        const packet = SchoolCards.cutPacket(pack, c, depth);
         key = packet.key;
         cut = packet.cut;
         dealt = 0;
@@ -205,6 +205,7 @@ if (typeof window !== 'undefined')
         spectator = true;
         show(0, 'fan', 'Pick a card.', 'Choose any of these ten. I’ll find yours after a single cut.');
         fan(true);
+        window.SchoolEffects?.fan(cards);
         cue('Your choice');
         act('Go straight to practice', practice, 'quiet', true);
       }
@@ -228,6 +229,7 @@ if (typeof window !== 'undefined')
           23
         );
         place(chosen, 69, 49, 24, 20, true, 5);
+        window.SchoolEffects?.cue('deal', chosen.el);
         note(31, 84, 'The packet');
         note(69, 84, 'Your card');
         act('Return it & cut', () => makeCut(false), 'primary', true);
@@ -250,6 +252,7 @@ if (typeof window !== 'undefined')
           a = cut.slice(split),
           b = cut.slice(0, split);
         stack([...a, ...b], 50, 49, 22);
+        window.SchoolEffects?.cue('shuffle');
         await pause(640);
         if (now !== run) return;
         stack(a, 30, 49, 22, 15);
@@ -287,6 +290,8 @@ if (typeof window !== 'undefined')
           .slice(0, dealt)
           .forEach((c, i) => place(c, y + ((i % 3) - 1) * 0.7, 48, w, 15 + i, true, ((i % 3) - 1) * 3));
         if (isolated) place(cut[dealt], 80, 48, 23, 30, step === 'reveal' || step === 'result', 5);
+        if (!isolated && dealt) window.SchoolEffects?.cue('deal', cut[dealt - 1].el, manual);
+        if (isolated && (step === 'reveal' || step === 'result')) window.SchoolEffects?.cue('reveal', cut[dealt].el);
         note(x, 84, 'Packet');
         if (dealt) note(y, 84, 'Dealt');
         if (isolated) note(80, 84, stage === 0 ? 'My pick' : 'Your pick');
@@ -352,14 +357,24 @@ if (typeof window !== 'undefined')
           act('See the cut', () => explain(true), 'primary', true);
         }
       }
-      function practice() {
-        fresh();
+      function attempt() {
+        return [cut.length - cut.indexOf(chosen), ...pack.map(c => c.n)];
+      }
+      function retry(state) {
+        const [depth, ...order] = state || [];
+        if (!Number.isInteger(depth) || depth < 3 || depth > 7 || order.length !== 10 ||
+            new Set(order).size !== 10 || !order.every(n => Number.isInteger(n) && n >= 0 && n < 40)) return practice();
+        practice(order, depth);
+      }
+      function practice(order, depth) {
+        const again = Array.isArray(order);
+        fresh(again ? order : undefined);
         spectator = false;
-        prepare(pack[0]);
+        prepare(pack[0], depth);
         show(
           2,
           'peek',
-          'You’re the magician.',
+          again ? 'Retry the same deal.' : 'You’re the magician.',
           'A spectator takes a card. Peek at the bottom of the other nine. Remember the ' +
             key.name +
             ' without saying it out loud.'
@@ -367,7 +382,8 @@ if (typeof window !== 'undefined')
         pair(30, 70, key, chosen, true, false);
         note(30, 84, 'Your key');
         note(70, 84, 'Their card');
-        act('I’ve got it. Cut the cards', () => makeCut(true), 'primary', true);
+        if (again) act('Retry the deal', dealBoard, 'primary', true);
+        else act('I’ve got it. Cut the cards', () => makeCut(true), 'primary', true);
         act('Show the method', () => explain(false), 'quiet');
       }
       function dealBoard() {
@@ -425,8 +441,8 @@ if (typeof window !== 'undefined')
       }
       function result() {
         const win = cut[dealt] === chosen;
-        if (win) record('drill', true);
-        else record('drill', false, errorLabel());
+        if (win) record('drill', true, '', {step:5, passed:[4]});
+        else missedDeal();
         show(
           2,
           'result',
@@ -441,14 +457,15 @@ if (typeof window !== 'undefined')
           act('Deal again', practice, 'alt');
         } else act('Review my deal', () => review(false), 'primary', true);
       }
-      function errorLabel() {
-        const diff = dealt - cut.indexOf(chosen);
-        return diff < 0
+      function missedDeal() {
+        const early = dealt < cut.indexOf(chosen);
+        const detail = early
           ? 'You stopped early. Turn the key face up before you stop.'
           : 'You dealt too far. Leave the card after the key face down.';
+        record('drill', false, detail, {step:early ? 4 : 5, state:attempt()});
       }
       function review(empty) {
-        if (empty) record('drill', false, errorLabel());
+        if (empty) missedDeal();
         const diff = dealt - cut.indexOf(chosen),
           n = Math.abs(diff);
         const info = empty
@@ -490,7 +507,8 @@ if (typeof window !== 'undefined')
           note(80, 84, empty ? 'Last dealt' : 'Your pick');
         }
         cueOrder();
-        act('Try a new deal', practice, 'primary', true);
+        act('Retry this deal', () => retry(attempt()), 'primary', true);
+        act('Try a new deal', practice, 'alt');
         act('See the cut', () => explain(true), 'alt');
       }
       function cueOrder() {
@@ -504,7 +522,7 @@ if (typeof window !== 'undefined')
           (dealt < 10 ? ' → ' + cut[dealt].name + ' set aside' : '');
       }
 
-      if (startInPractice) practice();
+      if (startInPractice) retry(progress?.().gaps?.find(g => g.kind === 'drill' && !g.source)?.state);
       else start();
       return () => {
         ++run;

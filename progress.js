@@ -48,19 +48,36 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
     catch { return fallback; }
   }
   const count = value => Number.isSafeInteger(value) && value > 0 ? value : 0;
+  // A lesson can have several open questions, missed transitions and real-deck
+  // problems. Keep the old retry and mistake fields as a view of the next one.
+  function gap(raw) {
+    const detail = typeof raw.detail === 'string' ? raw.detail.trim().slice(0, 200) : '';
+    // Before structured retries, the two readers put the step in the message.
+    const old = raw.kind === 'check' ? /^Revisit step (\d+)\./ : /^Step (\d+)\./;
+    const step = count(raw.step ?? Number(detail.match(old)?.[1]));
+    const source = raw.source === 'simulator' ? 'simulator' : '';
+    const issue = {kind:raw.kind, source, step:step <= 100 ? step : 0, detail};
+    // Card order, hand and slider positions. Never persist arbitrary DOM data.
+    if (Array.isArray(raw.state) && raw.state.length <= 52 &&
+        raw.state.every(n => Number.isInteger(n) && n >= 0 && n <= 100)) issue.state = [...raw.state];
+    return issue;
+  }
+  function priority(a, b) {
+    return kinds.indexOf(b.kind) - kinds.indexOf(a.kind);
+  }
   function entry(raw = {}) {
     const checks = count(raw.checks), drills = count(raw.drills);
     const reps = count(raw.reps), runs = count(raw.runs);
     const cleanRuns = Math.min(runs, count(raw.cleanRuns));
     const cleanReps = Math.min(reps, count(raw.cleanReps));
+    const saved = Array.isArray(raw.gaps) ? raw.gaps : [{kind:raw.retry, detail:raw.mistake}];
+    const gaps = saved.filter(item => kinds.includes(item?.kind)).map(gap).sort(priority);
     return {
       checks, correctChecks: Math.min(checks, count(raw.correctChecks)),
       drills, correctDrills: Math.min(drills, count(raw.correctDrills)),
       reps, cleanReps, streak: Math.min(cleanReps, count(raw.streak)),
       runs, cleanRuns, reviews: Math.min(Math.max(0, cleanRuns - 1), count(raw.reviews)),
-      last: count(raw.last), due: count(raw.due),
-      retry: kinds.includes(raw.retry) ? raw.retry : '',
-      mistake: typeof raw.mistake === 'string' ? raw.mistake.slice(0, 200) : ''
+      last: count(raw.last), due: count(raw.due), gaps
     };
   }
   for (const [id, raw] of Object.entries(read(key, {}))) {
@@ -73,7 +90,10 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
     const attempts = p.checks + p.drills + p.reps + p.runs;
     const stage = p.reviews ? 'Retained' : p.cleanRuns ? 'Performed' :
       p.reps || p.runs ? 'Practising' : attempts ? 'Studying' : 'New';
-    return {...p, attempts, stage, weak: !!p.retry};
+    const gaps = p.gaps.map(gap);
+    const first = gaps[0];
+    return {...p, gaps, attempts, stage, weak: !!first, retry:first?.kind || '',
+      retryStep:first?.step || 0, retrySource:first?.source || '', mistake:first?.detail || ''};
   }
   function snapshot() {
     return Object.fromEntries([...history.keys()].map(id => [id, get(id)]));
@@ -85,7 +105,7 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
     date.setDate(date.getDate() + days);
     return date.setHours(0, 0, 0, 0);
   }
-  function record(id, kind, ok, detail = '') {
+  function record(id, kind, ok, detail = '', target = {}) {
     if (!valid(id) || !kinds.includes(kind) || typeof ok !== 'boolean') return;
     const p = history.get(id) || entry();
     p.last = now();
@@ -104,7 +124,7 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
       // Only an unaided performance on or after the due day earns a longer
       // interval. Answers, isolated reps and extra runs today cannot earn it.
       if (ok) {
-        const first = !p.cleanRuns || p.retry === 'perform';
+        const first = !p.cleanRuns || p.gaps.some(g => g.kind === 'perform');
         if (!first && p.due && p.last >= p.due) p.reviews++;
         if (first || p.last >= p.due) {
           p.due = afterDays(p.last, intervals[Math.min(p.reviews, intervals.length - 1)]);
@@ -114,23 +134,25 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
         p.reviews = 0;
       }
     }
+    // A two-move answer can prove the first transition and miss the second.
+    // Credit only the steps actually tested, while counting one submission.
+    const issue = gap({...target, kind, detail});
+    const tested = new Set(Array.isArray(target?.passed) ? target.passed : []);
+    tested.add(issue.step);
+    p.gaps = p.gaps.filter(g => g.kind !== kind || g.source !== issue.source ||
+      !(tested.has(g.step) || (ok && !g.step)));
     if (!ok) {
-      if (kinds.indexOf(kind) >= kinds.indexOf(p.retry)) {
-        p.retry = kind;
-        p.mistake = String(detail).trim().slice(0, 200);
-      }
+      p.gaps.unshift(issue);
+      p.gaps.sort(priority);
       // An unrelated quiz miss should not bring a performance review forward.
       if (kind === 'perform' || !p.cleanRuns) p.due = afterDays(p.last, 1);
-    } else if (kinds.indexOf(kind) >= kinds.indexOf(p.retry)) {
-      p.retry = '';
-      p.mistake = '';
     }
     if (!p.due) p.due = afterDays(p.last, 1);
     history.set(id, p);
     try { storage?.setItem(key, JSON.stringify(Object.fromEntries(history))); }
     catch { /* A private or full browser can still use this session. */ }
     const progress = get(id);
-    notify?.({id, kind, ok, progress});
+    notify?.({id, kind, ok, progress, source:issue.source, step:issue.step});
     return progress;
   }
 
@@ -150,7 +172,7 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
       if (p.due && p.due <= today) add(id);
     }
     for (const id of active) {
-      if (!history.get(id).retry) continue;
+      if (!history.get(id).gaps.length) continue;
       // Leave room for the actual retry even on a long spring progression.
       const room = Math.max(0, Math.min(2, limit - picks.size - 1));
       prereqs(id).filter(p => fresh(p) && available.has(p)).slice(0, room).forEach(add);
@@ -180,7 +202,7 @@ function createSchoolProgress({storage, now = Date.now, notify} = {}) {
 if (typeof module !== 'undefined') module.exports = createSchoolProgress;
 if (typeof window !== 'undefined') {
   let storage;
-  try { storage = window.localStorage; } catch { /* Blocked site data. */ }
+  try { storage = window.Profiles?.storage || window.localStorage; } catch { /* Blocked site data. */ }
   window.SchoolProgress = createSchoolProgress({
     storage,
     notify: detail => document.dispatchEvent(new CustomEvent('school-progress', {detail}))

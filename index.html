@@ -12,6 +12,11 @@
 <link rel="stylesheet" href="recall.css">
 <link rel="stylesheet" href="hands.css">
 <link rel="stylesheet" href="rehearsal.css">
+<link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="spectator.css">
+<link rel="stylesheet" href="coach.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="effects.css">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#153f34">
@@ -32,10 +37,12 @@
     <nav aria-label="School">
       <a href="#today" id="openToday"><i data-icon="target"></i>Today</a>
       <a href="#library" id="openLibrary"><i data-icon="book"></i>Lessons</a>
-      <button id="openStudioBtn"><i data-icon="timer"></i>Practice Studio</button>
+      <a href="#skills" id="openSkills"><i data-icon="tree"></i>Skills</a>
+      <button id="openStudioBtn" aria-label="Practice Studio"><i data-icon="timer"></i><span><span>Practice </span>Studio</span></button>
       <details id="tools">
         <summary><i data-icon="tools"></i>Tools<i data-icon="down"></i></summary>
         <div>
+          <div id="tableEffects"></div>
           <button id="openMirrorBtn">Angle mirror</button>
           <button id="openActBuilderBtn">Act builder</button>
           <a href="#first-set">First five lessons</a>
@@ -53,10 +60,14 @@
     <a class="progress-link" href="#practice-tracker">
       <span class="pbar"><span id="pfill"></span></span><span id="ptext">0 of 250 learned</span>
     </a>
+    <a id="openProfile" href="#profile" aria-label="Profile, goals and practice history" title="Your profile"><i data-icon="person"></i></a>
     <button id="openSearch" aria-label="Search lessons" title="Search lessons"><i data-icon="search"></i></button>
   </div>
 </header>
 
+<a id="profileNotice" class="shell" href="#profile" role="status" hidden></a>
+<main id="skills" class="shell" hidden></main>
+<main id="profile" class="shell" hidden></main>
 <main id="today" class="shell" aria-labelledby="todayHeading" hidden></main>
 <nav id="course" aria-label="Lesson stages" class="shell" hidden>
   <a class="course-back" href="#today" id="courseBack"></a>
@@ -71,6 +82,7 @@
 <main id="training" class="shell" hidden>
   <h1 id="trainingTitle" tabindex="-1"></h1>
   <div id="exercise"></div>
+  <button id="practiceCoach" hidden><i data-icon="chat"></i>Ask coach about this move</button>
 </main>
 
 <main id="reader" class="shell" hidden>
@@ -118,6 +130,7 @@
         <div id="screenCaption" aria-live="polite"></div>
       </div>
       <div class="demo-links">
+        <button id="askCoach"><i data-icon="chat"></i>Ask coach</button>
         <button id="narrate" aria-pressed="false">Listen to guide</button>
         <button id="restart"><i data-icon="restart"></i>Restart</button>
         <button id="slow"><i data-icon="slow"></i>Replay step at ¼ speed</button>
@@ -7512,16 +7525,21 @@
 <script src="anims.js"></script>
 <script src="checks.js"></script>
 <script src="syllabus.js"></script>
+<script src="profile.js"></script>
 <script src="progress.js"></script>
 <script src="key-card.js"></script>
 <script src="drills.js"></script>
 <script src="recall.js"></script>
+<script src="spectator.js"></script>
 <script src="rehearsal.js"></script>
 <script src="hands.js"></script>
 <script src="narration.js"></script>
 <script src="school.js"></script>
 <script src="app.js"></script>
 <script src="board-guides.js"></script>
+<script src="skills.js"></script>
+<script src="coach.js"></script>
+<script src="effects.js"></script>
 <script src="lessons.js"></script>
 <script>
 if ('serviceWorker' in navigator) {

@@ -17,7 +17,9 @@ const School = (() => {
   };
   function modeFor(id) {
     const p = SchoolProgress.get(id);
-    if (p.retry) return p.retry === 'perform' ? 'perform' : 'practise';
+    if (p.retrySource === 'simulator') return 'simulate';
+    if (p.retry === 'perform' || (p.retry === 'rep' && !['t206', 't65', 't4'].includes(id))) return 'perform';
+    if (p.retry) return 'practise';
     if (p.cleanRuns || p.correctDrills || p.cleanReps) return 'perform';
     if (p.attempts) return 'practise';
     return id === 't1' ? 'watch' : 'learn';
@@ -65,7 +67,7 @@ const School = (() => {
     }
     if (raw === 'daily') raw = 'today';
     const parts = raw.split('/');
-    const mode = modes.includes(parts[0]) ? parts.shift() : 'learn';
+    const mode = modes.includes(parts[0]) || parts[0] === 'simulate' ? parts.shift() : 'learn';
     if (parts[0] === 'daily') session();
     const key = parts.join('/');
     return { key, mode, route: syllabus.locate(key) };
@@ -87,16 +89,16 @@ const School = (() => {
     document.querySelectorAll('.return').forEach((a) => (a.href = lessonUrl(route, mode)));
     byId('courseRestart').onclick = restart;
     byId('revealLesson').href = lessonUrl(route, 'learn');
-    phase(mode);
+    phase(mode === 'simulate' ? 'perform' : mode);
   }
-  function exercise(route, mode, dealPips) {
+  function exercise(route, mode, dealPips, resume) {
     const { id, group, prefix, next } = route;
     const el = byId('exercise');
     const spectator = id === 't1' && mode === 'watch';
     const heading = byId('trainingTitle');
     heading.textContent = spectator
       ? 'Ten-card mystery'
-      : mode === 'perform'
+      : mode === 'perform' || mode === 'simulate'
         ? 'Rehearsal · Lesson ' + id.slice(1)
         : name(id);
     heading.classList.toggle('visually-hidden', spectator);
@@ -108,7 +110,9 @@ const School = (() => {
       title: name(id),
       dealPips,
       phase,
-      record: (kind, ok, detail) => SchoolProgress.record(id, kind, ok, detail),
+      resume,
+      simulate: mode === 'simulate',
+      record: (...args) => SchoolProgress.record(id, ...args),
       progress: () => SchoolProgress.get(id),
       study: () => open('learn'),
       perform: () => open('perform'),
@@ -118,7 +122,9 @@ const School = (() => {
         else location.hash = lessonUrl({ id: next, prefix }, group?.id === 'daily' ? modeFor(next) : 'learn');
       }
     };
-    if (mode === 'perform') return Rehearsal.mount(el, id, options);
+    if (mode === 'perform' || options.simulate) return Rehearsal.mount(el, id, options);
+    if (mode === 'practise' && options.progress().retry === 'check' && ANIMS[id].check)
+      return Recall.mountCheck(el, id, options);
     if (id === 't1') return KeyCard.mount(el, options, !spectator);
     return (first.includes(id) ? SchoolDrills : Recall).mount(el, id, options);
   }
@@ -147,10 +153,14 @@ const School = (() => {
       }
       panel.firstChild.append(row);
     }
-    const mode = modeFor(route.id) === 'perform' ? 'perform' : 'practise';
-    panel.append(
-      link(lessonUrl(route, mode), mode === 'perform' ? 'Perform from memory' : 'Start practice', 'school-btn')
-    );
+    const action = modeFor(route.id);
+    const mode = ['perform', 'simulate'].includes(action) ? action : 'practise';
+    const labelFor = {
+      simulate: 'Retry with a spectator',
+      perform: 'Perform from memory',
+      practise: p.retryStep ? 'Retry step ' + p.retryStep : p.retry ? 'Try again' : 'Start practice'
+    };
+    panel.append(link(lessonUrl(route, mode), labelFor[mode], 'school-btn'));
   }
 
   function today() {
@@ -178,6 +188,9 @@ const School = (() => {
         </section>
       </div>
       <div class="day-paths">
+        <a href="#skills">Explore skills</a>
+        <a href="#simulate/t1">Virtual spectator</a>
+        <a href="#profile">Goals &amp; history</a>
         <a href="#start-here-path">Beginner path</a>
         <a href="#first-set">First five lessons</a>
         <a href="#practice-tracker">Practice milestones</a>
@@ -200,9 +213,13 @@ const School = (() => {
     feature.firstElementChild.append(
       link(
         path(id),
-        { watch: 'See the trick', learn: 'Start lesson', practise: 'Try the drill', perform: 'Perform now' }[
-          mode
-        ] + '  →',
+        {
+          watch: 'See the trick',
+          learn: 'Start lesson',
+          practise: 'Try the drill',
+          perform: 'Perform now',
+          simulate: 'Retry with a spectator'
+        }[mode] + '  →',
         'school-btn'
       )
     );
@@ -232,5 +249,5 @@ const School = (() => {
         item(lists[1], id, i, lessonUrl({ id, prefix: '#five-minute-set/' }, modeFor(id)), goals[i])
       );
   }
-  return { navigation, parse, exercise, plan, today, queue, phase, status, lessonUrl };
+  return { navigation, parse, exercise, plan, today, queue, phase, status, lessonUrl, modeFor };
 })();

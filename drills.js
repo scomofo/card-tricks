@@ -71,6 +71,9 @@
     const $ = selector => root.querySelector(selector);
     const heading = $('h2'), prompt = $('.sd-prompt'), table = $('.sd-table');
     const actions = $('.sd-actions'), feedback = $('.sd-feedback');
+    const saved = progress();
+    const gap = saved.gaps?.find(g => g.kind === 'drill' && !g.source);
+    const state = gap?.state || [];
 
     function screen(title, instructions, scene, mode = '') {
       const refocus = root.contains(document.activeElement);
@@ -93,8 +96,8 @@
       return el;
     }
 
-    function retry(message) {
-      record('drill', false, message);
+    function retry(message, target) {
+      record('drill', false, message, target);
       feedback.textContent = message;
     }
 
@@ -153,17 +156,18 @@
       }[id];
       button(other[0], () => rate(false, other[1]), 'sd-alt');
       button('Perform', perform, 'sd-link');
+      if (saved.retry === 'rep') button('Try the table', start, 'sd-link');
     }
 
-    function passed(detail, again) {
-      record('drill', true, detail);
+    function passed(detail, again, target) {
+      record('drill', true, detail, target);
       button('Practise with a deck', reps);
-      button('Try again', again, 'sd-alt');
+      button('Try again', () => again(), 'sd-alt');
       button('Perform', perform, 'sd-link');
     }
 
-    let rightHand = false;
-    function grip() {
+    let rightHand = id === 't206' && state[0] === 1;
+    function grip(from = 1) {
       const direction = rightHand ? 'left' : 'right';
       const other = rightHand ? 'right' : 'left';
       const hand = rightHand ? 'Right' : 'Left';
@@ -184,6 +188,8 @@
       card.setAttribute('aria-label', 'Push the top card to the ' + direction);
       card.disabled = true;
       let step = 0, wrongWay = false;
+      const target = () => ({step:step + 1, state:[+rightHand],
+        passed:[1,2,3,4].filter(n => n >= from && n <= step)});
 
       function cue() {
         const task = contacts[step][2];
@@ -195,15 +201,16 @@
 
       function pushed(event) {
         if (card.disabled) return;
-        if (wrongWay && event?.detail) return retry('Push to the ' + direction + ' with your ' + other + ' thumb.');
+        if (wrongWay && event?.detail) return retry('Push to the ' + direction + ' with your ' + other + ' thumb.', target());
         card.disabled = true;
         card.style.transform = '';
         pack.classList.add('sd-pushed');
+        window.SchoolEffects?.cue('deal', card);
         heading.textContent = 'One card slides free.';
         prompt.textContent = 'The other 51 stay square. If two cards move together, ease your thumb pressure.';
         heading.focus({preventScroll:true});
         actions.replaceChildren();
-        passed('Placed the fingers and released one card.', grip);
+        passed('Placed the fingers and released one card.', grip, target());
       }
 
       function pushOff() {
@@ -231,35 +238,41 @@
         };
       }
 
+      function placeFinger(i) {
+        const [finger, edge] = contacts[i];
+        const el = nodes[i];
+        el.disabled = true;
+        el.classList.add('sd-set');
+        el.innerHTML = '<span>' + finger + '</span>';
+        el.setAttribute('aria-label', edge + ', ' + finger);
+        feedback.textContent = '';
+        if (++step < contacts.length) cue();
+        else {
+          heading.textContent = 'Clear the top edge.';
+          prompt.textContent = 'Tap the fingers you would lower to let the top card slide to the ' + direction + '.';
+          nodes.forEach(node => { node.disabled = false; });
+        }
+      }
       const nodes = contacts.map(([finger, edge], i) => {
         const el = button('', () => {
           if (step === contacts.length) {
-            if (i !== 1) return retry('Keep support at both ends. Lower just the middle and ring fingertips.');
+            if (i !== 1) return retry('Keep support at both ends. Lower just the middle and ring fingertips.', target());
             feedback.textContent = '';
             pushOff();
             return;
           }
-          if (i !== step) return retry(edge + ' is for your ' + finger.toLowerCase() + '. ' + contacts[step][3]);
-          el.disabled = true;
-          el.classList.add('sd-set');
-          el.innerHTML = '<span>' + finger + '</span>';
-          el.setAttribute('aria-label', edge + ', ' + finger);
-          feedback.textContent = '';
-          if (++step < contacts.length) cue();
-          else {
-            heading.textContent = 'Clear the top edge.';
-            prompt.textContent = 'Tap the fingers you would lower to let the top card slide to the ' + direction + '.';
-            nodes.forEach(node => { node.disabled = false; });
-          }
+          if (i !== step) return retry(edge + ' is for your ' + finger.toLowerCase() + '. ' + contacts[step][3], target());
+          placeFinger(i);
           heading.focus({preventScroll:true});
         }, 'sd-point sd-at-' + i, pack);
         el.setAttribute('aria-label', edge);
         return el;
       });
       cue();
+      for (let i = 0; i < from - 1; i++) placeFinger(i);
     }
 
-    function pinky() {
+    function pinky(initial = 0) {
       screen('Find the smallest break.', 'Adjust the lift at the rear until you can catch the edge. Keep the front closed.', `
         <div class="sd-profiles" aria-hidden="true">
           <div><b>Side view</b><div class="sd-edge sd-rear"><i></i><span></span></div>
@@ -268,7 +281,7 @@
             <span class="sd-note"></span></div>
         </div>`, 'sd-cutaway');
       let lift = 0;
-      const control = slider('Lift at the rear', 'Flat', 'High', 0, value => {
+      const control = slider('Lift at the rear', 'Flat', 'High', initial, value => {
         lift = value;
         const state = breakState(lift);
         table.style.setProperty('--rise', Math.min(6.5, value * .16) + 'deg');
@@ -282,7 +295,8 @@
         const state = breakState(lift);
         if (state !== 'held') {
           retry(state === 'lost' ? 'The break slipped away. Raise the rear edge a little so the pinky pad can catch it.' :
-            'The gap shows from the front. Ease the pull until only the back edge opens.');
+            'The gap shows from the front. Ease the pull until only the back edge opens.',
+            {step:state === 'lost' ? 2 : 3, state:[lift]});
           control.focus({preventScroll:true});
           return;
         }
@@ -290,7 +304,7 @@
         prompt.textContent = 'The soft pad holds the back corner. Rehearse it in a mirror with the deck level.';
         heading.focus({preventScroll:true});
         actions.replaceChildren();
-        passed('Held a break without opening the front.', pinky);
+        passed('Held a break without opening the front.', pinky, {step:3, passed:[2]});
       });
       feedback.textContent = 'Side and front views show the same deck. Gaps are enlarged for practice.';
     }
@@ -326,7 +340,7 @@
       };
     }
 
-    function doubleLift(pair = [2 * 13 + 6, 3 * 13 + 12]) {
+    function doubleLift(pair = [2 * 13 + 6, 3 * 13 + 12], from = 1) {
       const [top, second] = pair;
       const deal = index(top), show = index(second);
       const card = (label, content = '', cls = '') => `
@@ -336,11 +350,11 @@
         ${card('Top card', face(top))}${card('Second card', face(second))}</div>`;
       const audience = `<div class="sd-pair">
         ${card('The deck', '', 'sd-stack')}${card('They see', face(second), 'sd-turn')}</div>`;
-      const redo = () => doubleLift(pair);
-      function miss(title, message, scene) {
+      const target = step => ({step, state:pair, passed:[1,3,5].filter(n => n >= from && n < step)});
+      function miss(title, message, scene, step) {
         screen(title, message, scene);
-        record('drill', false, message);
-        button('Try the pair again', redo);
+        record('drill', false, message, target(step));
+        button('Try the pair again', () => doubleLift(pair, step));
         button('Study the turnover', study, 'sd-link');
       }
       function lift() {
@@ -361,14 +375,18 @@
         drag($('.sd-moving'), control);
         button('Turn the pair over', () => {
           if (!aligned) {
-            retry('A corner is showing. Keep an even grip at both short ends and align the two outlines.');
+            retry('A corner is showing. Keep an even grip at both short ends and align the two outlines.', target(3));
             control.focus({preventScroll:true});
             return;
           }
-          screen('They see the ' + show + '.', 'Return the cards face down. Leave the ' + deal + ' on top again.', audience);
-          button('Turn both back', restore, 'sd-alt');
-          button('Turn one back', () => miss('The pair split.', 'Turning just the visible card leaves the other face up. Turn both back like a single page.', pairScene), 'sd-alt');
+          turnBack();
         });
+      }
+      function turnBack() {
+        screen('They see the ' + show + '.', 'Return the cards face down. Leave the ' + deal + ' on top again.', audience);
+        window.SchoolEffects?.cue('reveal', $('.sd-turn'));
+        button('Turn both back', restore, 'sd-alt');
+        button('Turn one back', () => miss('The pair split.', 'Turning just the visible card leaves the other face up. Turn both back like a single page.', pairScene, 5), 'sd-alt');
       }
       function restore() {
         screen('Deal the original top card.', 'Both cards are face down again. Leave the card they remember on the deck.', `
@@ -376,19 +394,28 @@
         button('Deal one', () => {
           screen('You dealt the ' + deal + '.', 'The ' + show + ' stayed behind. Turn up both cards to check this order when you practise.', `
             <div class="sd-pair">${card('Still on deck', face(second), 'sd-turn')}${card('On the table', face(top), 'sd-turn')}</div>`);
-          passed('Showed ' + show + ' and dealt ' + deal + '.', () => doubleLift(packet(2)));
+          window.SchoolEffects?.cue('reveal', $('.sd-place:last-child .sd-turn'));
+          passed('Showed ' + show + ' and dealt ' + deal + '.', () => doubleLift(packet(2)), target(6));
         }, 'sd-alt');
-        button('Deal both', () => miss('Both cards left.', 'You only need the original top card. Keep the second card on the deck.', pairScene), 'sd-alt');
+        button('Deal both', () => miss('Both cards left.', 'You only need the original top card. Keep the second card on the deck.', pairScene, 6), 'sd-alt');
       }
+      if (from === 3) return lift();
+      if (from === 5) return turnBack();
+      if (from === 6) return restore();
       screen('Show the ' + show + '. Deal the ' + deal + '.', 'Study the top two cards in order. With the deck face down, how many will you lift?', pairScene);
       button('Lift one', () => miss('You showed the ' + deal + '.', 'That was the original top card. Take a break under two so the second face covers the first.', `
-        <div class="sd-pair">${card('The deck', '', 'sd-stack')}${card('They see', face(top), 'sd-turn')}</div>`), 'sd-alt');
+        <div class="sd-pair">${card('The deck', '', 'sd-stack')}${card('They see', face(top), 'sd-turn')}</div>`, 1), 'sd-alt');
       button('Lift two', lift, 'sd-alt');
     }
 
-    function twentyOne() {
-      const initial = packet(21);
-      const rounds = [{cards:initial, candidates:initial}];
+    function twentyOne(restore = false) {
+      const initial = restore ? state.slice(0, 21) : packet(21);
+      const rounds = [{cards:initial, candidates:initial, trace:[]}];
+      let reminder = '';
+      const target = (step, trace = rounds.at(-1).trace) => ({
+        step, state:initial.concat(trace),
+        passed:[1,2,5].filter(n => (!restore || n >= gap.step) && n < step)
+      });
 
       function back() {
         if (rounds.length > 1) rounds.pop();
@@ -401,7 +428,7 @@
         const round = rounds.length;
         screen(round === 1 ? 'Think of one card.' : 'Which column now?',
           round === 1 ? 'Remember its rank and suit. Select its column without telling me the card.' :
-            'Find the same card and select its new column.', `
+            reminder || 'Find the same card and select its new column.', `
           <div class="sd-round">Round ${round} of 3</div>
           <div class="sd-columns"></div>
           <div class="sd-note">${round === 1 ? 'Left to right, seven rows' :
@@ -410,7 +437,7 @@
           const el = button('', () => {
             const left = pile.filter(card => candidates.includes(card));
             if (!left.length) {
-              retry('None of the cards from both earlier choices are here. Check your card or undo the last gather.');
+              retry('None of the cards from both earlier choices are here. Check your card or undo the last gather.', target(5));
               return;
             }
             if (round === 1) return stack(piles, c);
@@ -425,12 +452,13 @@
             </span>`).join('') + '<span>' + positions[c] + '</span>';
         });
         if (round > 1) button('Undo last gather', back, 'sd-link');
-        button('New cards', twentyOne, 'sd-link');
+        button('New cards', () => twentyOne(), 'sd-link');
         if (round === 2) feedback.textContent = 'I’ll gather the next two rounds for you, keeping your column in the middle.';
       }
 
       function collect(piles, order, candidates) {
-        rounds.push({cards:gather(piles, order), candidates});
+        rounds.push({cards:gather(piles, order), candidates, trace:rounds.at(-1).trace.concat(order)});
+        window.SchoolEffects?.cue('shuffle');
         if (rounds.length === 4) count();
         else deal();
       }
@@ -438,14 +466,14 @@
       function stack(piles, chosen) {
         const order = [];
         const named = positions[chosen].toLowerCase();
-        screen('Stack the three piles.', 'Your card is in the ' + named + ' pile. Pick a pile to go on the bottom.', `
+        screen('Stack the three piles.', (reminder || 'Your card is in the ' + named + ' pile.') + ' Pick a pile to go on the bottom.', `
           <div class="sd-piles"></div>
           <div class="sd-note">Build from the bottom up</div>`, 'sd-gather');
         const buttons = piles.map((_, i) => {
           const el = button('', () => {
             if ((order.length === 1) !== (i === chosen)) {
               retry(order.length === 0 ? 'Keep your pile for the middle. Start with either of the other piles.' :
-                'Put your pile on the first one. The last pile will cover it.');
+                'Put your pile on the first one. The last pile will cover it.', target(2, [chosen]));
               return;
             }
             order.push(i);
@@ -462,13 +490,13 @@
             <span class="sd-stack"></span><span></span>`;
           return el;
         });
-        button('Change column', deal, 'sd-link');
+        button('Change column', () => { reminder = ''; deal(); }, 'sd-link');
       }
 
       function count() {
         const {cards} = rounds.at(-1);
         let dealt = 0;
-        screen('Stop before their card.', 'All three gathers are done. Deal face down until you’re ready to reveal the next card.', `
+        screen('Stop before their card.', (reminder || 'All three gathers are done.') + ' Deal face down until you’re ready to reveal the next card.', `
           <div class="sd-pair">
             <div class="sd-place"><div class="sd-face sd-space"></div><span class="sd-note">0 dealt</span></div>
             <div class="sd-place"><div class="sd-stack"></div><span class="sd-note">21 left</span></div>
@@ -480,6 +508,7 @@
           next.className = 'sd-back sd-toss';
           next.style.rotate = (dealt % 3 - 1) * 4 + 'deg';
           pile.append(next);
+          window.SchoolEffects?.cue('deal', next);
           labels[0].textContent = dealt + ' dealt';
           labels[1].textContent = 21 - dealt + ' left';
           if (dealt === 20) {
@@ -496,9 +525,9 @@
                 <div class="sd-place"><div class="sd-face">${face(cards[dealt])}</div><span class="sd-note">You turned #${dealt + 1}</span></div>
                 <div class="sd-place"><div class="sd-stack"></div><span class="sd-note">Look for #11</span></div>
               </div>`);
-            record('drill', false, message);
+            record('drill', false, message, target(7));
             button('Retry the count', count);
-            button('New cards', twentyOne, 'sd-alt');
+            button('New cards', () => twentyOne(), 'sd-alt');
             return;
           }
           const card = cards[10];
@@ -506,26 +535,61 @@
             <div class="sd-found"><div class="sd-stack"></div>
               <div class="sd-face sd-turn">${face(card)}</div><div class="sd-stack"></div></div>
             <div class="sd-note">Card 11 of 21</div>`, 'sd-gather');
+          window.SchoolEffects?.cue('reveal', $('.sd-found .sd-turn'));
           function result(ok) {
             const detail = ok ? 'Found the eleventh card.' : 'Track the same rank and suit in each round. Put its column in the middle each time.';
-            record('drill', ok, detail);
+            record('drill', ok, detail, ok ? target(7) : target(1, []));
             actions.replaceChildren();
             heading.textContent = ok ? 'Right in the middle.' : 'Trace the columns again.';
             prompt.textContent = ok ? 'Their card reached row four on the third deal. Seven above the pile plus three inside it put the card eleventh.' : detail;
             heading.focus({preventScroll:true});
             if (ok) button('Perform', perform);
-            else button('Replay this deal', () => { rounds.length = 1; deal(); });
-            button('New cards', twentyOne, 'sd-alt');
+            else button('Replay this deal', () => { rounds.length = 1; reminder = ''; restore = false; deal(); });
+            button('New cards', () => twentyOne(), 'sd-alt');
           }
           button('That’s my card', () => result(true));
           button('Different card', () => result(false), 'sd-alt');
         }, 'sd-alt');
         button('Undo last gather', back, 'sd-link');
       }
+      // Rebuild every earlier gather so Undo still works after a refresh.
+      // The app only knows the chosen column until round three. On a return,
+      // name one possible card from that column as a fresh memory cue.
+      if (restore && gap.step === 2 && state[21] < 3) {
+        const piles = columns(initial), chosen = state[21];
+        reminder = 'Remember the ' + name(piles[chosen][0]) + ' in the ' + positions[chosen].toLowerCase() + ' pile.';
+        return stack(piles, chosen);
+      }
+      if (restore && (gap.step === 5 || gap.step === 7)) {
+        const end = gap.step === 7 ? 30 : 27;
+        for (let offset = 21; offset < end; offset += 3) {
+          const order = state.slice(offset, offset + 3);
+          if (![0,1,2].every(n => order.includes(n))) return twentyOne();
+          const prev = rounds.at(-1), piles = columns(prev.cards);
+          const candidates = piles[order[1]].filter(c => prev.candidates.includes(c));
+          if (!candidates.length) return twentyOne();
+          rounds.push({cards:gather(piles, order), candidates, trace:prev.trace.concat(order)});
+        }
+        reminder = 'Your card is the ' + name(rounds.at(-1).candidates[0]) + '.';
+        if (gap.step === 7) return count();
+      }
       deal();
     }
 
-    ({t206:grip, t65:pinky, t4:doubleLift, t10:twentyOne})[id]();
+    function start() {
+      const validCards = size => {
+        const cards = state.slice(0,size);
+        return new Set(cards).size === size && cards.every(c => c >= 0 && c < 52 && Number.isInteger(c));
+      };
+      if (id === 't206') grip(gap?.step >= 1 && gap.step <= 5 ? gap.step : 1);
+      if (id === 't65') pinky(state[0]);
+      if (id === 't4') doubleLift(validCards(2) ? state.slice(0,2) : undefined, gap?.step);
+      if (id === 't10') twentyOne(validCards(21));
+    }
+    if (saved.retry === 'rep' && id !== 't10') {
+      reps();
+      feedback.textContent = saved.mistake;
+    } else start();
     return () => root.remove();
   }
 

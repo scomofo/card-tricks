@@ -19,9 +19,29 @@
 .hands .ha-tools label{font-size:13px;min-height:40px;cursor:pointer}
 .hands input{accent-color:var(--green)}
 .hands .ha-tools input{margin:0;width:17px;height:17px}
-.hands .ha-stage{flex-wrap:nowrap;align-items:stretch}
+.hands .ha-player .ha-stage{flex-wrap:nowrap;align-items:stretch}
 .hands .ha-stage figure{flex:1;min-width:0;display:flex;flex-direction:column;background:#10231c;overflow:hidden;margin:0;border-radius:10px}
-.hands .ha-stage video{display:block;flex:1;width:100%;min-height:0;max-height:360px;object-fit:contain}
+
+.hands .ha-instructor{padding:15px 17px;background:#ebf2ea;border-radius:12px;color:#274938;margin-bottom:16px}
+.hands .ha-instructor a{display:flex;width:fit-content;align-items:center;gap:12px;color:#10513e}
+.hands .ha-instructor svg{flex:none}
+.hands .ha-instructor small{display:block;font-size:12px;color:#426756}
+.hands .ha-instructor strong{font-size:16px;font-weight:650;line-height:1.35}
+.hands .ha-instructor a:hover :is(small,strong),.hands .ha-reading:hover{text-decoration:underline;text-underline-offset:3px}
+.hands .ha-instructor p{margin:9px 0 0}
+.hands .ha-reading{font-size:13px;font-weight:600;margin-top:8px}
+.hands .ha-local{font-weight:650;display:block;margin:0 0 4px}
+.hands .ha-stage video,.hands .ha-image{display:block;width:100%;height:100%;pointer-events:none}
+.hands .ha-window{position:relative;align-self:center;margin:auto;overflow:hidden;touch-action:pan-y;cursor:zoom-in;user-select:none}
+.hands .ha-window:focus-visible:after{content:"";position:absolute;inset:1px;border:3px solid #f9df90;pointer-events:none}
+.hands .ha-window.ha-enlarged{cursor:grab;touch-action:none}
+.hands .ha-window.ha-enlarged:active{cursor:grabbing}
+.hands .ha-closeup{display:flex;align-items:center;gap:6px;background:#143c30;color:white;padding:2px 8px}
+.hands .ha-closeup output{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hands .ha-closeup .ha-zoom{min-width:0;flex:1 1 45px;margin:0;accent-color:#ffe3a0;min-height:40px;cursor:ew-resize}
+.hands .ha-closeup .ha-reset{flex:none;color:white;background:transparent;border:0;padding:6px;min-height:36px;min-width:36px}
+.hands .ha-closeup .ha-reset:hover:enabled{color:#fbe3a1;background:#245646}
+.hands .ha-help{font-size:12px;margin:8px 0 4px;color:var(--muted)}
 .hands .ha-stage figcaption{padding:6px 12px;font-size:12px;color:white;background:#143c30}
 .hands .ha-mirror video{transform:scaleX(-1)}
 .hands .ha-transport,.hands .ha-marks,.hands .ha-starts{margin:10px 0}
@@ -38,6 +58,12 @@
   .hands .ha-transport{justify-content:space-between;gap:0}
   .hands .ha-time{font-size:11px}
   .hands :is(button,.ha-files label){padding:9px}
-  .hands .ha-stage{gap:4px}
+  .hands .ha-player .ha-stage{gap:4px}
   .hands .ha-stage figcaption{font-size:11px;padding:6px 9px}
+}
+
+@container(max-width:480px){
+  .hands .ha-closeup{padding:0 4px;gap:0 4px;flex-wrap:wrap;justify-content:space-between}
+  .hands .ha-closeup .ha-zoom{flex-basis:100%;order:-1;min-height:32px}
+  .hands .ha-closeup output{padding-left:4px}
 }

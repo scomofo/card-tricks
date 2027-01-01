@@ -126,7 +126,7 @@
     return {start, stop, clear, capture};
   }
 
-  function mount(container, id, {record, progress, study, practise, next}) {
+  function mount(container, id, {record, progress, study, practise, next, title, simulate = false}) {
     const article = document.getElementById(id);
     const text = selector => article.querySelector(selector)?.textContent.trim() || '';
     const goal = text('.lede');
@@ -322,8 +322,10 @@
       stopTimer();
       clock.textContent = '00:00';
       const row = screen('ready', 'From memory', task);
-      button(row, 'Start run', run, 'rs-primary');
-      button(row, 'Practise reps', reps);
+      const retry = progress().retry === 'rep';
+      button(row, 'Start run', run, retry ? '' : 'rs-primary');
+      button(row, 'Practise reps', reps, retry ? 'rs-primary' : '');
+      if (window.Spectator) button(panel, 'Try a virtual spectator', simulateRun, 'rs-sim');
     }
     function reps() {
       startTimer();
@@ -389,7 +391,23 @@
       }
       button(row, view === 'clip' ? 'Discard clip & retry' : 'Another run', reset);
     }
+    let closeScene;
+    function simulateRun() {
+      // Pause tools and keep a local clip available when returning to the real deck.
+      suspend();
+      root.hidden = true;
+      closeScene = window.Spectator.mount(container, id, {
+        title, record, practise,
+        manual() {
+          closeScene();
+          closeScene = null;
+          root.hidden = false;
+          panel.querySelector('h3').focus({preventScroll:true});
+        }
+      });
+    }
     reset();
+    if (simulate && window.Spectator) simulateRun();
 
     function suspend() {
       if (phase === 'running') review();
@@ -410,6 +428,7 @@
       window.removeEventListener('pagehide', leave);
       leave();
       disposed = true;
+      closeScene?.();
       root.remove();
     }
     dispose.suspend = suspend;

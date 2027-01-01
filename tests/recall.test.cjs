@@ -57,6 +57,7 @@ function element() {
     setAttribute(key, value) { attrs[key] = value; },
     getAttribute(key) { return attrs[key]; },
     classList: {
+      add(name) { classes.add(name); },
       toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       contains(name) { return classes.has(name); }
     },
@@ -67,8 +68,8 @@ function element() {
     }
   };
 }
-function fixture(reduced = false) {
-  const root = element(), p = createProgress(), frames = [];
+function fixture(reduced = false, storage) {
+  const root = element(), p = createProgress({storage}), frames = [];
   let resets = 0, drawn = 0, performed = 0;
   const window = {
     mountAnimPlayer(surface) {
@@ -129,5 +130,67 @@ test('moves can be deselected and reordered, and a correct drill never logs a re
   find('rc-primary').onclick();
   assert.equal(counts().performed, 1);
   assert.equal(progress().runs, 0);
+  close();
+});
+
+test('missing t5 step 3, passing step 4 and reloading still targets the cut at the break', () => {
+  const storage = new Map();
+  storage.getItem = storage.get;
+  storage.setItem = storage.set;
+  const f = fixture(false, storage);
+  f.choose('Keep the seam');
+  f.choose('Square and check');
+  f.find('rc-primary').onclick();
+  assert.equal(f.find('rc-primary').textContent, 'Retry step 3');
+  f.find('rc-secondary').onclick();
+  assert.equal(f.frames.at(-1)[0], 2);
+  f.choose('Square and check');
+  f.find('rc-primary').onclick();
+  assert.equal(f.progress().retryStep, 3);
+  f.close();
+
+  const g = fixture(false, storage);
+  assert.deepEqual(g.frames[0], [1,true]);
+  assert.equal(g.find('rc-tag').textContent, 'Retry step 3');
+  g.choose('Cut at the break');
+  g.find('rc-primary').onclick();
+  assert.equal(g.progress().weak, false);
+  assert.equal(g.progress().attempts, 3);
+  assert.equal(g.progress().correctDrills, 2);
+});
+
+test('every missed step in all 245 lessons has a single-answer retry with the preceding cue', () => {
+  for (const [id, {steps}] of lessons) {
+    const next = prompts(steps);
+    for (let step = 2; step <= steps.length; step++) {
+      const {cue, answer, options} = next(step);
+      assert.equal(cue, step - 2, id);
+      assert.deepEqual([...answer], [step - 1], id);
+      assert.ok(options.includes(step - 1) && !options.includes(cue), id);
+    }
+  }
+});
+
+test('a missed authored question is asked again before practice resumes', () => {
+  const p = createProgress(), root = element();
+  const window = {ANIMS:school.ANIMS};
+  vm.runInNewContext(read('recall.js'), {window, document:{createElement:element}});
+  const record = (...args) => p.record('t1', ...args);
+  record('check', false, 'Look for the key');
+  let resumed = false;
+  const close = window.Recall.mountCheck(root, 't1', {
+    title:'Key Card', record, resume:() => { resumed = true; }
+  });
+  const choose = name => root.all('rc-move').find(el => el.textContent === name).onclick();
+  choose('7♣');
+  choose('A♠');
+  assert.equal(p.get('t1').checks, 2);
+  assert.equal(p.get('t1').retry, 'check');
+  root.all('rc-primary')[0].onclick();
+  choose('A♠');
+  assert.equal(p.get('t1').weak, false);
+  assert.equal(p.get('t1').drills, 0);
+  root.all('rc-primary')[0].onclick();
+  assert.ok(resumed);
   close();
 });

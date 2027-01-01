@@ -174,6 +174,59 @@ test('an unfinished drill remains available and lighter checks preserve the perf
   p.record('t250','check',false,'Check the answer');
   assert.equal(p.get('t250').mistake,'Pause before the reveal');
   p.record('t250','perform',true);
+  assert.equal(p.get('t250').mistake,'Check the answer');
+  assert.ok(p.daily(ids).includes('t250'));
+  p.record('t250','check',true);
   assert.equal(p.get('t250').mistake,'');
   assert.ok(!p.daily(ids).includes('t250'));
+});
+
+test('each exact transition, question, simulator and physical gap survives unrelated successes', () => {
+  const storage = memory();
+  const open = () => createProgress({storage});
+  const record = (...args) => open().record('t5', ...args);
+  record('drill', false, 'Cut at the break', {step:3});
+  record('drill', true, 'Square and check', {step:4});
+  assert.equal(open().get('t5').retryStep, 3);
+  record('check', false, 'Try 32 cards');
+  record('drill', false, 'Leave room', {step:3, source:'simulator'});
+  record('rep', false, 'Hesitated');
+  record('perform', false, 'Timing');
+  record('perform', false, 'Handling');
+  assert.equal(open().get('t5').gaps.length, 5);
+  assert.equal(record('perform', true).retry, 'rep');
+  assert.equal(record('rep', true).retrySource, 'simulator');
+  assert.equal(record('drill', true, '', {step:3, source:'simulator'}).mistake, 'Cut at the break');
+  assert.equal(record('drill', true, '', {step:2, passed:[2,3]}).retry, 'check');
+  assert.equal(record('check', true).weak, false);
+});
+
+test('v1 step messages migrate without losing scores, timestamps or unresolved physical work', () => {
+  const storage = memory();
+  storage.setItem('sleight-school-practice-v1', JSON.stringify({
+    t5:{drills:7, correctDrills:4, due:day(1), retry:'drill', mistake:'Step 3. Cut at the break'},
+    t20:{checks:4, retry:'check', mistake:'Revisit step 4.'},
+    t1:{runs:1, retry:'perform', mistake:'Sequence'}
+  }));
+  const p = createProgress({storage});
+  assert.equal(p.get('t5').retryStep, 3);
+  assert.equal(p.get('t5').due, day(1));
+  assert.equal(p.get('t20').retryStep, 4);
+  assert.equal(p.record('t5','drill',true,'Step 4. Square and check').weak, true);
+  const after = createProgress({storage});
+  assert.equal(after.get('t5').correctDrills, 5);
+  assert.equal(after.get('t5').attempts, 8);
+  assert.equal(after.get('t1').mistake,'Sequence');
+  assert.equal(after.record('t5','drill',true,'',{step:3}).weak, false);
+});
+
+test('the saved packet is independent of both the live table and export', () => {
+  const p = createProgress(), state = [4,22];
+  p.record('t4','drill',false,'Split the pair',{step:5,state});
+  state.reverse();
+  p.snapshot().t4.gaps[0].state[0] = 99;
+  const first = p.get('t4').gaps[0];
+  assert.deepEqual(first.state, [4,22]);
+  assert.equal(p.record('t4','drill',false,'Dealt both',{step:6,passed:[5]}).gaps.length, 1);
+  assert.equal(p.get('t4').retryStep, 6);
 });

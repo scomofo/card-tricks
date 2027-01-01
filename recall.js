@@ -25,35 +25,82 @@
     const moves = steps.map(moveName);
     const indices = steps.map((_, i) => i);
     let unseen = [], last;
-    return function next() {
+    return function next(step) {
       if (!unseen.length) {
         unseen = shuffle(indices.slice(0, -1), random);
         if (unseen.at(-1) === last) unseen.unshift(unseen.pop());
       }
-      const cue = unseen.pop();
+      // Return to the frame *before* the missed move, including on reload.
+      // Test just that transition, with freshly shuffled alternatives.
+      const retry = Number.isInteger(step) && step >= 2 && step <= steps.length;
+      const cue = retry ? step - 2 : unseen.pop();
+      if (retry) unseen = unseen.filter(i => i !== cue);
       last = cue;
-      const answer = indices.slice(cue + 1, cue + 3);
+      const answer = indices.slice(cue + 1, cue + (retry ? 2 : 3));
       const other = indices.filter(i => i !== cue && !answer.includes(i));
       const pool = answer.concat(shuffle(other, random).slice(0, 3 - answer.length));
       return {cue, answer, options: shuffle(pool, random), moves};
     };
   }
 
-  function mount(container, id, {title, record, progress, study, perform, dealPips}) {
-    function node(parent, tag, cls, text) {
-      const el = document.createElement(tag);
-      el.className = cls;
-      if (text) el.textContent = text;
-      parent.append(el);
-      return el;
-    }
-    function button(parent, cls, text, action) {
-      const el = node(parent, 'button', cls, text);
-      el.type = 'button';
-      el.onclick = action;
-      return el;
-    }
+  function node(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function button(parent, cls, text, action) {
+    const el = node(parent, 'button', cls, text);
+    el.type = 'button';
+    el.onclick = action;
+    return el;
+  }
 
+  // The authored quick check tests a specific principle. A different table
+  // exercise cannot tell us whether the learner can now answer this question.
+  function mountCheck(container, id, {title, record, study, resume}) {
+    const check = window.ANIMS[id].check;
+    container.replaceChildren();
+    const root = node(container, 'section', 'rc rc-check');
+    const panel = node(root, 'div', 'rc-panel');
+    node(panel, 'div', 'rc-tag', 'Retry your quick check');
+    const heading = node(panel, 'h2', '', check.question);
+    heading.tabIndex = -1;
+    const choices = node(panel, 'div', 'rc-list');
+    const hint = node(panel, 'p', 'rc-hint');
+    hint.setAttribute('role','status');
+    const actions = node(panel, 'div', 'rc-actions');
+    let closed = false;
+    function ask() {
+      let answered = false;
+      choices.replaceChildren();
+      actions.replaceChildren();
+      hint.textContent = '';
+      choices.setAttribute('role', 'group');
+      choices.setAttribute('aria-label', title + ' quick check');
+      for (const choice of shuffle(check.choices.slice(), Math.random)) {
+        const el = button(choices, 'rc-move', choice, () => {
+          if (answered || closed) return;
+          answered = true;
+          const ok = choice === check.choices[0];
+          record('check', ok, ok ? '' : check.why);
+          for (const other of choices.children) other.disabled = true;
+          el.classList.add(ok ? 'rc-correct' : 'rc-incorrect');
+          hint.textContent = (ok ? 'Correct. ' : 'Try again. ') + check.why;
+          actions.replaceChildren();
+          button(actions, 'rc-primary', ok ? 'Continue practice' : 'Try again', ok ? resume : ask).focus({preventScroll:true});
+          button(actions, 'rc-link', 'Study', study);
+        });
+      }
+      button(actions, 'rc-link', 'Study', study);
+      heading.focus({preventScroll:true});
+    }
+    ask();
+    return () => { closed = true; root.remove(); };
+  }
+
+  function mount(container, id, {title, record, progress, study, perform, dealPips, resume}) {
     container.replaceChildren();
     const root = node(container, 'section', 'rc');
     root.setAttribute('aria-label', title + ' practice');
@@ -65,6 +112,8 @@
     const player = window.mountAnimPlayer(surface);
     const steps = player.anim.steps;
     const next = prompts(steps);
+    const pending = () => progress().gaps?.find(g => !g.source && (g.kind === 'drill' || g.kind === 'check') &&
+      g.step >= 2 && g.step <= steps.length);
     const reduced = surface.classList.contains('noanim');
     player.setView('exposed');
     player.setSpeed(.75);
@@ -103,19 +152,20 @@
       }
     }
 
-    function ask() {
+    function ask(retry) {
       if (disposed) return;
-      const {cue, answer, options, moves} = next();
+      const {cue, answer, options, moves} = next(retry?.step);
       const picks = [];
       const pair = answer.length === 2;
       let submitted = false;
       show(cue, false);
       heading('What comes next?', !!panel.firstChild);
+      if (retry) node(panel, 'div', 'rc-tag', 'Retry step ' + retry.step);
       const hint = node(panel, 'p', 'rc-hint');
       hint.setAttribute('role', 'status');
       const list = node(panel, 'div', 'rc-list');
       list.setAttribute('role', 'group');
-      list.setAttribute('aria-label', pair ? 'Choose two steps in lesson order' : 'Choose the final step');
+      list.setAttribute('aria-label', pair ? 'Choose two steps in lesson order' : 'Choose the next step');
       const rows = options.map(index => {
         const option = button(list, 'rc-move', '', () => {
           const position = picks.indexOf(index);
@@ -136,9 +186,11 @@
         const missed = answer.findIndex((index, i) => picks[i] !== index);
         const ok = missed === -1;
         const target = ok ? answer[0] : answer[missed];
-        record('drill', ok, 'Step ' + (target + 1) + '. ' + moves[target]);
+        const passed = answer.slice(0, ok ? answer.length : missed).map(i => i + 1);
+        record(retry?.kind || 'drill', ok, 'Step ' + (target + 1) + '. ' + moves[target],
+          {step:target + 1, passed});
         if (disposed) return;
-        const result = ok ? (pair ? 'Both moves in order.' : 'That’s the finish.') :
+        const result = ok ? (retry ? 'Step ' + retry.step + ' recovered.' : pair ? 'Both moves in order.' : 'That’s the finish.') :
           (picks[missed] > target ? 'That comes later.' : 'That came earlier.');
         heading(result, true);
         const note = ok ? 'Replay the sequence, then try it from memory with your deck.' :
@@ -158,10 +210,13 @@
           show(index, true);
         }
         const row = node(panel, 'div', 'rc-actions');
-        button(row, 'rc-primary', 'Try with a deck', perform);
-        button(row, 'rc-secondary', 'Another cue', ask);
-        button(row, 'rc-link', 'Study', study);
         const stats = progress();
+        const gap = pending();
+        if (gap) button(row, 'rc-primary', 'Retry step ' + gap.step, () => ask(gap));
+        else if (stats.retry === 'check' && resume) button(row, 'rc-primary', 'Retry quick check', resume);
+        else button(row, 'rc-primary', 'Try with a deck', perform);
+        button(row, 'rc-secondary', 'Another cue', () => ask());
+        button(row, 'rc-link', 'Study', study);
         if (stats.drills > 1) {
           node(panel, 'p', 'rc-score', stats.correctDrills + ' of ' + stats.drills + ' correct in this lesson');
         }
@@ -171,7 +226,7 @@
 
       function update() {
         submit.disabled = picks.length !== answer.length;
-        hint.textContent = !pair ? 'Choose the final step.' :
+        hint.textContent = !pair ? (retry ? 'Choose the move immediately after this one.' : 'Choose the final step.') :
           ['Pick the next two steps in order.', 'Now pick the second step.', 'Select a numbered step to change it.'][picks.length];
         for (const {option, rank, index} of rows) {
           const n = picks.indexOf(index);
@@ -183,7 +238,7 @@
       update();
     }
 
-    ask();
+    ask(pending());
     return () => {
       disposed = true;
       player.reset();
@@ -191,6 +246,6 @@
     };
   }
 
-  if (typeof window !== 'undefined') window.Recall = {mount};
+  if (typeof window !== 'undefined') window.Recall = {mount, mountCheck};
   if (typeof module !== 'undefined') module.exports = {prompts};
 })();

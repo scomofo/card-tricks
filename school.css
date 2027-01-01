@@ -8,11 +8,12 @@
   overflow: hidden;
 }
 #masthead .shell {
-  gap: clamp(20px, 3.6vw, 56px);
+  gap: clamp(14px, 2.1vw, 28px);
 }
 #openSearch {
   margin-left: 0;
 }
+#openSkills,
 #openLibrary,
 #openToday {
   border-bottom: 3px solid transparent;
@@ -229,6 +230,7 @@
     #practiceCheck,
     #lessonPlan,
     #angles,
+    #askCoach,
     #narrate,
     #spokenLine
   ) {
@@ -534,7 +536,7 @@
     margin-top: 25px;
   }
   .day-feature {
-    grid-template-columns: minmax(0, 1fr) 28%;
+    grid-template-columns: minmax(0, 1fr) 30%;
     padding: 28px 22px;
     gap: 6px;
   }
@@ -543,18 +545,21 @@
     height: 130px;
   }
   .day-art i {
-    width: 59%;
+    width: 48%;
   }
   .day-feature p {
     font-size: 14px;
   }
   .day-feature h2 {
+    overflow-wrap: anywhere;
     font-size: 28px;
   }
   .day-feature:after {
     inset: 8px;
   }
   .day-feature .school-btn {
+    white-space: normal;
+    text-align: center;
     padding: 12px 17px;
   }
   .day-feature {
@@ -587,7 +592,7 @@
     gap: 5px 10px;
   }
   .day-feature {
-    grid-template-columns: minmax(0, 1fr) 24%;
+    grid-template-columns: minmax(0, 1fr) 28%;
   }
   .day-feature h2 {
     font-size: 25px;
@@ -701,4 +706,96 @@
   bottom: auto;
   top: calc(100% + 4.5cqi);
   left: 80%;
+}
+
+#openProfile {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--green);
+  background: var(--mint);
+  position: relative;
+}
+#openProfile[data-active],
+#openProfile:hover {
+  background: var(--green);
+  color: white;
+}
+#openProfile[data-alert]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--panel);
+}
+#tools > div {
+  max-height: min(680px, 72dvh);
+  overflow-y: auto;
+  left: auto;
+  right: 0;
+}
+#tools #tableEffects {
+  padding: 0;
+}
+#masthead nav {
+  gap: clamp(13px, 1.7vw, 22px);
+}
+@media (max-width: 1240px) {
+  .progress-link .pbar {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  #masthead nav .icon:first-child {
+    display: none;
+  }
+}
+@media (max-width: 960px) and (min-width: 741px) {
+  .progress-link {
+    display: none;
+  }
+  #openProfile {
+    margin-left: auto;
+  }
+  #openSearch {
+    margin-left: 0;
+  }
+  #masthead nav {
+    margin-left: auto;
+  }
+}
+@media (max-width: 820px) {
+  #openStudioBtn span span {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  #openProfile {
+    margin-left: 9px;
+    width: 32px;
+    height: 32px;
+  }
+  #masthead nav {
+    gap: 4px;
+  }
+}
+@media (max-width: 410px) {
+  .progress-link {
+    display: none;
+  }
+  #openProfile {
+    margin-left: auto;
+  }
+}
+@media (max-width: 350px) {
+  #masthead nav {
+    font-size: 11px;
+  }
 }

@@ -1,5 +1,8 @@
-const CACHE = 'sleight-school-v8';
+const CACHE = 'sleight-school-v9';
 const ASSETS = [
+  './skills.js', './spectator.js', './coach.js', './profile.js', './effects.js',
+  './skills.css', './spectator.css', './coach.css', './profile.css', './effects.css',
+  './assets/deal.wav', './assets/reveal.wav', './assets/shuffle.wav',
   './progress.js', './key-card.js', './drills.js', './recall.js', './rehearsal.js', './hands.js', './narration.js', './school.js',
   './school.css', './key-card.css', './drills.css', './recall.css', './hands.css', './rehearsal.css',
   './assets/voice/t1.mp3', './assets/voice/t206.mp3', './assets/voice/t65.mp3', './assets/voice/t4.mp3', './assets/voice/t10.mp3',

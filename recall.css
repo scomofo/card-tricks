@@ -101,6 +101,11 @@
 .rc .rc-replay {font-size:13px}
 .rc .rc-replay:before {content:'↺';margin-right:5px;font-size:17px;vertical-align:-1px}
 .rc .rc-score {margin:14px 0 0;font-size:13px;color:var(--muted)}
+.rc .rc-tag {margin:10px 0;color:var(--green);font-weight:650;font-size:14px}
+.rc-check .rc-panel {max-width:660px;margin:auto}
+.rc-check .rc-list {margin:24px 0 16px}
+.rc-check .rc-move.rc-correct {color:var(--green);background:var(--mint);border-color:var(--green)}
+.rc-check .rc-move.rc-incorrect {color:#803a26;background:#f9eee8;border-color:#b86a54}
 @media (hover:hover) {
   .rc :is(.rc-move,.rc-secondary):hover:enabled {border-color:var(--green);background:var(--mint)}
   .rc .rc-primary:hover:enabled {background:#0b402f}

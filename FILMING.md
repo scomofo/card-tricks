@@ -16,10 +16,13 @@ Use an overhead camera from the dealer’s point of view and a second camera at 
 
 ## Try a take
 
-1. Open **Learn → Compare hand angles** and choose the two local files. Playback is silent.
+The instructor links open the publishers’ websites. Key Card links to a related dealing demonstration and a written key card variation. Use your own recordings in the angle viewer.
+
+1. Open **Learn → Instructor & hand angles** and choose the two local files under **Compare hand angles**. Playback is silent.
 2. Under **Align starts and mark steps**, set the start of each clip to its own deck tap. Use **Both** at ¼ speed to check the first and last movements.
-3. Select a lesson step, scrub to the matching frame and choose **Mark time**. Repeat in lesson order. Select the numbered steps in Learn and check both views.
-4. Record the offsets and marks before leaving the lesson. Local files and marks clear on navigation.
+3. Tap a fingertip to zoom in, then drag to pan. Each angle has its own zoom slider. With the video focused, use **+** and **−** to zoom, arrow keys to pan and **Home** to reset.
+4. Select a lesson step, scrub to the matching frame and choose **Mark time**. Repeat in lesson order. Select the numbered steps in Learn and check both views.
+5. Record the offsets and marks before leaving the lesson. Local files and marks clear on navigation.
 
 ## Bundle a reviewed take
 

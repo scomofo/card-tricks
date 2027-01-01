@@ -91,7 +91,7 @@ test('first visit is a mystery, lesson URLs stay stable and every mode keeps the
   assert.equal(school.parse('').key, 'first-set/t1');
   for (const id of first) {
     assert.equal(school.parse(id).mode, 'learn');
-    for (const mode of ['watch','learn','practise','perform']) {
+    for (const mode of ['watch','learn','practise','perform','simulate']) {
       const route = school.parse('first-set/' + id).route;
       const parsed = school.parse(school.lessonUrl(route,mode).slice(1));
       assert.equal(parsed.mode, mode);
@@ -113,4 +113,19 @@ test('a daily session survives a reload and a new recommendation without changin
   assert.equal(open().parse(daily).route.next,'t206');
   sessionStorage.setItem('sleight-school-daily', JSON.stringify(['t1','t1','t2','t3','x']));
   assert.deepEqual(open().parse('daily/t206').route.group.ids, page.queue());
+});
+
+test('the next action opens the activity that can clear the highest priority mistake',()=>{
+  const {open,SchoolProgress:p}=fixture(), school=open();
+  p.record('t4','drill',false,'Hold for a reply.',{source:'simulator'});
+  assert.equal(school.modeFor('t4'),'simulate');
+  p.record('t4','rep',false,'Match the edges.');
+  assert.equal(school.modeFor('t4'),'practise');
+  p.record('t4','rep',true);
+  assert.equal(school.modeFor('t4'),'simulate');
+  p.record('t1','rep',false,'Restart the count.');
+  assert.equal(school.modeFor('t1'),'perform');
+  p.record('t1','rep',true);
+  p.record('t1','check',false,'Revisit the key.');
+  assert.equal(school.modeFor('t1'),'practise');
 });
