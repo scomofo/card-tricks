@@ -34,7 +34,21 @@
   const paneButtons = [...document.querySelectorAll('[data-pane]')];
   const title = art => art.querySelector('h3').textContent.trim();
   const pressed = (button, value) => button.setAttribute('aria-pressed', String(value));
-  let article, player;
+  let article, player, lessonRoute, narration, hands, dispose;
+  function pause() {
+    narration?.stop();
+    player?.pause();
+  }
+  function audience(on) {
+    if (!player) return;
+    narration?.stop();
+    byId('reader').classList.toggle('audience-only', on);
+    byId('angles').open = false;
+    byId('revealLesson').hidden = !on;
+    School.phase(on ? 'watch' : 'learn');
+    player.setView(on ? 'audience' : 'exposed');
+    document.title = (on ? 'Watch' : title(article)) + ' · Sleight School';
+  }
   const table = byId('theater');
   const panes = ['projection', 'notes', 'photos'];
   const boardZoom = byId('boardZoom');
@@ -91,7 +105,8 @@
     const count = anim.steps.length;
     byId('stepCount').textContent = (i + 1) + ' / ' + count;
     table.classList.toggle('show-cue', playing || i > 0);
-    const spectator = hasSecrets && view === 'audience';
+    const spectator = view === 'audience';
+    hands?.sync(i);
     byId('screenCaption').innerHTML = spectator ? 'Step ' + (i + 1) + ' of ' + count : anim.steps[i].caption;
     byId('back').disabled = i === 0;
     byId('forward').disabled = i === count - 1;
@@ -128,7 +143,20 @@
     player.setLoop(!player.looping);
     if (player.looping && !player.playing) player.play();
   };
-  for (const mode of ['audience', 'exposed']) byId(mode).onclick = () => player.setView(mode);
+  byId('audience').onclick = () => audience(true);
+  byId('exposed').onclick = () => {
+    if (location.hash.startsWith('#watch/')) location.hash = School.lessonUrl(lessonRoute,'learn');
+    else audience(false);
+  };
+  byId('revealLesson').onclick = () => {
+    if (location.hash === byId('revealLesson').hash) audience(false);
+  };
+  byId('reader').addEventListener('click', e => {
+    if (e.target.closest('.transport, #stepList, .study-nav, #restart, #slow, #answers')) narration?.stop();
+  }, true);
+  byId('reader').addEventListener('keydown', e => {
+    if (e.key.startsWith('Arrow') || e.code === 'Space') narration?.stop();
+  });
 
   function expand(value) {
     table.classList.toggle('expanded', value);
@@ -136,7 +164,7 @@
     byId('expand').innerHTML = icon(value ? 'shrink' : 'expand');
     byId('expand').title = value ? 'Exit full screen' : 'Full screen';
     byId('expand').setAttribute('aria-label', byId('expand').title);
-    document.querySelectorAll('#masthead, .study, .lesson-actions, .breadcrumbs, .lesson-travel, #practiceCheck, .demo-links')
+    document.querySelectorAll('#masthead, #course, .study, .lesson-actions, .breadcrumbs, .lesson-travel, #practiceCheck, .demo-links, #lessonPlan, #angles, #revealLesson')
       .forEach(el => el.inert = value);
   }
   byId('expand').onclick = () => expand(!table.classList.contains('expanded'));
@@ -149,6 +177,7 @@
         e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,select,textarea,summary')) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
+      narration?.stop();
       player.goto(player.i + (e.key === 'ArrowRight' ? 1 : -1));
     }
     if (e.code === 'Space' && !e.target.closest('button,a')) {
@@ -156,7 +185,7 @@
       byId('play').click();
     }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) player?.pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
   function buildSteps(steps) {
     const list = byId('stepList'), timeline = byId('timeline');
@@ -197,12 +226,16 @@
       function ask() {
         prompt.innerHTML = '<strong>Step ' + (index+1) + '</strong> · ' + steps[index].caption;
         feedback.textContent = '';
+        recalled.hidden = missed.hidden = true;
+        recalled.disabled = missed.disabled = false;
+        recalled.className = missed.className = '';
         reveal.hidden = false;
         replay.hidden = another.hidden = true;
       }
       reveal.textContent = 'Show next move';
       reveal.onclick = () => {
         feedback.innerHTML = '<strong>Step ' + (index+2) + '</strong> · ' + steps[index+1].caption;
+        recalled.hidden = missed.hidden = false;
         replay.hidden = false;
         another.hidden = steps.length < 3;
         reveal.hidden = true;
@@ -221,7 +254,15 @@
         ask();
         reveal.focus({preventScroll:true});
       };
-      answers.append(reveal, replay, another);
+      const recalled = document.createElement('button'), missed = document.createElement('button');
+      recalled.textContent = 'I remembered';
+      missed.textContent = 'I missed it';
+      for (const b of [recalled, missed]) b.onclick = () => {
+        SchoolProgress.record(article.id, 'check', b === recalled, 'Revisit step ' + (index + 2) + '.');
+        recalled.disabled = missed.disabled = true;
+        b.className = b === recalled ? 'correct' : 'retry';
+      };
+      answers.append(reveal, replay, another, recalled, missed);
       ask();
       return;
     }
@@ -233,6 +274,7 @@
       button.textContent = choice;
       button.onclick = () => {
         const correct = choice === check.choices[0];
+        SchoolProgress.record(article.id, 'check', correct, correct ? '' : check.why);
         button.className = correct ? 'correct' : 'retry';
         button.disabled = true;
         if (correct) for (const other of answers.children) other.disabled = true;
@@ -324,12 +366,14 @@
           end ? 'Ten self-working tricks' : 'Lesson library';
       }
     }
-    document.querySelectorAll('.return').forEach(link => link.href = prefix + art.id);
   }
   function showLesson(location) {
     const art = byId(location.id);
     updateTravel(art, location);
-    if (article === art) return;
+    if (article === art) {
+      selectPane('sequence');
+      return;
+    }
     if (article) {
       player.pause();
       if (boardZoom.open) boardZoom.close();
@@ -385,7 +429,7 @@
     byId('projection').append(root);
     buildSteps(ANIMS[art.id].steps);
     player = window.mountAnimPlayer(root);
-    if (player.hasSecrets) player.setView('exposed');
+    player.setView('exposed');
     for (const button of paneButtons) byId(button.dataset.pane).scrollTop = 0;
     syncState();
     selectPane('sequence');
@@ -394,36 +438,93 @@
   boardZoom.querySelector('button').onclick = () => boardZoom.close();
   boardZoom.onclick = event => { if (event.target === boardZoom) boardZoom.close(); };
   let searchRequested = false;
+  function clearTraining() {
+    dispose?.();
+    dispose = null;
+    byId('exercise').replaceChildren();
+  }
   function route() {
     if (table.classList.contains('expanded')) expand(false);
     if (boardZoom.open) boardZoom.close();
-    const hash = location.hash.slice(1);
+    clearTraining();
+    pause();
+    hands?.destroy();
+    hands = null;
+    byId('angles').open = false;
+    const {key:hash, mode, route:current} = School.parse(location.hash.slice(1));
     const library = hash === 'library';
     const set = hash === 'self-working';
-    byId('trickSet').hidden = !set;
+    const today = hash === 'today';
     const resource = byId(hash)?.closest('#resources');
+    const inCourse = !set && !library && !today && !resource;
+    const interactive = mode === 'practise' || mode === 'perform' || mode === 'watch' && current.id === 't1';
+    byId('trickSet').hidden = !set;
     byId('library').hidden = !library;
     byId('resources').hidden = !resource;
-    byId('reader').hidden = set || library || !!resource;
-    if (set) {
-      player?.pause();
+    byId('today').hidden = !today;
+    byId('course').hidden = !inCourse;
+    byId('training').hidden = !inCourse || !interactive;
+    byId('reader').hidden = !inCourse || interactive;
+    byId('openToday').toggleAttribute('data-active', today);
+    byId('openLibrary').toggleAttribute('data-active', library || set);
+    lessonRoute = inCourse ? current : null;
+    if (today) School.today();
+    else if (set) {
       showSet();
       document.title = byId('setHeading').textContent + ' · Sleight School';
     } else if (library || resource) {
-      player?.pause();
       document.title = (library ? 'Lesson library' : 'Practice') + ' · Sleight School';
     } else {
-      showLesson(syllabus.locate(hash));
-      document.title = title(article) + ' · Sleight School';
+      const restart = () => {
+        if (interactive) {
+          clearTraining();
+          dispose = School.exercise(current, mode, dealPips);
+        } else { pause(); player.goto(0); }
+        window.scrollTo({top:0,behavior:'instant'});
+      };
+      School.navigation(current, mode, restart);
+      if (interactive) {
+        restart();
+      } else {
+        showLesson(current);
+        narration = createNarration(current.id,player,byId('narrate'),byId('spokenLine'));
+        hands = Hands.mount(byId('hands'),current.id,{
+          steps:player.anim.steps, go:i => { narration.stop(); player.goto(i); }, pause
+        });
+        audience(mode === 'watch');
+        School.plan(current);
+        if (mode === 'watch') {
+          player.setLoop(false);
+          player.goto(0);
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) player.play();
+        }
+      }
     }
     if (resource) byId(hash).scrollIntoView({behavior:'instant'});
     else window.scrollTo({top:0,behavior:'instant'});
     if (library && searchRequested) byId('searchInput').focus();
     searchRequested = false;
   }
+  document.addEventListener('school-progress', () => {
+    if (lessonRoute && !byId('reader').hidden) School.plan(lessonRoute);
+  });
+  // The Key Card reveal and the audience toggle can change the stage in
+  // place. A click back to the original URL won't fire a hashchange.
+  byId('course').addEventListener('click', e => {
+    const a = e.target.closest('li a');
+    if (!a || a.hash !== location.hash || a.hasAttribute('aria-current') ||
+        e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (!byId('reader').hidden && a.id === 'learnLink') audience(false);
+    else route();
+  });
   document.addEventListener('click', e => {
     if (!e.target.closest('#tools summary')) byId('tools').open = false;
-    if (e.target.closest('#openStudioBtn,#openMirrorBtn,#openActBuilderBtn')) player?.pause();
+    if (e.target.closest('#openStudioBtn,#openMirrorBtn,#openActBuilderBtn')) {
+      pause();
+      byId('angles').open = false;
+      dispose?.suspend?.();
+    }
   });
   byId('openSearch').onclick = () => {
     if (location.hash === '#library') return byId('searchInput').focus();

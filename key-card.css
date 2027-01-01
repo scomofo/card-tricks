@@ -1,0 +1,307 @@
+.key-table {
+  --pine: #104e3d;
+  --gold: #eed49a;
+  text-align: center;
+  color: #152f28;
+}
+.key-table h2 {
+  font:
+    600 clamp(2.1rem, 4.4vw, 3.5rem) / 1.12 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+  text-wrap: balance;
+  outline: none;
+}
+.key-table p {
+  max-width: 695px;
+  margin: 10px auto 0;
+  font-size: clamp(0.96rem, 1.45vw, 1.13rem);
+  color: #485950;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+.key-table #kc-mat {
+  isolation: isolate;
+  position: relative;
+  margin: clamp(20px, 3.7vh, 34px) 0 0;
+  width: 100%;
+  height: clamp(355px, min(45vh, 44vw), 470px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at center, #196650, #105241 62%, #093a2e);
+  box-shadow:
+    inset 0 0 0 1px #082c22,
+    inset 0 3px 9px #06291f88,
+    0 10px 22px -15px #38281088;
+  color: white;
+  container-type: size;
+  user-select: none;
+}
+.key-table #kc-mat:before,
+.key-table #kc-mat:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.key-table #kc-mat:before {
+  inset: 0;
+  background-image: url(assets/grain.svg);
+  mix-blend-mode: overlay;
+  opacity: 0.47;
+}
+.key-table #kc-mat:after {
+  inset: 12px;
+  border: 1px solid #f3dba055;
+  outline: 1px solid #f3dba01c;
+  outline-offset: 4px;
+  border-radius: 15px;
+}
+.key-table .emblem {
+  position: absolute;
+  top: 6%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold);
+  gap: 12px;
+  opacity: 0.83;
+}
+.key-table .emblem:before,
+.key-table .emblem:after {
+  content: '';
+  background: linear-gradient(90deg, transparent, currentColor);
+  height: 1px;
+  width: 65px;
+}
+.key-table .emblem:after {
+  transform: rotate(180deg);
+}
+.key-table .emblem svg {
+  width: 78px;
+  height: 18px;
+}
+.key-table .card {
+  position: absolute;
+  padding: 0;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  aspect-ratio: 5/7;
+  perspective: 850px;
+  transition:
+    left 0.5s,
+    top 0.5s,
+    transform 0.5s,
+    width 0.45s;
+  transition-timing-function: cubic-bezier(0.22, 0.75, 0.24, 1);
+  border-radius: 6%;
+  cursor: default;
+  pointer-events: none;
+}
+.key-table .card:focus-visible {
+  outline: 3px solid #f8dc86;
+  z-index: 200 !important;
+}
+.key-table .card.active {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.key-table .pivot {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.23s ease;
+}
+.key-table .kc-flip {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.42s;
+  transform-style: preserve-3d;
+}
+.key-table .up .kc-flip {
+  transform: rotateY(180deg);
+}
+.key-table .back,
+.key-table .front {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: #fffdf5;
+  border-radius: 5.4% / 4%;
+  box-shadow:
+    0 1px 1px #06110e69,
+    0 4px 7px #06110e35,
+    0 12px 18px -5px #001c1745;
+}
+.key-table .back {
+  background: #fffdf5 url(assets/back.svg) center/cover;
+}
+.key-table .front {
+  transform: rotateY(180deg);
+}
+.key-table .front svg {
+  width: 100%;
+  height: 100%;
+}
+@media (hover: hover) {
+  .key-table .active:hover .pivot {
+    transform: translateY(-9%) scale(1.025);
+  }
+}
+.key-table .active:focus-visible .pivot {
+  transform: translateY(-8%);
+}
+.key-table .note {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: #ffe8b0;
+  font:
+    500 clamp(22px, min(3.8cqw, 7.7cqh), 34px) / 1 Caveat,
+    cursive;
+  z-index: 60;
+  pointer-events: none;
+}
+.key-table .note.small {
+  font:
+    600 clamp(12px, 1.6cqw, 15px) / 1.2 Inter,
+    Arial,
+    sans-serif;
+  color: #edecdb;
+}
+.key-table .cue {
+  z-index: 60;
+  position: absolute;
+  left: 0;
+  bottom: 7%;
+  width: 100%;
+  font:
+    500 clamp(23px, min(4.1cqw, 7.9cqh), 33px) / 1.1 Caveat,
+    cursive;
+  color: #f6dfab;
+  pointer-events: none;
+}
+.key-table #kc-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 0;
+  flex-wrap: wrap;
+}
+.key-table #kc-actions button {
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 50px;
+  border-radius: 12px;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: background 0.15s;
+}
+.key-table #kc-actions .primary {
+  color: white;
+  background: var(--pine);
+  box-shadow: 0 3px 4px #1d36241a;
+}
+.key-table #kc-actions .primary:hover {
+  background: #0c382d;
+}
+.key-table #kc-actions .alt {
+  background: #fffef9;
+  border: 1px solid #cdd3c6;
+}
+.key-table #kc-actions .alt:hover {
+  border-color: #859f8c;
+}
+.key-table #kc-actions .quiet {
+  color: #345e50;
+  font-size: 14px;
+  min-height: 43px;
+  padding: 10px;
+}
+.key-table #kc-actions .quiet:hover,
+.key-table .restart:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.key-table #kc-actions svg {
+  width: 19px;
+}
+.key-table #kc-actions:empty {
+  display: none;
+}
+.key-table #kc-hint {
+  font-size: 13px;
+  margin-top: 15px;
+  color: #64726a;
+}
+.key-table #kc-hint:empty {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .key-table #kc-mat {
+    height: clamp(315px, 51vw, 380px);
+  }
+}
+@media (max-width: 560px) {
+  .key-table h2 {
+    font-size: clamp(29px, 8.2vw, 37px);
+  }
+  .key-table p {
+    margin-top: 8px;
+    padding: 0 6px;
+    font-size: 15px;
+  }
+  .key-table #kc-mat {
+    border-radius: 18px;
+    height: clamp(280px, 42svh, 370px);
+    margin-top: 18px;
+  }
+  .key-table .spread .card {
+    max-width: 21.6cqh;
+  }
+  .key-table #kc-mat:after {
+    inset: 8px;
+    border-radius: 12px;
+    outline-offset: 3px;
+  }
+  .key-table #kc-actions {
+    gap: 8px;
+    margin-top: 17px;
+  }
+  .key-table #kc-actions button {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 11px 14px;
+  }
+  .key-table #kc-hint {
+    margin-top: 10px;
+    padding: 0 10px;
+  }
+  .key-table .note {
+    font-size: 21px;
+  }
+  .key-table .note.small {
+    font-size: 12px;
+  }
+  .key-table .emblem {
+    top: 5%;
+  }
+}
+
+@media (max-width: 370px) {
+  .key-table #kc-actions button {
+    font-size: 14px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .key-table * {
+    transition: none !important;
+  }
+}

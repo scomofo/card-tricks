@@ -159,8 +159,16 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     }
     for (const {item, art, category, text, difficulty} of sorted) {
       const id = art.id;
-      const status = { all: true, learned: learned.includes(id), unlearned: !learned.includes(id),
+      const p = SchoolProgress.get(id);
+      const status = { due: p.due && p.due <= Date.now(), retry:p.weak, performed:p.cleanRuns, all: true, learned: learned.includes(id), unlearned: !learned.includes(id),
         bookmarked: bookmarks.includes(id), hasNotes: !!notes[id] };
+      let caption = item.querySelector('.library-stage');
+      if (p.attempts && !caption) {
+        caption = document.createElement('span');
+        caption.className = 'library-stage';
+        item.querySelector('a').append(caption);
+      }
+      if (caption) caption.textContent = School.status(p);
       item.hidden = !status[statusFilter.value] || (studySet && !studySet.has(art)) ||
         (catFilter.value !== 'all' && category !== catFilter.value) ||
         (diffFilter.value !== 'all' && difficulty !== diffFilter.value) ||
@@ -191,15 +199,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     applyFilters();
     location.hash = 'library';
   };
-  getEl('dailyDrill').onclick = () => {
-    let pool = library.filter(entry => !learned.includes(entry.art.id));
-    if (!pool.length) pool = library.slice();
-    const pick = new Set();
-    while (pick.size < 5 && pool.length) {
-      pick.add(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].art);
-    }
-    resetFilters(pick, "Today's 5");
-  };
+  getEl('dailyDrill').onclick = () => { location.hash = 'today'; };
   document.querySelectorAll('[data-challenge]').forEach(button => {
     button.onclick = () => {
       const tag = button.dataset.challenge;
@@ -301,7 +301,7 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
 
   // --- Modals Controller ---
   function setPageInert(value) {
-    document.querySelectorAll('#masthead, #reader, .wrap.shell').forEach(el => el.inert = value);
+    document.querySelectorAll('#masthead, #reader, #course, #today, #training, .wrap.shell').forEach(el => el.inert = value);
   }
 
   function setupModal(modalId, openId, closeId, onClose, onOpen) {
@@ -360,7 +360,9 @@ document.getElementById('printBtn').addEventListener('click', function(){ window
     var type = getEl('studioDeckSelect') ? getEl('studioDeckSelect').value : 'all';
     var articles = library.map(entry => entry.art);
 
-    if (type === 'act' && studioAct) {
+    if (type === 'today') {
+      currentStudioDeck = School.queue().map(getEl);
+    } else if (type === 'act' && studioAct) {
       currentStudioDeck = studioAct.tricks.map(getEl).filter(Boolean);
     } else if (type === 'unlearned') {
       currentStudioDeck = articles.filter(function(a){ return learned.indexOf(a.id) < 0; });
@@ -850,6 +852,33 @@ document.addEventListener('DOMContentLoaded', () => {
         const target = parseInt(rep.getAttribute('data-target'), 10) || 0;
         const readout = rep.querySelector('.rep-count');
         const box = document.getElementById(id);
+        const shared = {'phase1-keycard':'t1','phase2-double-lift':'t4'}[id];
+        if (shared) {
+            const syncStreak = p => {
+                // Older counters did not track consecutive reps. Keep them visible
+                // until the first scored repetition, without inventing a streak.
+                const n = p.reps ? p.streak : Math.max(0, Math.min(target, parseInt(counts[id],10) || 0));
+                readout.textContent = n + ' / ' + target;
+                if (p.reps) {
+                    counts[id] = n;
+                    persist();
+                }
+                if (p.streak >= target && !box.checked) box.click();
+            };
+            syncStreak(SchoolProgress.get(shared));
+            document.addEventListener('school-progress', e => {
+                if (e.detail.id === shared && e.detail.kind === 'rep') syncStreak(e.detail.progress);
+            });
+            rep.querySelectorAll('button').forEach(btn => {
+                const clean = btn.dataset.delta === '1';
+                btn.textContent = clean ? '✓' : '↺';
+                btn.title = clean ? 'Log a clean rep' : 'Log a miss and restart the streak';
+                btn.setAttribute('aria-label', btn.title);
+                btn.onclick = () => SchoolProgress.record(shared,'rep',clean,
+                    shared === 't4' ? 'Check for a split corner.' : 'Find the key and leave the next card face down.');
+            });
+            return;
+        }
         let n = parseInt(counts[id], 10) || 0;
         if (n < 0) n = 0;
         if (n > target) n = target;
@@ -952,6 +981,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function exportProgress() {
     var data = {
       exportedAt: new Date().toISOString(),
+      mastery: SchoolProgress.snapshot(),
       learned: JSON.parse(localStorage.getItem("sleight-school-learned") || "[]"),
       bookmarks: JSON.parse(localStorage.getItem("sleight-school-bookmarks") || localStorage.getItem("scomofo_card_tricks_bookmarks") || "[]"),
       notes: JSON.parse(localStorage.getItem("sleight-school-notes") || "{}"),

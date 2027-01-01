@@ -2,6 +2,12 @@
 
 Track your progress across the syllabus. Check off items as you hit the milestone criteria to graduate from foundations to routines and flourishes.
 
+## Score a session
+
+Use **Perform → Practise reps** to count clean repetitions. A miss restarts the streak. Key Card and Double Lift share counters with the practice tracker. The tracker keeps a completed milestone checked until you clear it yourself.
+
+Use **Start run** when you can put the instructions away. **Finish → Clean run** records your own assessment and shows the next review date. Choose **I got stuck** to focus on sequence, handling or timing. Only an unaided return performance on or after the review date earns the **Retained** label. The camera helps you spot a flash and never grades a performance.
+
 ## Phase 1: Foundation Building (Weeks 1–3)
 * [ ] **Key Card & Peeks:** Execute a bottom peek and key card tracking 10 times in casual conversation without looking down at your hands.
 * [ ] **Overhand Shuffles.** Move the top card to the bottom 20 times. Turn the deck over to check each attempt.

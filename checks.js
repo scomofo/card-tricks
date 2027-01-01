@@ -270,3 +270,9 @@ ANIMS.t233.check = {
   choices: ["Try a dry deck at the same height and pressure", "Raise the arc and squeeze harder", "Change both your grip and your release"],
   why: "Keep the grip and height constant so you can tell what changes when you switch decks."
 };
+
+ANIMS.t65.check = {
+  question: 'You can feel the break, but you can see a gap in the mirror. What should you change?',
+  choices: ['Ease your little finger out slightly', 'Pull down harder', 'Push the fingertip farther in'],
+  why: 'The soft pad only needs to catch the near corner. Keep the front square, then lift at the break to check for two cards.'
+};

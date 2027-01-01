@@ -1,0 +1,43 @@
+.hands{container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.5;text-align:left}
+.hands p{margin:0 0 12px;text-wrap:pretty}
+.hands .ha-privacy,.hands .ha-note,.hands .ha-error,.hands .ha-status{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.hands .ha-note{margin:0 0 10px}
+.hands .ha-error{color:var(--red)}
+.hands :empty:is(.ha-error,.ha-status){display:none}
+.hands :is(.ha-files,.ha-files>div,.ha-tools,.ha-tools label,.ha-modes,.ha-transport,.ha-marks,.ha-starts,.ha-starts label,.ha-stage){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hands :is(button,select,.ha-files label,.ha-starts input){display:inline-flex;align-items:center;justify-content:center;border:1px solid #cdd4cb;border-radius:8px;min-height:42px;background:var(--panel);color:var(--ink);padding:9px 12px;font:550 13px/1.35 Inter,sans-serif;cursor:pointer}
+.hands select{padding-inline:9px;max-width:100%}
+.hands :is(button:hover:enabled,.ha-files label:hover){color:var(--green);background:var(--mint);border-color:var(--green)}
+.hands button:disabled{opacity:.52;cursor:default}
+.hands button:is(.ha-play,.ha-mark,[aria-pressed=true]){background:var(--green);border-color:var(--green);color:white}
+.hands .ha-files label{position:relative;overflow:hidden}
+.hands .ha-files label:focus-within{outline:3px solid #c38523;outline-offset:2px}
+.hands .ha-files input{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%}
+.hands .ha-files>div{gap:4px}
+.hands .ha-files button{font-size:20px;padding:6px 10px}
+.hands .ha-tools{margin:14px 0 10px;justify-content:space-between}
+.hands .ha-tools label{font-size:13px;min-height:40px;cursor:pointer}
+.hands input{accent-color:var(--green)}
+.hands .ha-tools input{margin:0;width:17px;height:17px}
+.hands .ha-stage{flex-wrap:nowrap;align-items:stretch}
+.hands .ha-stage figure{flex:1;min-width:0;display:flex;flex-direction:column;background:#10231c;overflow:hidden;margin:0;border-radius:10px}
+.hands .ha-stage video{display:block;flex:1;width:100%;min-height:0;max-height:360px;object-fit:contain}
+.hands .ha-stage figcaption{padding:6px 12px;font-size:12px;color:white;background:#143c30}
+.hands .ha-mirror video{transform:scaleX(-1)}
+.hands .ha-transport,.hands .ha-marks,.hands .ha-starts{margin:10px 0}
+.hands .ha-seek{flex:1;min-width:80px;min-height:42px;margin:0;cursor:pointer}
+.hands .ha-time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.hands .ha-play{min-width:67px}
+.hands .ha-sync{border-top:1px solid var(--line);font-size:13px}
+.hands .ha-sync summary{font-size:14px;font-weight:600;color:var(--green);padding:11px 0}
+.hands .ha-starts{gap:12px}
+.hands .ha-starts input{font-size:16px;cursor:text;width:88px}
+.hands .ha-step{width:100%}
+@container(max-width:420px){
+  .hands .ha-seek{flex:1 0 100%;order:1}
+  .hands .ha-transport{justify-content:space-between;gap:0}
+  .hands .ha-time{font-size:11px}
+  .hands :is(button,.ha-files label){padding:9px}
+  .hands .ha-stage{gap:4px}
+  .hands .ha-stage figcaption{font-size:11px;padding:6px 9px}
+}

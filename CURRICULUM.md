@@ -2,6 +2,10 @@
 
 **250 lessons** — foundations, forces, sleights, self-workers, cardistry, and one-hand spring mechanics.
 
+## Start with a trick
+
+Open **Tools → First five lessons**. First let the app find your chosen card, then reverse roles. With your own deck, practise holding and dealing, catching a break and turning two cards together. Finish with the 21-Card Trick. Try **Perform** without looking at the instructions and use **Today** for the next review.
+
 ## How to use this syllabus
 
 1. Open **Tools → Beginner path**. Start with Mechanic’s Grip and work through the ten lessons in order.
