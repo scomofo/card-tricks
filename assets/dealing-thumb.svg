@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="thumb" x1=".26" y1=".35" x2=".92" y2=".56">
+      <stop stop-color="#efbe89"/><stop offset=".58" stop-color="#de996b"/><stop offset="1" stop-color="#ba704e"/>
+    </linearGradient>
+    <linearGradient id="fade" x2=".1" y2="1">
+      <stop offset=".65" stop-color="#fff"/><stop offset=".92" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="blend"><rect width="400" height="500" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#blend)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 368Q35 341 55 293L66 255C70 240 69 232 72 219L81 181
+      C87 161 104 156 114 166Q128 179 119 207L114 237Q113 253 106 271
+      Q95 302 108 342L134 391L54 400Z" stroke="#713d2a" stroke-width="2.4" fill="url(#thumb)"/>
+    <path d="M82 201Q81 188 89 173Q99 165 110 174L112 185Q110 200 103 207Q89 209 82 201Z" fill="#f5c4a1" stroke="#ad6a4d" stroke-width="1.4"/>
+    <path d="M80 229Q94 236 106 230M81 235Q94 241 105 237M82 247Q93 250 100 247M74 302Q67 318 69 339" fill="none" stroke="#a4603f" stroke-width="1.6"/>
+    <path d="M48 334L65 280M74 240L76 216L86 181M90 186L94 177" fill="none" stroke="#fbd8a2" stroke-width="3"/>
+  </g>
+</svg>

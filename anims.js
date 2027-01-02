@@ -4269,37 +4269,33 @@ ANIMS.t64 = { steps: [
 ]};
 
 ANIMS.t65 = { steps: [
-  { caption: "The pinky break — the secret separation that makes double lifts, controls and passes possible. Grip: deck in left-hand dealing position. The card above where the break will form is the deck's top card.",
-    beats: ["dealing grip"],
+  { title:'Start in dealing grip',
+    caption:'Hold the deck face down in your left hand. Lift the top two cards together at the near short edge. Keep the far edge square.',
     actions: [
-      {t:'deck', id:'d', x:50, y:52, n:51},
-      {t:'card', id:'abv', rank:'A', suit:'♠', x:50, y:45, face:'down', w:11, z:6, secret:{rank:'A', suit:'♠'}},
-      {t:'hand', id:'lh', x:38, y:60, side:'left', on:true, grip:'dealing grip'},
-      {t:'label', id:'k', text:'left-hand dealing grip', x:50, y:88}
+      {t:'packet', id:'stock', x:50, y:50, w:20, cards:[{bulk:50}]},
+      {t:'packet', id:'pair', x:50, y:48, w:20, z:11, cards:[{rank:'K',suit:'♦',face:'down'},{rank:'7',suit:'♣',face:'down'}]},
+      {t:'label', id:'k', text:'Front edge', x:50, y:14}
     ]},
-  { caption: "Catch: as a card is returned or a packet lands, the pinky pad catches a thin edge at the rear. Or use the pull-down: the left pinky at the rear edge pulls down one or more cards until a flesh break forms above them.",
-    beats: ["pinky pull-down", "the catch"],
+  { title:'Catch the rear corner',
+    caption:'Lower the pair. Let just the soft pad of your little finger catch the inner right corner. Keep your fingertip outside the deck.',
     actions: [
-      {t:'move', id:'abv', x:50, y:47},
-      {t:'hi', id:'abv', on:true},
-      {t:'note', id:'b', text:'pinky pad under the edge · at the rear', x:74, y:66},
-      {t:'label', id:'k', text:'break held at the rear', x:50, y:88}
+      {t:'move', id:'pair', x:50, y:50},
+      {t:'note', id:'pad', text:'Pinky pad', x:60, y:74},
+      {t:'label', id:'k', text:'Catch both cards', x:50, y:14}
     ]},
-  { caption: "Softness: keep the finger relaxed. Tension opens a visible side gap — practice squaring from the front while holding the break, because if you can see daylight at the side, the audience can too.",
-    beats: ["soft flesh"],
+  { title:'Check the front',
+    caption:'Relax your little finger until you can feel the gap with your eyes up. Check in a mirror. If light shows at the front, ease the pressure.',
     actions: [
-      {t:'move', id:'abv', x:50, y:45.5},
-      {t:'note', id:'b', text:'front edge stays square · no daylight at the side', x:50, y:24},
-      {t:'label', id:'k', text:'soft · invisible from the front', x:50, y:88}
+      {t:'label', id:'k', text:'Front closed', x:50, y:14}
     ]},
-  { caption: "Use: that break is your bookmark. The deck can now be cut exactly there — double lifts, undercuts, passes and forces all start from this separation.",
-    climax: true,
+  { title:'Lift at the break',
+    caption:'Look ahead. Lift the packet above the gap, then count it. You should have <b>two cards</b>. If you held one or three, reset and try again.',
+    climax:true,
     actions: [
-      {t:'unnote', id:'b'},
-      {t:'packet', id:'pkt', x:36, y:36, n:8},
-      {t:'move', id:'abv', x:36, y:30},
-      {t:'move', id:'d', x:57, y:57},
-      {t:'label', id:'k', text:'cut here · lift here · double here', x:50, y:88}
+      {t:'unnote', id:'pad'},
+      {t:'unlabel', id:'k'},
+      {t:'move', id:'pair', x:30, y:45},
+      {t:'move', id:'stock', x:70, y:45}
     ]}
 ]};
 

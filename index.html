@@ -6,6 +6,17 @@
 <title>Sleight School — Learn card magic</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="lessons.css">
+<link rel="stylesheet" href="school.css">
+<link rel="stylesheet" href="key-card.css">
+<link rel="stylesheet" href="drills.css">
+<link rel="stylesheet" href="recall.css">
+<link rel="stylesheet" href="hands.css">
+<link rel="stylesheet" href="rehearsal.css">
+<link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="spectator.css">
+<link rel="stylesheet" href="coach.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="effects.css">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#153f34">
@@ -13,7 +24,7 @@
 <body>
 <header id="masthead">
   <div class="shell">
-    <a class="brand" href="#t1" aria-label="Sleight School home">
+    <a class="brand" href="#today" aria-label="Sleight School home">
       <svg width="43" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <rect x="3" y="10" width="26" height="34" rx="4" transform="rotate(-16 3 10)" fill="#bf4734"/>
         <g transform="rotate(7 29 24)">
@@ -24,13 +35,17 @@
       Sleight School
     </a>
     <nav aria-label="School">
+      <a href="#today" id="openToday"><i data-icon="target"></i>Today</a>
       <a href="#library" id="openLibrary"><i data-icon="book"></i>Lessons</a>
-      <button id="openStudioBtn"><i data-icon="timer"></i>Practice Studio</button>
+      <a href="#skills" id="openSkills"><i data-icon="tree"></i>Skills</a>
+      <button id="openStudioBtn" aria-label="Practice Studio"><i data-icon="timer"></i><span><span>Practice </span>Studio</span></button>
       <details id="tools">
         <summary><i data-icon="tools"></i>Tools<i data-icon="down"></i></summary>
         <div>
+          <div id="tableEffects"></div>
           <button id="openMirrorBtn">Angle mirror</button>
           <button id="openActBuilderBtn">Act builder</button>
+          <a href="#first-set">First five lessons</a>
           <a href="#start-here-path">Beginner path</a>
           <a href="#self-working">Ten self-working tricks</a>
           <a href="#practice-tracker">Practice tracker</a>
@@ -45,9 +60,30 @@
     <a class="progress-link" href="#practice-tracker">
       <span class="pbar"><span id="pfill"></span></span><span id="ptext">0 of 250 learned</span>
     </a>
+    <a id="openProfile" href="#profile" aria-label="Profile, goals and practice history" title="Your profile"><i data-icon="person"></i></a>
     <button id="openSearch" aria-label="Search lessons" title="Search lessons"><i data-icon="search"></i></button>
   </div>
 </header>
+
+<a id="profileNotice" class="shell" href="#profile" role="status" hidden></a>
+<main id="skills" class="shell" hidden></main>
+<main id="profile" class="shell" hidden></main>
+<main id="today" class="shell" aria-labelledby="todayHeading" hidden></main>
+<nav id="course" aria-label="Lesson stages" class="shell" hidden>
+  <a class="course-back" href="#today" id="courseBack"></a>
+  <ol>
+    <li><a id="watchLink"><span>1</span>Watch</a></li>
+    <li><a id="learnLink"><span>2</span>Learn</a></li>
+    <li><a id="practiseLink"><span>3</span>Practise</a></li>
+    <li><a id="performLink"><span>4</span>Perform</a></li>
+  </ol>
+  <button id="courseRestart"><i data-icon="restart"></i>Restart</button>
+</nav>
+<main id="training" class="shell" hidden>
+  <h1 id="trainingTitle" tabindex="-1"></h1>
+  <div id="exercise"></div>
+  <button id="practiceCoach" hidden><i data-icon="chat"></i>Ask coach about this move</button>
+</main>
 
 <main id="reader" class="shell" hidden>
   <div class="breadcrumbs">
@@ -94,9 +130,14 @@
         <div id="screenCaption" aria-live="polite"></div>
       </div>
       <div class="demo-links">
+        <button id="askCoach"><i data-icon="chat"></i>Ask coach</button>
+        <button id="narrate" aria-pressed="false">Listen to guide</button>
         <button id="restart"><i data-icon="restart"></i>Restart</button>
         <button id="slow"><i data-icon="slow"></i>Replay step at ¼ speed</button>
       </div>
+      <p id="spokenLine" role="status"></p>
+      <details id="angles"><summary>Compare hand angles</summary><div id="hands"></div></details>
+      <a id="revealLesson" class="school-btn" hidden>Study the method</a>
     </div>
     <div class="study">
       <div class="study-nav" role="group" aria-label="Lesson material">
@@ -114,6 +155,7 @@
       <div id="notes" hidden></div>
     </div>
   </div>
+  <section id="lessonPlan" aria-label="Practice plan"></section>
   <section id="practiceCheck" aria-labelledby="checkTitle">
     <div class="check-heading"><i data-icon="target"></i><h2 id="checkTitle">Quick check</h2></div>
     <div id="prompt"></div><div id="answers"></div><div id="explanation" role="status"></div>
@@ -166,6 +208,9 @@
       </select>
       <select id="statusFilter" aria-label="Filter by status">
         <option value="all">All Statuses</option>
+        <option value="due">Due for review</option>
+        <option value="retry">Needs practice</option>
+        <option value="performed">Performed</option>
         <option value="learned">✓ Learned</option>
         <option value="unlearned">○ Unlearned</option>
         <option value="bookmarked">★ Bookmarked</option>
@@ -189,6 +234,18 @@
 </nav>
 </section>
 <section id="resources" hidden>
+<section id="first-set">
+  <h2>Your first five lessons</h2>
+  <p>Start with a trick you can do tonight. Practise three moves with a deck, then try a second trick with a friend.</p>
+  <ol>
+    <li><a href="#t1">Key Card Principle</a> · Find a chosen card in a packet of ten.</li>
+    <li><a href="#t206">Mechanic’s Grip</a> · Hold the deck gently and push one card free.</li>
+    <li><a href="#t65">Pinky Break</a> · Hold a place without a visible gap.</li>
+    <li><a href="#t4">Double Lift</a> · Make two cards look like one.</li>
+    <li><a href="#t10">21-Card Trick</a> · Find a thought-of card in three deals.</li>
+  </ol>
+  <a href="#today">See my progress</a>
+</section>
   <a class="return" href="#t1">Back to lesson</a>
 <section class="onboard" id="start-here-path">
   <h2>Start here if you&rsquo;re brand new</h2>
@@ -3067,16 +3124,16 @@
       <label class="learned"><input type="checkbox" data-trick="t65"><span>Learned</span><button class="bm-btn" data-trick="t65" type="button" aria-label="Bookmark trick" title="Bookmark trick">★</button><button class="notes-toggle-btn" data-trick="t65" type="button" title="Practice notes">📝 Notes</button></label>
     </div>
   </div>
-  <p class="lede">The secret separation that makes double lifts, controls, and passes possible. Soft flesh, invisible from the front.</p>
+  <p class="lede">Keep a place under the top two cards by touch. Check that the front edge stays square.</p>
   <div class="animplayer" data-anim="t65"></div>
-  <figure class="board-fig"><img class="board-img" src="boards/t65-the-pinky-break-board.png" alt="The Pinky Break — step board" loading="lazy" decoding="async"></figure>
+  <figure class="board-fig" data-reference="frames" hidden><img class="board-img" src="boards/t65-the-pinky-break-board.png" alt="The Pinky Break — step board" loading="lazy" decoding="async"></figure>
   <ol class="steps">
-    <li><strong>Grip.</strong> Deck in left-hand dealing position.</li>
-    <li><strong>Catch.</strong> As a card is returned or a packet lands, the pinky pad catches a thin edge at the rear.</li>
-    <li><strong>Softness.</strong> Keep the finger relaxed — tension opens a visible side gap.</li>
-    <li><strong>Use.</strong> Your bookmark for doubles, undercuts, passes, and forces.</li>
+    <li><strong>Start in dealing grip.</strong> Hold the deck face down in your left palm. Lift the two top cards together at the near edge with your right thumb.</li>
+    <li><strong>Catch the rear corner.</strong> Lower the pair onto the pad of your left little finger. Keep the nail outside the deck.</li>
+    <li><strong>Check the front.</strong> Keep the deck level in a mirror. Soften your little finger until the gap disappears from the front.</li>
+    <li><strong>Lift at the break.</strong> Look up and lift at the gap. Count the cards in your right hand. Reset and try again until you consistently lift two.</li>
   </ol>
-  <div class="aside"><b>Tip.</b> Practice squaring from the front while holding the break. If you can see daylight at the side, the audience can too.</div>
+  <div class="aside"><b>Tip.</b> If you lose the break, start with a slightly larger gap at the back. Slowly relax the finger until only the pad holds your place.</div>
 
   <div class="method-block" style="margin-top:1.25rem;padding:1rem 1.15rem;border-left:3px solid var(--aqua,#8fd0c8);background:rgba(143,208,200,0.06);border-radius:0 8px 8px 0">
     <h4 style="margin:0 0 0.6rem;font-size:0.95rem;letter-spacing:0.02em">Setup methods</h4>
@@ -7335,6 +7392,8 @@
     <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">
       <label style="font-weight:600; font-size:14px; color:var(--gold);">Practice Deck:</label>
       <select id="studioDeckSelect" style="background:var(--bg); border:1px solid var(--line); color:var(--cream); padding:6px 12px; border-radius:999px; outline:none; font-family:inherit;">
+        <option value="today">Today’s 5</option>
+        <option value="first-set">First five lessons</option>
         <option value="all">All 250 lessons</option>
         <option value="unlearned">Unlearned Tricks Only</option>
         <option value="bookmarked">Bookmarked Tricks Only</option>
@@ -7466,8 +7525,21 @@
 <script src="anims.js"></script>
 <script src="checks.js"></script>
 <script src="syllabus.js"></script>
+<script src="profile.js"></script>
+<script src="progress.js"></script>
+<script src="key-card.js"></script>
+<script src="drills.js"></script>
+<script src="recall.js"></script>
+<script src="spectator.js"></script>
+<script src="rehearsal.js"></script>
+<script src="hands.js"></script>
+<script src="narration.js"></script>
+<script src="school.js"></script>
 <script src="app.js"></script>
 <script src="board-guides.js"></script>
+<script src="skills.js"></script>
+<script src="coach.js"></script>
+<script src="effects.js"></script>
 <script src="lessons.js"></script>
 <script>
 if ('serviceWorker' in navigator) {

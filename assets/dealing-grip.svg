@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 650">
+  <defs>
+    <linearGradient id="palm" x1="0" y1="0" x2="1" y2=".42">
+      <stop stop-color="#edc393"/><stop offset=".48" stop-color="#cf885e"/><stop offset=".86" stop-color="#b76b48"/><stop offset="1" stop-color="#e4a573"/>
+    </linearGradient>
+    <linearGradient id="pad" x2=".9" y2="1">
+      <stop stop-color="#f2c996"/><stop offset=".55" stop-color="#dfa471"/><stop offset="1" stop-color="#bb734f"/>
+    </linearGradient>
+    <pattern id="lines" width="4" height="3" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 1H4" stroke="#7e472e" stroke-width=".65"/>
+    </pattern>
+  </defs>
+  <!-- Top down, left hand. The deck occupies x=100..300 and y=110..390. -->
+  <g fill="url(#palm)" stroke="#703c2b" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M-15 655L17 510Q47 456 48 421C49 394 35 380 40 338Q47 304 63 275L85 227
+      Q79 186 90 153Q99 126 109 106Q113 78 137 75
+      C156 71 171 82 169 99L159 149L184 188
+      Q225 176 280 164Q318 149 330 176
+      Q339 202 317 232Q340 242 333 272L326 309
+      Q317 328 316 342Q334 359 315 394Q296 418 256 433
+      Q242 438 222 451Q197 468 194 510L164 655Z"/>
+    <path d="M251 213Q285 177 300 170C321 158 338 174 338 194Q342 222 312 243L287 254L253 249Z" fill="url(#pad)"/>
+    <path d="M266 274Q289 246 310 244C327 241 336 255 335 271Q335 296 322 314Q315 323 296 328L268 324Z" fill="url(#pad)"/>
+    <path d="M246 361Q273 329 301 328Q324 325 324 352C324 380 313 398 293 407Q265 413 240 401Z" fill="url(#pad)"/>
+    <path d="M101 145C105 111 108 92 122 84C142 72 162 82 161 99Q160 115 151 127L126 158Z" fill="url(#pad)"/>
+  </g>
+  <path d="M43 475Q85 397 66 363Q48 330 70 298L135 203L275 179L285 407L223 430Q190 440 162 492L148 655H0Z" fill="url(#lines)" opacity=".45"/>
+  <g stroke="#914e37" stroke-linecap="round" fill="none" stroke-width="1.8">
+    <path d="M112 89Q122 76 143 80M126 90Q138 95 138 107M316 220Q323 225 329 221M309 238Q320 238 329 228M316 304Q320 309 326 307M308 308Q315 315 321 315M306 378Q311 383 315 381M302 386L309 390M57 410Q97 451 168 441M73 434Q110 455 149 452M192 455Q216 435 237 428M49 470Q92 482 148 477"/>
+  </g>
+  <g fill="none" stroke="#fbe0b1" stroke-width="3" stroke-linecap="round" opacity=".78">
+    <path d="M119 88Q136 76 151 86M306 173Q331 162 334 195M306 251Q332 243 331 270M303 334Q321 333 320 354M44 366Q42 324 58 302"/>
+  </g>
+</svg>

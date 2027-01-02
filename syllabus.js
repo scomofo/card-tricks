@@ -21,6 +21,7 @@ function createSyllabus(doc) {
       link.hash = id + '/' + lessons[i];
     });
   }
+  addPath('first-set','First five lessons');
   addPath('start-here-path','Beginner path');
   addPath('five-minute-set','Five-minute set');
 

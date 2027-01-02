@@ -1,0 +1,171 @@
+#askCoach {
+  color: var(--green);
+  font-weight: 650;
+}
+#coach {
+  width: min(530px, 94%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 24px 90px #071d1850;
+  max-height: 92dvh;
+  overflow: auto;
+  font:
+    450 15px/1.55 Inter,
+    sans-serif;
+}
+#coach::backdrop {
+  background: #092a23a8;
+  backdrop-filter: blur(4px);
+}
+#coach header {
+  background: linear-gradient(118deg, #103e33, #19634e);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 24px;
+}
+#coach h2 {
+  margin: 0;
+  font:
+    600 28px/1.15 Fraunces,
+    serif;
+  color: white;
+}
+#coach p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#coach header p {
+  font-size: 14px;
+  color: #e1eee6;
+  margin-top: 4px;
+}
+.co-close {
+  flex: none;
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+  background: #ffffff18;
+}
+.co-body {
+  padding: 20px 24px;
+}
+.co-log {
+  max-height: 38dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#coach .co-question {
+  background: var(--mint);
+  margin: 12px 0 14px auto;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 13px 13px 2px 13px;
+}
+#coach section {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 16px;
+  margin: 0 0 12px;
+}
+#coach section:last-child {
+  margin-bottom: 0;
+}
+#coach section b {
+  display: block;
+  font-size: 13px;
+  margin: 11px 0 2px;
+  color: var(--green);
+}
+#coach section div,
+.co-prompts,
+#coach form div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#coach section div {
+  margin-top: 12px;
+  gap: 10px 20px;
+}
+#coach section button,
+#coach section a {
+  text-align: left;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 640;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.co-prompts {
+  margin: 18px 0;
+}
+.co-prompts button {
+  border: 1px solid #b7cfc1;
+  border-radius: 18px;
+  padding: 7px 11px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 550;
+}
+.co-prompts button:hover {
+  background: var(--mint);
+}
+#coach label {
+  font-size: 14px;
+  font-weight: 580;
+}
+#coach form div {
+  flex-wrap: nowrap;
+  margin: 6px 0 12px;
+}
+#coQuestion {
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #b4c6be;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+#coach small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 480px) {
+  #coach header,
+  .co-body {
+    padding: 16px;
+  }
+  #coach .school-btn {
+    padding: 10px 14px;
+  }
+  .co-prompts button {
+    font-size: 12px;
+  }
+}
+#practiceCoach {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px auto 0;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 610;
+  min-height: 40px;
+}
+#practiceCoach:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

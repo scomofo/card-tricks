@@ -1,8 +1,14 @@
-const CACHE = 'sleight-school-v7';
+const CACHE = 'sleight-school-v9';
 const ASSETS = [
+  './skills.js', './spectator.js', './coach.js', './profile.js', './effects.js',
+  './skills.css', './spectator.css', './coach.css', './profile.css', './effects.css',
+  './assets/deal.wav', './assets/reveal.wav', './assets/shuffle.wav',
+  './progress.js', './key-card.js', './drills.js', './recall.js', './rehearsal.js', './hands.js', './narration.js', './school.js',
+  './school.css', './key-card.css', './drills.css', './recall.css', './hands.css', './rehearsal.css',
+  './assets/voice/t1.mp3', './assets/voice/t206.mp3', './assets/voice/t65.mp3', './assets/voice/t4.mp3', './assets/voice/t10.mp3',
   './', './index.html', './styles.css', './lessons.css', './anims.js',
   './checks.js', './syllabus.js', './app.js', './board-guides.js', './lessons.js', './manifest.json',
-  './assets/back.svg', './assets/grain.svg', './assets/hand.svg', './assets/icon.svg',
+  './assets/dealing-grip.svg', './assets/dealing-thumb.svg', './assets/back.svg', './assets/grain.svg', './assets/hand.svg', './assets/icon.svg',
   './assets/Inter.woff2', './assets/Fraunces.woff2', './assets/Caveat.woff2',
 ];
 
